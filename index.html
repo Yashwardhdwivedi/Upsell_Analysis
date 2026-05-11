@@ -259,6 +259,7 @@ td.fw{color:var(--t1);font-weight:600}
         <div class="dl-opt" onclick="dlExcel('location')">📍 Location (State + City)</div>
         <div class="dl-opt" onclick="dlExcel('age')">👥 Age & Gender</div>
         <div class="dl-opt" onclick="dlExcel('cancel')">❌ Cancellations</div>
+        <div class="dl-opt" onclick="dlExcel('mrp')">💰 MRP & Tests Analysis</div>
         <div class="dl-opt" onclick="dlExcel('all')" style="background:var(--purple3);color:var(--purple);font-weight:700">⬇ Full Report — All Sheets</div>
       </div>
     </button>
@@ -277,6 +278,7 @@ td.fw{color:var(--t1);font-weight:600}
       <div class="sb-item" id="nav-location" onclick="nav('location',this)"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Location</div>
       <div class="sb-item" id="nav-age" onclick="nav('age',this)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Age & Gender</div>
       <div class="sb-item" id="nav-cancel" onclick="nav('cancel',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Cancellations</div>
+      <div class="sb-item" id="nav-mrp" onclick="nav('mrp',this)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>MRP & Tests</div>
       <div class="sb-sect">Visuals</div>
       <div class="sb-item" id="nav-charts" onclick="nav('charts',this)"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Visual Charts</div>
     </nav>
@@ -327,7 +329,7 @@ function process(){
     r._age=parseFloat(f(r,'Patient Age','patient_age'))||0;r._gender=(f(r,'Gender','gender')||'').toLowerCase();
     r._canc=f(r,'Cancellation Reason','cancellation_reason');
     r._src=f(r,'Source Buckets Mis');r._ins=f(r,'Insurer Name');
-    r._mrp=parseFloat(f(r,'Order MRP'))||0;r._resched=f(r,'Reschedule');
+    r._mrp=parseFloat(f(r,'Order MRP'))||0;r._resched=f(r,'Reschedule');r._pkg=f(r,'Package / Test','package_test')||'Unknown';
   });
   const ahc=RAW.filter(r=>r._type==='AHC'),add=RAW.filter(r=>r._type==='Diagnostic Funnel');
   const allLabs=[...new Set(RAW.map(r=>r._lab))].sort();
@@ -467,7 +469,7 @@ function nav(page,el){
   document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('on'));
   if(el)el.classList.add('on');
   PAGE=page;killCharts();
-  const r={overview:pgOverview,dod:pgDod,labs:pgLabs,location:pgLoc,age:pgAge,cancel:pgCancel,charts:pgCharts};
+  const r={overview:pgOverview,dod:pgDod,labs:pgLabs,location:pgLoc,age:pgAge,cancel:pgCancel,mrp:pgMrp,charts:pgCharts};
   document.getElementById('main').innerHTML='';
   if(r[page])r[page]();
 }
@@ -929,6 +931,141 @@ function pgCharts(){
   },50);
 }
 
+
+// MRP & TESTS PAGE
+function pgMrp(){
+  const ahc=getAhc(),add=getAdd();
+  const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
+  const all=[...(showAhc?ahc:[]),...(showAdd?add:[])].filter(r=>r._mrp>0&&r._pkg);
+  
+  if(all.length===0){
+    document.getElementById('main').innerHTML=renderSelBar()+'<div class="card" style="text-align:center;padding:3rem;color:var(--t3)"><div style="font-size:42px;margin-bottom:1rem">💰</div><div style="font-size:14px">No MRP/Package data available for current filter</div><div style="font-size:12px;margin-top:8px">Try a different lab selection or type</div></div>';
+    return;
+  }
+  
+  // Aggregate by package
+  const pm={};
+  all.forEach(r=>{
+    const k=r._pkg;
+    if(!pm[k])pm[k]={pkg:k,count:0,total_mrp:0,completed:0,cancelled:0,realized:0,labs:new Set()};
+    pm[k].count++;
+    pm[k].total_mrp+=r._mrp;
+    pm[k].labs.add(r._lab);
+    if(r._st==='Completed'){pm[k].completed++;pm[k].realized+=r._mrp;}
+    if(r._st==='Cancelled')pm[k].cancelled++;
+  });
+  const pkgs=Object.values(pm).map(p=>({pkg:p.pkg,count:p.count,total_mrp:p.total_mrp,completed:p.completed,cancelled:p.cancelled,realized:p.realized,lab_count:p.labs.size,avg_mrp:r1(p.total_mrp/p.count),comp_pct:r1(p.completed/p.count*100),canc_pct:r1(p.cancelled/p.count*100)})).sort((a,z)=>z.total_mrp-a.total_mrp);
+  
+  // Compute min/max per package
+  const pkgMinMax={};
+  all.forEach(r=>{
+    if(!pkgMinMax[r._pkg])pkgMinMax[r._pkg]={min:r._mrp,max:r._mrp};
+    if(r._mrp<pkgMinMax[r._pkg].min)pkgMinMax[r._pkg].min=r._mrp;
+    if(r._mrp>pkgMinMax[r._pkg].max)pkgMinMax[r._pkg].max=r._mrp;
+  });
+  pkgs.forEach(p=>{p.min_mrp=pkgMinMax[p.pkg].min;p.max_mrp=pkgMinMax[p.pkg].max;});
+  
+  const totalBookedRev=all.reduce((a,r)=>a+r._mrp,0);
+  const completedAll=all.filter(r=>r._st==='Completed');
+  const totalRealizedRev=completedAll.reduce((a,r)=>a+r._mrp,0);
+  const totalLostRev=all.filter(r=>r._st==='Cancelled').reduce((a,r)=>a+r._mrp,0);
+  
+  // Per-lab top tests
+  const labsEntries=Object.entries(D.labsMap).filter(([n,l])=>(l.b>0||l.ab>0)&&(FL.length===0||FL.includes(n))).sort((a,z)=>(z[1].b+z[1].ab)-(a[1].b+a[1].ab));
+  const topLabs=labsEntries.slice(0,12);
+  
+  const labTests={};
+  topLabs.forEach(([labName])=>{
+    const labRecs=all.filter(r=>r._lab===labName);
+    const lpkg={};
+    labRecs.forEach(r=>{
+      if(!lpkg[r._pkg])lpkg[r._pkg]={pkg:r._pkg,count:0,total_mrp:0,realized:0,completed:0};
+      lpkg[r._pkg].count++;
+      lpkg[r._pkg].total_mrp+=r._mrp;
+      if(r._st==='Completed'){lpkg[r._pkg].realized+=r._mrp;lpkg[r._pkg].completed++;}
+    });
+    labTests[labName]=Object.values(lpkg).map(p=>({...p,avg_mrp:r1(p.total_mrp/p.count),comp_pct:r1(p.completed/p.count*100)})).sort((a,z)=>z.count-a.count).slice(0,5);
+  });
+  
+  // MRP bands
+  const bands=[{l:'Free / 0',mn:0,mx:0},{l:'1-300',mn:1,mx:300},{l:'301-550',mn:301,mx:550},{l:'551-1000',mn:551,mx:1000},{l:'1001-2000',mn:1001,mx:2000},{l:'2001-5000',mn:2001,mx:5000},{l:'5000+',mn:5001,mx:9999999}];
+  const bandData=bands.map(b=>{
+    const recs=all.filter(r=>r._mrp>=b.mn&&r._mrp<=b.mx);
+    const cnt=recs.length,comp_n=recs.filter(r=>r._st==='Completed').length;
+    return{l:b.l,count:cnt,completed:comp_n,total_rev:recs.reduce((a,r)=>a+r._mrp,0),realized_rev:recs.filter(r=>r._st==='Completed').reduce((a,r)=>a+r._mrp,0),comp_pct:cnt?r1(comp_n/cnt*100):0,share:r1(cnt/Math.max(1,all.length)*100)};
+  });
+  
+  document.getElementById('main').innerHTML=renderSelBar()+'<div class="kgrid">'+
+    '<div class="kcard cp"><div class="kl">Booked Revenue</div><div class="kv">'+String.fromCharCode(8377)+fmt(Math.round(totalBookedRev))+'</div><div class="ks">'+fmt(all.length)+' orders</div></div>'+
+    '<div class="kcard cg"><div class="kl">Realized Revenue</div><div class="kv">'+String.fromCharCode(8377)+fmt(Math.round(totalRealizedRev))+'</div><div class="ks">'+(totalBookedRev?r1(totalRealizedRev/totalBookedRev*100):0)+'% realization</div></div>'+
+    '<div class="kcard cr"><div class="kl">Lost Revenue</div><div class="kv">'+String.fromCharCode(8377)+fmt(Math.round(totalLostRev))+'</div><div class="ks">From cancellations</div></div>'+
+    '<div class="kcard cb"><div class="kl">Avg MRP</div><div class="kv">'+String.fromCharCode(8377)+fmt(Math.round(totalBookedRev/Math.max(1,all.length)))+'</div><div class="ks">Per order</div></div>'+
+    '<div class="kcard ct"><div class="kl">Unique Tests</div><div class="kv">'+fmt(pkgs.length)+'</div><div class="ks">Packages / tests</div></div>'+
+    '<div class="kcard ca"><div class="kl">Avg Completed MRP</div><div class="kv">'+String.fromCharCode(8377)+fmt(Math.round(totalRealizedRev/Math.max(1,completedAll.length)))+'</div><div class="ks">Per completion</div></div>'+
+    '</div>'+
+    '<div class="g2">'+
+      '<div class="card"><div class="ct">Top 10 Tests by Revenue</div>'+
+        '<div class="leg"><span class="li"><span class="lsq" style="background:'+C.purple+'"></span>Booked '+String.fromCharCode(8377)+'</span><span class="li"><span class="lsq" style="background:'+C.green+'"></span>Realized '+String.fromCharCode(8377)+'</span></div>'+
+        '<div class="cw" style="height:340px"><canvas id="mrp-top10"></canvas></div>'+
+      '</div>'+
+      '<div class="card"><div class="ct">MRP Band Distribution</div>'+
+        '<div class="leg"><span class="li"><span class="lsq" style="background:'+C.purple+'"></span>Orders</span><span class="li"><span class="lsq" style="background:'+C.green+'"></span>Completion %</span></div>'+
+        '<div class="cw" style="height:340px"><canvas id="mrp-band"></canvas></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="sec-title">Test-wise Performance Detail (Top 30)</div>'+
+    '<div class="card"><div class="tw"><table id="mrp-tests-tbl"></table></div></div>'+
+    '<div class="sec-title">Top Tests per Lab (Top 12 Labs - Top 5 Tests Each)</div>'+
+    '<div class="card"><div class="tw"><table id="mrp-perlab-tbl"></table></div></div>'+
+    '<div class="sec-title">MRP Band Detail</div>'+
+    '<div class="card"><div class="tw"><table id="mrp-band-tbl"></table></div></div>';
+  
+  setTimeout(function(){
+    const top10=pkgs.slice(0,10);
+    mkChart('mrp-top10',{type:'bar',data:{labels:top10.map(p=>p.pkg.length>22?p.pkg.slice(0,22)+'...':p.pkg),datasets:[{label:'Booked',data:top10.map(p=>p.total_mrp),backgroundColor:C.purple+'bb',borderRadius:3},{label:'Realized',data:top10.map(p=>p.realized),backgroundColor:C.green+'bb',borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{ticks:{color:'#8b83b8',font:{size:10},callback:function(v){return String.fromCharCode(8377)+(v>=1000?Math.round(v/1000)+'k':v)}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}}}})});
+    
+    mkChart('mrp-band',{type:'bar',data:{labels:bandData.map(b=>b.l),datasets:[{type:'bar',label:'Orders',data:bandData.map(b=>b.count),backgroundColor:C.purple+'bb',borderRadius:3,yAxisID:'y'},{type:'line',label:'Comp %',data:bandData.map(b=>b.comp_pct),borderColor:C.green,backgroundColor:'transparent',pointRadius:5,pointBackgroundColor:C.green,tension:.3,borderWidth:2,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}},y1:{position:'right',min:0,max:100,ticks:{color:'#8b83b8',font:{size:11},callback:function(v){return v+'%'}},grid:{drawOnChartArea:false}}}}});
+    
+    // Tests table
+    const top30=pkgs.slice(0,30);
+    let h1='<thead><tr><th>#</th><th>Test / Package</th><th>Orders</th><th>Labs</th><th>Avg MRP</th><th>Min</th><th>Max</th><th>Booked '+String.fromCharCode(8377)+'</th><th>Completed</th><th>Comp %</th><th>Cancelled</th><th>Realized '+String.fromCharCode(8377)+'</th></tr></thead><tbody>';
+    top30.forEach(function(p,i){
+      const cls=p.comp_pct>=70?'bg':p.comp_pct>=50?'bb':'br';
+      h1+='<tr><td style="color:var(--t3)">'+(i+1)+'</td><td class="fw" style="max-width:260px;overflow:hidden;text-overflow:ellipsis" title="'+p.pkg+'">'+p.pkg+'</td><td>'+fmt(p.count)+'</td><td>'+p.lab_count+'</td><td>'+String.fromCharCode(8377)+fmt(p.avg_mrp)+'</td><td>'+String.fromCharCode(8377)+fmt(p.min_mrp)+'</td><td>'+String.fromCharCode(8377)+fmt(p.max_mrp)+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(p.total_mrp))+'</td><td>'+fmt(p.completed)+'</td><td><span class="badge '+cls+'">'+p.comp_pct+'%</span></td><td>'+fmt(p.cancelled)+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(p.realized))+'</td></tr>';
+    });
+    const sumCnt=top30.reduce((a,p)=>a+p.count,0),sumBook=top30.reduce((a,p)=>a+p.total_mrp,0),sumComp=top30.reduce((a,p)=>a+p.completed,0),sumCanc=top30.reduce((a,p)=>a+p.cancelled,0),sumReal=top30.reduce((a,p)=>a+p.realized,0);
+    h1+='<tr style="background:var(--purple3);font-weight:700"><td class="fw" colspan="2">TOTAL (top 30)</td><td>'+fmt(sumCnt)+'</td><td>-</td><td>-</td><td>-</td><td>-</td><td>'+String.fromCharCode(8377)+fmt(Math.round(sumBook))+'</td><td>'+fmt(sumComp)+'</td><td>-</td><td>'+fmt(sumCanc)+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(sumReal))+'</td></tr></tbody>';
+    document.getElementById('mrp-tests-tbl').innerHTML=h1;
+    
+    // Per-lab table
+    let h2='<thead><tr><th>Lab</th><th>Rank</th><th>Test / Package</th><th>Orders</th><th>Avg MRP</th><th>Booked '+String.fromCharCode(8377)+'</th><th>Completed</th><th>Comp %</th><th>Realized '+String.fromCharCode(8377)+'</th></tr></thead><tbody>';
+    topLabs.forEach(function(entry){
+      const labName=entry[0];
+      const tests=labTests[labName]||[];
+      const labTotal=tests.reduce((a,t)=>a+t.total_mrp,0);
+      const labReal=tests.reduce((a,t)=>a+t.realized,0);
+      if(tests.length===0){h2+='<tr><td class="fw">'+labName+'</td><td colspan="8" style="color:var(--t3);font-style:italic">No MRP data</td></tr>';return;}
+      tests.forEach(function(t,j){
+        const cls=t.comp_pct>=70?'bg':t.comp_pct>=50?'bb':'br';
+        h2+='<tr'+(j===0?' style="border-top:2px solid var(--b2)"':'')+'>';
+        if(j===0){h2+='<td class="fw" rowspan="'+tests.length+'" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;vertical-align:top;background:var(--s2)" title="'+labName+'">'+labName+'<div style="font-size:10px;color:var(--t3);font-family:JetBrains Mono;margin-top:2px;font-weight:400">'+String.fromCharCode(8377)+fmt(Math.round(labReal))+' / '+String.fromCharCode(8377)+fmt(Math.round(labTotal))+'</div></td>';}
+        h2+='<td style="color:var(--t3)">'+(j+1)+'</td><td style="max-width:240px;overflow:hidden;text-overflow:ellipsis" title="'+t.pkg+'">'+t.pkg+'</td><td>'+fmt(t.count)+'</td><td>'+String.fromCharCode(8377)+fmt(t.avg_mrp)+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(t.total_mrp))+'</td><td>'+fmt(t.completed)+'</td><td><span class="badge '+cls+'">'+t.comp_pct+'%</span></td><td>'+String.fromCharCode(8377)+fmt(Math.round(t.realized))+'</td></tr>';
+      });
+    });
+    h2+='</tbody>';
+    document.getElementById('mrp-perlab-tbl').innerHTML=h2;
+    
+    // Band table
+    let h3='<thead><tr><th>MRP Band</th><th>Orders</th><th>% Share</th><th>Completed</th><th>Comp %</th><th>Booked '+String.fromCharCode(8377)+'</th><th>Realized '+String.fromCharCode(8377)+'</th><th>Realization %</th></tr></thead><tbody>';
+    bandData.forEach(function(b){
+      const cls=b.comp_pct>=70?'bg':b.comp_pct>=50?'bb':'br';
+      h3+='<tr><td class="fw">'+b.l+'</td><td>'+fmt(b.count)+'</td><td>'+b.share+'%</td><td>'+fmt(b.completed)+'</td><td><span class="badge '+cls+'">'+b.comp_pct+'%</span></td><td>'+String.fromCharCode(8377)+fmt(Math.round(b.total_rev))+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(b.realized_rev))+'</td><td>'+(b.total_rev?r1(b.realized_rev/b.total_rev*100):0)+'%</td></tr>';
+    });
+    h3+='<tr style="background:var(--purple3);font-weight:700"><td class="fw">TOTAL</td><td>'+fmt(all.length)+'</td><td>100%</td><td>'+fmt(completedAll.length)+'</td><td><span class="badge bp">'+(all.length?r1(completedAll.length/all.length*100):0)+'%</span></td><td>'+String.fromCharCode(8377)+fmt(Math.round(totalBookedRev))+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(totalRealizedRev))+'</td><td>'+(totalBookedRev?r1(totalRealizedRev/totalBookedRev*100):0)+'%</td></tr></tbody>';
+    document.getElementById('mrp-band-tbl').innerHTML=h3;
+  },50);
+}
+
 // ── EXCEL DOWNLOAD ────────────────────────────────────────────────────────
 function dlExcel(type){
   document.getElementById('dl-menu').classList.remove('on');
@@ -982,6 +1119,39 @@ function dlExcel(type){
     ...dowArr(ahc).map(d=>[d.d,d.b,d.c,d.comp+'%',d.cn,(d.b?r1(d.cn/d.b*100):0)+'%'])];
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(cRows),'Cancellation Reasons');
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(dRows),'Day of Week');
+  }
+  if(type==='mrp'||type==='all'){
+    const showA=FT==='ahc'||FT==='both',showD=FT==='add'||FT==='both';
+    const allRecs=[...(showA?ahc:[]),...(showD?add:[])].filter(r=>r._mrp>0&&r._pkg);
+    const pm={};
+    allRecs.forEach(r=>{const k=r._pkg;if(!pm[k])pm[k]={pkg:k,count:0,total:0,comp:0,canc:0,realized:0,labs:new Set()};pm[k].count++;pm[k].total+=r._mrp;pm[k].labs.add(r._lab);if(r._st==='Completed'){pm[k].comp++;pm[k].realized+=r._mrp;}if(r._st==='Cancelled')pm[k].canc++;});
+    const pkgsList=Object.values(pm).map(p=>({...p,avg:r1(p.total/p.count),comp_pct:r1(p.comp/p.count*100),labs:p.labs.size})).sort((a,z)=>z.total-a.total);
+    const tRows=[['#','Test / Package','Orders','Labs Offering','Avg MRP (₹)','Total Booked (₹)','Completed','Comp %','Cancelled','Realized Revenue (₹)'],
+    ...pkgsList.map((p,i)=>[i+1,p.pkg,p.count,p.labs,p.avg,Math.round(p.total),p.comp,p.comp_pct+'%',p.canc,Math.round(p.realized)])];
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(tRows),'Tests Analysis');
+    
+    // Per-lab top tests
+    const labsE=Object.entries(D.labsMap).filter(([n,l])=>(l.b>0||l.ab>0)&&(FL.length===0||FL.includes(n))).sort((a,z)=>(z[1].b+z[1].ab)-(a[1].b+a[1].ab)).slice(0,30);
+    const plRows=[['Lab','Rank','Test / Package','Orders','Avg MRP (₹)','Total Booked (₹)','Completed','Comp %','Realized (₹)']];
+    labsE.forEach(([labName])=>{
+      const labR=allRecs.filter(r=>r._lab===labName);
+      const lp={};
+      labR.forEach(r=>{if(!lp[r._pkg])lp[r._pkg]={pkg:r._pkg,count:0,total:0,comp:0,realized:0};lp[r._pkg].count++;lp[r._pkg].total+=r._mrp;if(r._st==='Completed'){lp[r._pkg].comp++;lp[r._pkg].realized+=r._mrp;}});
+      const tests=Object.values(lp).sort((a,z)=>z.count-a.count).slice(0,5);
+      tests.forEach((t,j)=>{plRows.push([labName,j+1,t.pkg,t.count,r1(t.total/t.count),Math.round(t.total),t.comp,r1(t.comp/t.count*100)+'%',Math.round(t.realized)]);});
+    });
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(plRows),'Top Tests Per Lab');
+    
+    // MRP band
+    const bds=[[0,0,'Free / ₹0'],[1,300,'₹1-300'],[301,550,'₹301-550'],[551,1000,'₹551-1000'],[1001,2000,'₹1001-2000'],[2001,5000,'₹2001-5000'],[5001,99999,'₹5000+']];
+    const bRows=[['MRP Band','Orders','% Share','Completed','Comp %','Total Booked (₹)','Realized (₹)','Realization %']];
+    bds.forEach(([mn,mx,l])=>{
+      const recs=allRecs.filter(r=>r._mrp>=mn&&r._mrp<=mx);
+      const cnt=recs.length,co=recs.filter(r=>r._st==='Completed').length;
+      const tot=recs.reduce((a,r)=>a+r._mrp,0),rea=recs.filter(r=>r._st==='Completed').reduce((a,r)=>a+r._mrp,0);
+      bRows.push([l,cnt,r1(cnt/Math.max(1,allRecs.length)*100)+'%',co,cnt?r1(co/cnt*100)+'%':'0%',Math.round(tot),Math.round(rea),tot?r1(rea/tot*100)+'%':'0%']);
+    });
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(bRows),'MRP Bands');
   }
   const fname='HealthAin_'+(type==='all'?'Full_Report':type.charAt(0).toUpperCase()+type.slice(1))+'_'+new Date().toISOString().slice(0,10)+'.xlsx';
   XLSX.writeFile(wb,fname);
