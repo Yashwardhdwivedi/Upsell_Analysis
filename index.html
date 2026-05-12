@@ -9,1293 +9,475 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root{
-  --bg:#f5f4fb;--s1:#fff;--s2:#f8f7fd;--s3:#f0eefb;--s4:#e8e5f8;
-  --b1:#e2dff4;--b2:#cdc8ef;--b3:#b4aee8;
-  --t1:#1a1535;--t2:#4a4270;--t3:#8b83b8;--t4:#c4bfe4;
-  --purple:#6c5ce7;--purple2:#a29bfe;--purple3:#dfe3ff;--purple4:#7c6df0;
-  --green:#00b894;--red:#e17055;--amber:#fdcb6e;--blue:#0984e3;--teal:#00cec9;--pink:#fd79a8;
-  --r:10px;--r2:6px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--t1);overflow:hidden}
-::selection{background:var(--purple3)}
-::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
-
-/* UPLOAD */
-#up{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#f5f4fb 0%,#ede9ff 100%);z-index:9999;padding:2rem}
-.up-logo{display:flex;align-items:center;gap:10px;margin-bottom:2rem}
-.logo-mark{width:36px;height:36px;background:var(--purple);border-radius:8px;display:flex;align-items:center;justify-content:center}
-.logo-mark svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
-.logo-text{font-size:18px;font-weight:700;color:var(--t1)}
-.logo-text span{color:var(--purple)}
-.up-h{font-size:clamp(28px,4.5vw,46px);font-weight:700;text-align:center;line-height:1.2;margin-bottom:.6rem}
-.up-h em{font-style:normal;color:var(--purple)}
-.up-sub{font-size:15px;color:var(--t2);text-align:center;max-width:420px;line-height:1.65;margin-bottom:2rem}
-.drop{width:100%;max-width:520px;border:2px dashed var(--b2);border-radius:16px;padding:2.5rem 2rem;text-align:center;cursor:pointer;transition:.2s;background:#fff;position:relative;box-shadow:0 4px 24px rgba(108,92,231,.06)}
-.drop:hover,.drop.on{border-color:var(--purple);background:#faf9ff}
-.drop-ico{width:52px;height:52px;background:var(--purple3);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
-.drop-ico svg{width:26px;height:26px;fill:none;stroke:var(--purple);stroke-width:2}
-.drop p{color:var(--t2);font-size:14px;margin-bottom:.3rem;font-weight:500}
-.drop small{font-size:12px;color:var(--t3);font-family:'JetBrains Mono',monospace}
-.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.up-note{margin-top:1.25rem;font-size:11px;color:var(--t4);font-family:'JetBrains Mono',monospace;max-width:480px;text-align:center;line-height:1.7}
-#up-err{color:var(--red);font-size:13px;margin-top:1rem;display:none}
-
-/* SHELL */
+:root{--bg:#f5f4fb;--s1:#fff;--s2:#f8f7fd;--s3:#f0eefb;--s4:#e8e5f8;--b1:#e2dff4;--b2:#cdc8ef;--b3:#b4aee8;--t1:#1a1535;--t2:#4a4270;--t3:#8b83b8;--t4:#c4bfe4;--purple:#6c5ce7;--purple2:#a29bfe;--purple3:#dfe3ff;--purple4:#7c6df0;--green:#00b894;--red:#e17055;--amber:#fdcb6e;--blue:#0984e3;--teal:#00cec9;--pink:#fd79a8;--r:10px;--r2:6px}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--t1);overflow:hidden}::selection{background:var(--purple3)}::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+#up{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#f5f4fb,#ede9ff);z-index:9999;padding:2rem}
+.up-logo{display:flex;align-items:center;gap:10px;margin-bottom:2rem}.logo-m{width:36px;height:36px;background:var(--purple);border-radius:8px;display:flex;align-items:center;justify-content:center}.logo-m svg{width:20px;height:20px;fill:#fff}.logo-t{font-size:18px;font-weight:700}.logo-t span{color:var(--purple)}
+.up-h{font-size:clamp(26px,4.5vw,44px);font-weight:700;text-align:center;line-height:1.2;margin-bottom:.6rem}.up-h em{font-style:normal;color:var(--purple)}.up-sub{font-size:15px;color:var(--t2);text-align:center;max-width:420px;line-height:1.65;margin-bottom:2rem}
+.drop{width:100%;max-width:520px;border:2px dashed var(--b2);border-radius:16px;padding:2.5rem 2rem;text-align:center;cursor:pointer;transition:.2s;background:#fff;position:relative;box-shadow:0 4px 24px rgba(108,92,231,.06)}.drop:hover,.drop.on{border-color:var(--purple);background:#faf9ff}.drop-ico{width:52px;height:52px;background:var(--purple3);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}.drop-ico svg{width:26px;height:26px;fill:none;stroke:var(--purple);stroke-width:2}.drop p{color:var(--t2);font-size:14px;margin-bottom:.3rem;font-weight:500}.drop small{font-size:12px;color:var(--t3)}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.up-note{margin-top:1.25rem;font-size:11px;color:var(--t4);max-width:480px;text-align:center;line-height:1.7}#up-err{color:var(--red);font-size:13px;margin-top:1rem;display:none}
 #app{display:none;height:100vh;flex-direction:column}
-.topbar{height:56px;background:#fff;border-bottom:1px solid var(--b1);display:flex;align-items:center;padding:0 1rem;gap:8px;flex-shrink:0;box-shadow:0 1px 4px rgba(108,92,231,.07);z-index:200;overflow:visible}
-.brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
-.brand-mark{width:30px;height:30px;background:var(--purple);border-radius:7px;display:flex;align-items:center;justify-content:center}
-.brand-mark svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
-.brand-name{font-size:14px;font-weight:700;white-space:nowrap}
-.brand-name span{color:var(--purple)}
-.top-meta{flex:1;font-size:11px;color:var(--t3);font-family:'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.gf{display:flex;align-items:center;gap:5px;flex-shrink:0}
-.gfl{font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
-.gf select{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:5px 8px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;outline:none}
-.gf select:focus{border-color:var(--purple)}
-.gf input[type=date]{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:5px 8px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;cursor:pointer}
-.gf input[type=date]:focus{border-color:var(--purple)}
-
-/* Date range filter */
-.date-range-bar{display:flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);padding:3px 8px;flex-shrink:0}
-.date-range-bar span{font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.date-range-bar input[type=date]{background:transparent;border:none;color:var(--t1);font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;cursor:pointer;padding:2px 4px}
-.date-range-bar input[type=date]::-webkit-calendar-picker-indicator{opacity:.5;cursor:pointer}
-.date-sep{color:var(--t4);font-size:12px}
-.btn-apply-date{padding:3px 10px;background:var(--purple);color:#fff;border:none;border-radius:4px;font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;white-space:nowrap}
-.btn-apply-date:hover{background:var(--purple4)}
-.btn-clear-date{padding:3px 8px;background:transparent;color:var(--t3);border:1px solid var(--b1);border-radius:4px;font-size:10px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap}
-.btn-clear-date:hover{color:var(--red);border-color:var(--red)}
-
-/* Multi-lab selector */
-.lab-picker{position:relative}
-.lab-trigger{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:5px 8px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px;min-width:120px;justify-content:space-between}
-.lab-trigger:hover{border-color:var(--purple)}
-.lab-trigger svg{width:10px;height:10px;fill:var(--t3);flex-shrink:0}
-.lab-dd{position:absolute;top:calc(100% + 4px);right:0;background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:300px;max-width:380px;max-height:420px;display:none;flex-direction:column;z-index:500}
-.lab-dd.on{display:flex}
-.lab-dd-head{padding:10px 12px;border-bottom:1px solid var(--b1);display:flex;gap:6px;align-items:center}
-.lab-dd-head input{flex:1;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);padding:5px 8px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;outline:none}
-.lab-dd-head input:focus{border-color:var(--purple)}
-.lab-dd-btn{padding:4px 9px;font-size:11px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);cursor:pointer;color:var(--t2);font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap}
-.lab-dd-btn:hover{background:var(--purple3);color:var(--purple);border-color:var(--purple)}
-.lab-dd-list{flex:1;overflow-y:auto;padding:6px 0}
-.lab-row{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;font-size:12px;color:var(--t1)}
-.lab-row:hover{background:var(--s3)}
-.lab-row input[type=checkbox]{accent-color:var(--purple);cursor:pointer;width:14px;height:14px;flex-shrink:0;pointer-events:none}
-.lab-row label{flex:1;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lab-row .cnt{font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;flex-shrink:0}
-.lab-dd-foot{padding:8px 12px;border-top:1px solid var(--b1);display:flex;gap:6px}
-.lab-dd-foot button{flex:1;padding:6px;font-size:12px;border-radius:var(--r2);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;border:1px solid var(--b1);background:#fff;color:var(--t2)}
-.lab-dd-foot button.primary{background:var(--purple);color:#fff;border-color:var(--purple)}
-.lab-dd-foot button:hover{filter:brightness(1.05)}
-
-/* Type toggle */
-.type-pick{display:flex;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);padding:2px}
-.tp-btn{padding:4px 9px;font-size:11px;border:none;background:transparent;color:var(--t2);border-radius:4px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;letter-spacing:.03em}
-.tp-btn.on{background:var(--purple);color:#fff}
-
-.btn-dl{padding:6px 12px;background:var(--purple);color:#fff;border:none;border-radius:var(--r2);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;display:flex;align-items:center;gap:5px;flex-shrink:0;position:relative}
-.btn-dl:hover{background:var(--purple4)}
-.dl-menu{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:240px;z-index:500;display:none;overflow:hidden}
-.dl-menu.on{display:block}
-.dl-menu-h{padding:8px 12px;font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--b1)}
-.dl-opt{padding:9px 12px;font-size:13px;color:var(--t1);cursor:pointer;border-bottom:1px solid var(--b1);text-align:left;font-weight:500}
-.dl-opt:last-child{border-bottom:none}
-.dl-opt:hover{background:var(--s3);color:var(--purple)}
-
-.btn-new{padding:5px 10px;background:transparent;border:1px solid var(--b1);color:var(--t2);border-radius:var(--r2);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;flex-shrink:0}
-.btn-new:hover{border-color:var(--purple);color:var(--purple)}
-
+.topbar{height:54px;background:#fff;border-bottom:1px solid var(--b1);display:flex;align-items:center;padding:0 1rem;gap:8px;flex-shrink:0;box-shadow:0 1px 4px rgba(108,92,231,.07);z-index:200;overflow-x:auto}
+.brand{display:flex;align-items:center;gap:8px;flex-shrink:0}.brand-m{width:28px;height:28px;background:var(--purple);border-radius:6px;display:flex;align-items:center;justify-content:center}.brand-m svg{width:14px;height:14px;fill:#fff}.brand-n{font-size:13px;font-weight:700;white-space:nowrap}.brand-n span{color:var(--purple)}
+.top-meta{flex:1;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:40px}
+.gf{display:flex;align-items:center;gap:4px;flex-shrink:0}.gfl{font-size:9px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.gf select,.gf input[type=date]{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:4px 6px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;outline:none}.gf select:focus,.gf input[type=date]:focus{border-color:var(--purple)}
+.lab-pk{position:relative}.lab-trig{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:4px 8px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px;min-width:120px;justify-content:space-between;white-space:nowrap}.lab-trig:hover{border-color:var(--purple)}.lab-trig svg{width:10px;height:10px;fill:var(--t3)}
+.lab-dd{position:absolute;top:calc(100% + 4px);right:0;background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:320px;max-width:400px;max-height:450px;display:none;flex-direction:column;z-index:300}.lab-dd.on{display:flex}
+.lab-dd-h{padding:8px 10px;border-bottom:1px solid var(--b1);display:flex;gap:4px;align-items:center}
+.lab-dd-h input{flex:1;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);padding:4px 8px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;outline:none}.lab-dd-h input:focus{border-color:var(--purple)}
+.lab-dd-b{padding:3px 8px;font-size:10px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);cursor:pointer;color:var(--t2);font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap}.lab-dd-b:hover{background:var(--purple3);color:var(--purple)}
+.lab-dd-l{flex:1;overflow-y:auto;padding:4px 0}
+.lab-r{display:flex;align-items:center;gap:7px;padding:5px 10px;cursor:pointer;font-size:12px;color:var(--t1)}.lab-r:hover{background:var(--s3)}.lab-r input[type=checkbox]{accent-color:var(--purple);cursor:pointer;width:14px;height:14px;flex-shrink:0;pointer-events:none}.lab-r span.ln{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lab-r .lc{font-size:10px;color:var(--t3);flex-shrink:0}
+.lab-dd-f{padding:6px 10px;border-top:1px solid var(--b1);display:flex;gap:6px}.lab-dd-f button{flex:1;padding:5px;font-size:12px;border-radius:var(--r2);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;border:1px solid var(--b1);background:#fff;color:var(--t2)}.lab-dd-f button.pr{background:var(--purple);color:#fff;border-color:var(--purple)}
+.tp{display:flex;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);padding:2px}.tp-b{padding:3px 9px;font-size:10px;border:none;background:transparent;color:var(--t2);border-radius:3px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600}.tp-b.on{background:var(--purple);color:#fff}
+.btn-dl{padding:5px 10px;background:var(--purple);color:#fff;border:none;border-radius:var(--r2);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;display:flex;align-items:center;gap:4px;flex-shrink:0;position:relative;white-space:nowrap}.btn-dl:hover{background:var(--purple4)}
+.dl-m{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:210px;z-index:300;display:none;overflow:hidden}.dl-m.on{display:block}.dl-m-h{padding:7px 12px;font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--b1)}.dl-o{padding:8px 12px;font-size:12px;color:var(--t1);cursor:pointer;border-bottom:1px solid var(--b1);font-weight:500}.dl-o:last-child{border-bottom:none}.dl-o:hover{background:var(--s3);color:var(--purple)}
+.btn-n{padding:4px 10px;background:transparent;border:1px solid var(--b1);color:var(--t2);border-radius:var(--r2);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;flex-shrink:0;white-space:nowrap}.btn-n:hover{border-color:var(--purple);color:var(--purple)}
 .body{display:flex;flex:1;overflow:hidden}
-
-/* SIDEBAR */
-.sb{width:190px;flex-shrink:0;background:#fff;border-right:1px solid var(--b1);overflow-y:auto;padding:.75rem 0}
-.sb-sect{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t4);padding:.6rem 1.1rem .25rem}
-.sb-item{display:flex;align-items:center;gap:9px;padding:9px 1.1rem;cursor:pointer;font-size:13px;color:var(--t2);border-left:2px solid transparent;font-weight:500}
-.sb-item:hover{background:var(--s3);color:var(--t1)}
-.sb-item.on{background:var(--purple3);color:var(--purple);border-left-color:var(--purple);font-weight:600}
-.sb-item svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8}
-
-/* MAIN */
+.sb{width:180px;flex-shrink:0;background:#fff;border-right:1px solid var(--b1);overflow-y:auto;padding:.5rem 0}
+.sb-s{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t4);padding:.5rem 1rem .2rem}
+.sb-i{display:flex;align-items:center;gap:8px;padding:8px 1rem;cursor:pointer;font-size:12px;color:var(--t2);border-left:2px solid transparent;font-weight:500}.sb-i:hover{background:var(--s3);color:var(--t1)}.sb-i.on{background:var(--purple3);color:var(--purple);border-left-color:var(--purple);font-weight:600}.sb-i svg{width:14px;height:14px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8}
 .main{flex:1;overflow-y:auto;padding:1.25rem;background:var(--bg)}
-
-/* Active date filter banner */
-.date-filter-banner{background:linear-gradient(90deg,var(--purple3),#e8e5f8);border:1px solid var(--b2);border-radius:var(--r);padding:8px 14px;margin-bottom:.75rem;display:flex;align-items:center;gap:10px;font-size:12px}
-.date-filter-banner .dfb-icon{font-size:16px}
-.date-filter-banner strong{color:var(--purple);font-weight:700}
-.date-filter-banner span{color:var(--t2)}
-.dfb-clear{margin-left:auto;font-size:11px;color:var(--red);cursor:pointer;font-weight:600;border:1px solid #f0b0a0;background:#fff5f3;border-radius:4px;padding:2px 8px}
-.dfb-clear:hover{background:#ffe8e3}
-
-/* Selection bar */
-.sel-bar{background:#fff;border:1px solid var(--b1);border-radius:var(--r);padding:10px 14px;margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px}
-.sel-bar .lbl{font-size:11px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.chip{display:inline-flex;align-items:center;gap:5px;background:var(--purple3);color:var(--purple);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;max-width:200px}
-.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip .x{cursor:pointer;font-weight:700;opacity:.6;flex-shrink:0}
-.chip .x:hover{opacity:1}
-
-/* KPI */
-.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:1rem}
-.kcard{background:#fff;border:1px solid var(--b1);border-radius:var(--r);padding:14px 16px;position:relative;box-shadow:0 1px 4px rgba(108,92,231,.05)}
-.kcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0}
-.kcard.cp::before{background:var(--purple)}.kcard.cg::before{background:var(--green)}.kcard.cr::before{background:var(--red)}.kcard.ca::before{background:var(--amber)}.kcard.ct::before{background:var(--teal)}.kcard.cb::before{background:var(--blue)}
-.kl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:5px}
-.kv{font-size:26px;font-weight:700;color:var(--t1);line-height:1}
-.ks{font-size:11px;color:var(--t3);margin-top:4px;font-family:'JetBrains Mono',monospace}
-
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;margin-bottom:.75rem}
-@media(max-width:960px){.g2,.g3{grid-template-columns:1fr}}
-
-.card{background:#fff;border:1px solid var(--b1);border-radius:var(--r);padding:16px;box-shadow:0 1px 4px rgba(108,92,231,.04)}
-.ct{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
-.ct em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400;color:var(--t3);font-size:11px}
-.cw{position:relative}
-
-.leg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
-.li{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t2);font-weight:500}
-.lsq{width:9px;height:9px;border-radius:2px;flex-shrink:0}
-
-.tw{overflow:auto;max-height:480px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-thead{position:sticky;top:0;z-index:1}
-th{background:var(--s3);padding:9px 10px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);white-space:nowrap;cursor:pointer;border-bottom:1px solid var(--b1)}
-th:hover{color:var(--purple)}
-td{padding:8px 10px;border-bottom:1px solid var(--b1);color:var(--t2);white-space:nowrap}
-tr:hover td{background:var(--s3)}
-td.fw{color:var(--t1);font-weight:600}
-
-.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:600}
-.bg{background:#d4faea;color:#00704e}.br{background:#fde8e4;color:#c0392b}.bb{background:#e3f0fd;color:#0056a0}.ba{background:#fef3cd;color:#856404}.bp{background:var(--purple3);color:var(--purple)}
-
-.tab-row{display:flex;gap:2px;background:var(--s3);border-radius:var(--r2);padding:3px;width:fit-content;margin-bottom:1rem;border:1px solid var(--b1)}
-.tab{padding:5px 14px;border:none;background:transparent;color:var(--t2);font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;border-radius:4px;cursor:pointer;font-weight:500}
-.tab.on{background:#fff;color:var(--purple);font-weight:700;box-shadow:0 1px 3px rgba(108,92,231,.15)}
-
-.search-box{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:6px 10px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;width:210px}
-.search-box:focus{border-color:var(--purple);background:#fff}
-.sort-sel{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:6px 10px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;outline:none}
-.sort-sel:focus{border-color:var(--purple)}
-.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:1rem;background:#fff;border:1px solid var(--b1);border-radius:var(--r);padding:10px 14px}
-.fl{font-size:11px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.sec-title{font-size:14px;font-weight:700;color:var(--t1);margin:1.25rem 0 .6rem;padding-left:8px;border-left:3px solid var(--purple)}
-
-.sum-box{background:var(--purple3);border:1px solid var(--b2);border-radius:var(--r);padding:12px 16px;margin-bottom:.75rem}
-.sum-box h4{font-size:12px;font-weight:700;color:var(--purple);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
-.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-.sum-item{background:#fff;border-radius:var(--r2);padding:8px 10px;border:1px solid var(--b1)}
-.sum-item .sv{font-size:18px;font-weight:700;color:var(--t1)}
-.sum-item .sl{font-size:10px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-
-/* AHC vs Add-on dual table */
-.dual-tbl thead tr.grp th{background:var(--purple3);color:var(--purple);text-align:center;font-size:10px;border-right:1px solid var(--b2)}
-.dual-tbl thead tr.grp th.gr-add{background:#e0f7f5;color:#008b8b}
-.dual-tbl thead tr.grp th.gr-tot{background:#e8e5f8;color:var(--t1)}
-.dual-tbl .sep-l{border-left:2px solid var(--b2)}
+.sel{background:#fff;border:1px solid var(--b1);border-radius:var(--r);padding:8px 12px;margin-bottom:.75rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sel .lbl{font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--purple3);color:var(--purple);padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;max-width:160px}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip .x{cursor:pointer;font-weight:700;opacity:.6;flex-shrink:0}.chip .x:hover{opacity:1}.chip-d{background:#e8f6ef;color:#006d5b}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:.75rem}
+.kc{background:#fff;border:1px solid var(--b1);border-radius:var(--r);padding:12px 14px;position:relative;box-shadow:0 1px 3px rgba(108,92,231,.04)}.kc::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;border-radius:var(--r) var(--r) 0 0}
+.kc.cp::before{background:var(--purple)}.kc.cg::before{background:var(--green)}.kc.cr::before{background:var(--red)}.kc.ca::before{background:var(--amber)}.kc.ct::before{background:var(--teal)}.kc.cb::before{background:var(--blue)}
+.kl{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:4px}.kv{font-size:22px;font-weight:700;color:var(--t1);line-height:1}.ks{font-size:10px;color:var(--t3);margin-top:3px;font-family:'JetBrains Mono',monospace}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;margin-bottom:.75rem}@media(max-width:960px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--b1);border-radius:var(--r);padding:14px;box-shadow:0 1px 3px rgba(108,92,231,.04)}.ct{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--t2);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}.ct em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400;color:var(--t3);font-size:10px}.cw{position:relative}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.li{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t2);font-weight:500}.lsq{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.tw{overflow:auto;max-height:480px}table{width:100%;border-collapse:collapse;font-size:11px}thead{position:sticky;top:0;z-index:1}th{background:var(--s3);padding:7px 8px;text-align:left;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);white-space:nowrap;border-bottom:1px solid var(--b1)}td{padding:6px 8px;border-bottom:1px solid var(--b1);color:var(--t2);white-space:nowrap}tr:hover td{background:var(--s3)}td.fw{color:var(--t1);font-weight:600}
+.badge{display:inline-flex;padding:1px 6px;border-radius:999px;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:600}.bg{background:#d4faea;color:#00704e}.br{background:#fde8e4;color:#c0392b}.bb{background:#e3f0fd;color:#0056a0}.ba{background:#fef3cd;color:#856404}.bp{background:var(--purple3);color:var(--purple)}
+.tab-r{display:flex;gap:2px;background:var(--s3);border-radius:var(--r2);padding:2px;width:fit-content;margin-bottom:.75rem;border:1px solid var(--b1)}.tab{padding:4px 12px;border:none;background:transparent;color:var(--t2);font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;border-radius:3px;cursor:pointer;font-weight:500}.tab.on{background:#fff;color:var(--purple);font-weight:700;box-shadow:0 1px 3px rgba(108,92,231,.15)}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:.75rem;background:#fff;border:1px solid var(--b1);border-radius:var(--r);padding:8px 12px}.fl{font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase}.sort-sel,.search-box{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:5px 8px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;outline:none}.search-box{width:180px}.search-box:focus,.sort-sel:focus{border-color:var(--purple);background:#fff}
+.sec-t{font-size:13px;font-weight:700;color:var(--t1);margin:1rem 0 .5rem;padding-left:7px;border-left:3px solid var(--purple)}
 </style>
 </head>
 <body>
-
-<!-- UPLOAD -->
 <div id="up">
-  <div class="up-logo">
-    <div class="logo-mark"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
-    <div class="logo-text">Upsell <span>Performance</span></div>
-  </div>
+  <div class="up-logo"><div class="logo-m"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div class="logo-t">Upsell <span>Performance</span></div></div>
   <h1 class="up-h">Upsell Performance<br><em>Dashboard</em></h1>
-  <p class="up-sub">Upload your AHC CSV — analyse any lab(s) across all metrics with downloadable Excel reports.</p>
-  <div class="drop" id="drop">
-    <div class="drop-ico"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div>
-    <p>Drop CSV file here, or click to browse</p>
-    <small>Supports AHC export format · CSV</small>
-    <input type="file" id="fin" accept=".csv">
-  </div>
-  <p class="up-note">Expected columns: Order Date · Appointment Date · Order Picked Up Date · Partner Name · Booking Type · Status · City · State · Patient Age · Gender · Cancellation Reason</p>
+  <p class="up-sub">Upload your AHC CSV to analyse lab performance, completion rates, MRP, location trends and more.</p>
+  <div class="drop" id="drop"><div class="drop-ico"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div><p>Drop CSV file here, or click to browse</p><small>Supports large CSV files (100K+ rows)</small><input type="file" id="fin" accept=".csv"></div>
+  <p class="up-note">Columns: Order Date · Appointment Date · Order Picked Up Date · Partner Name · Booking Type · Status · City · State · Patient Age · Gender · Cancellation Reason · Package/Test · Order MRP</p>
   <div id="up-err"></div>
 </div>
-
-<!-- APP -->
 <div id="app">
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
-      <div class="brand-name">Upsell <span>Performance</span></div>
-    </div>
+    <div class="brand"><div class="brand-m"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div class="brand-n">Upsell <span>Performance</span></div></div>
     <div class="top-meta" id="tmeta">—</div>
-
-    <!-- DATE RANGE FILTER -->
-    <div class="date-range-bar">
-      <span>From</span>
-      <input type="date" id="dr-from" onchange="checkDateChange()">
-      <span class="date-sep">→</span>
-      <span>To</span>
-      <input type="date" id="dr-to" onchange="checkDateChange()">
-      <button class="btn-apply-date" onclick="applyDateRange()">Apply</button>
-      <button class="btn-clear-date" onclick="clearDateRange()">✕</button>
-    </div>
-
-    <div class="gf">
-      <span class="gfl">Labs</span>
-      <div class="lab-picker">
-        <button class="lab-trigger" id="lab-trigger-btn" onclick="toggleLabDD(event)">
-          <span id="lab-trigger-label">All Labs</span>
-          <svg viewBox="0 0 12 12"><path d="M6 9L1 3h10z"/></svg>
-        </button>
-        <div class="lab-dd" id="lab-dd">
-          <div class="lab-dd-head">
-            <input type="text" id="lab-search" placeholder="Search labs..." oninput="filterLabList()">
-            <button class="lab-dd-btn" onclick="selAll()">All</button>
-            <button class="lab-dd-btn" onclick="selNone()">None</button>
-          </div>
-          <div class="lab-dd-list" id="lab-list"></div>
-          <div class="lab-dd-foot">
-            <button onclick="closeLabDD()">Cancel</button>
-            <button class="primary" onclick="applyLabSel()">Apply</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="gf">
-      <span class="gfl">Type</span>
-      <div class="type-pick">
-        <button class="tp-btn on" id="tp-ahc" onclick="setType('ahc')">AHC</button>
-        <button class="tp-btn" id="tp-add" onclick="setType('add')">Add-on</button>
-        <button class="tp-btn" id="tp-both" onclick="setType('both')">Both</button>
-      </div>
-    </div>
-
-    <div class="gf">
-      <span class="gfl">Date</span>
-      <select id="gf-date" onchange="applyF()">
-        <option value="od">Order Date</option>
-        <option value="pu">Picked Up Date</option>
-        <option value="ap">Appointment Date</option>
-      </select>
-    </div>
-
-    <button class="btn-dl" onclick="toggleDl(event)">
-      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Excel
-      <div class="dl-menu" id="dl-menu" onclick="event.stopPropagation()">
-        <div class="dl-menu-h">Download Excel Report</div>
-        <div class="dl-opt" onclick="dlExcel('overview')">📊 Summary Overview</div>
-        <div class="dl-opt" onclick="dlExcel('labs')">🏥 All Labs Data</div>
-        <div class="dl-opt" onclick="dlExcel('dod')">📅 Day on Day</div>
-        <div class="dl-opt" onclick="dlExcel('location')">📍 Location (State + City)</div>
-        <div class="dl-opt" onclick="dlExcel('age')">👥 Age &amp; Gender</div>
-        <div class="dl-opt" onclick="dlExcel('cancel')">❌ Cancellations</div>
-        <div class="dl-opt" onclick="dlExcel('mrp')">💰 MRP &amp; Tests Analysis</div>
-        <div class="dl-opt" onclick="dlExcel('all')" style="background:var(--purple3);color:var(--purple);font-weight:700">⬇ Full Report — All Sheets</div>
-      </div>
-    </button>
-
-    <button class="btn-new" onclick="resetApp()">↩ New file</button>
+    <div class="gf"><span class="gfl">Labs</span><div class="lab-pk"><button class="lab-trig" onclick="toggleLabDD(event)"><span id="lab-tl">All Labs</span><svg viewBox="0 0 12 12"><path d="M6 9L1 3h10z"/></svg></button><div class="lab-dd" id="lab-dd"><div class="lab-dd-h"><input type="text" id="lab-q" placeholder="Search labs..." oninput="renderLL()"><button class="lab-dd-b" onclick="labAll()">All</button><button class="lab-dd-b" onclick="labNone()">None</button></div><div class="lab-dd-l" id="lab-list"></div><div class="lab-dd-f"><button onclick="closeLabDD()">Cancel</button><button class="pr" onclick="applyLabs()">Apply</button></div></div></div></div>
+    <div class="gf"><span class="gfl">Type</span><div class="tp"><button class="tp-b on" id="tp-ahc" onclick="setTp('ahc')">AHC</button><button class="tp-b" id="tp-add" onclick="setTp('add')">Add-on</button><button class="tp-b" id="tp-both" onclick="setTp('both')">Both</button></div></div>
+    <div class="gf"><span class="gfl">Date</span><select id="gf-dt" onchange="apply()"><option value="od">Order Date</option><option value="pu">Pickup Date</option><option value="ap">Appt Date</option></select></div>
+    <div class="gf"><span class="gfl">From</span><input type="date" id="gf-from" onchange="apply()"></div>
+    <div class="gf"><span class="gfl">To</span><input type="date" id="gf-to" onchange="apply()"></div>
+    <button class="btn-dl" onclick="toggleDl(event)">⬇ Excel<div class="dl-m" id="dl-m" onclick="event.stopPropagation()"><div class="dl-m-h">Download</div><div class="dl-o" onclick="dlX('overview')">📊 Summary</div><div class="dl-o" onclick="dlX('labs')">🏥 All Labs</div><div class="dl-o" onclick="dlX('dod')">📅 Day on Day</div><div class="dl-o" onclick="dlX('location')">📍 Location</div><div class="dl-o" onclick="dlX('age')">👥 Age & Gender</div><div class="dl-o" onclick="dlX('cancel')">❌ Cancellations</div><div class="dl-o" onclick="dlX('mrp')">💰 MRP & Tests</div><div class="dl-o" onclick="dlX('all')" style="background:var(--purple3);color:var(--purple);font-weight:700">⬇ Full Report</div></div></button>
+    <button class="btn-n" onclick="resetApp()">↩ New</button>
   </header>
-
   <div class="body">
     <nav class="sb">
-      <div class="sb-sect">Overview</div>
-      <div class="sb-item on" id="nav-overview" onclick="nav('overview',this)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Summary</div>
-      <div class="sb-sect">Performance</div>
-      <div class="sb-item" id="nav-dod" onclick="nav('dod',this)"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Day on Day</div>
-      <div class="sb-item" id="nav-labs" onclick="nav('labs',this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>All Labs</div>
-      <div class="sb-sect">Analysis</div>
-      <div class="sb-item" id="nav-location" onclick="nav('location',this)"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Location</div>
-      <div class="sb-item" id="nav-age" onclick="nav('age',this)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Age &amp; Gender</div>
-      <div class="sb-item" id="nav-cancel" onclick="nav('cancel',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Cancellations</div>
-      <div class="sb-item" id="nav-mrp" onclick="nav('mrp',this)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>MRP &amp; Tests</div>
-      <div class="sb-sect">Visuals</div>
-      <div class="sb-item" id="nav-charts" onclick="nav('charts',this)"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Visual Charts</div>
+      <div class="sb-s">Overview</div>
+      <div class="sb-i on" id="nav-overview" onclick="nav('overview',this)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Summary</div>
+      <div class="sb-s">Performance</div>
+      <div class="sb-i" id="nav-dod" onclick="nav('dod',this)"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Day on Day</div>
+      <div class="sb-i" id="nav-labs" onclick="nav('labs',this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>All Labs</div>
+      <div class="sb-s">Analysis</div>
+      <div class="sb-i" id="nav-location" onclick="nav('location',this)"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Location</div>
+      <div class="sb-i" id="nav-age" onclick="nav('age',this)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Age & Gender</div>
+      <div class="sb-i" id="nav-cancel" onclick="nav('cancel',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Cancellations</div>
+      <div class="sb-i" id="nav-mrp" onclick="nav('mrp',this)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>MRP & Tests</div>
+      <div class="sb-s">Visuals</div>
+      <div class="sb-i" id="nav-charts" onclick="nav('charts',this)"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Visual Charts</div>
     </nav>
     <main class="main" id="main"></main>
   </div>
 </div>
-
 <script>
-// ── STATE ─────────────────────────────────────────────────────────────────
-let RAW=[],D={},charts={},PAGE='overview';
-let FL=[];      // selected labs (empty = ALL)
-let FT='ahc';   // type: ahc / add / both
-let FD='od';    // date field key
-let pendingSel=[];   // staging for lab dropdown
-let DR_FROM='';      // active date range from (YYYY-MM-DD)
-let DR_TO='';        // active date range to (YYYY-MM-DD)
-let DR_FROM_STAGE='';// input staging
-let DR_TO_STAGE='';
+/* === STATE === */
+var RAW=[],IDX={},charts={},PAGE='overview';
+var FL=[],FT='ahc',FD='od',DF='',DT='';
+var pendL=[];
+var CC={purple:'#6c5ce7',green:'#00b894',red:'#e17055',amber:'#fdcb6e',blue:'#0984e3',teal:'#00cec9',pink:'#fd79a8'};
+var PAL=[CC.purple,CC.green,CC.red,CC.amber,CC.blue,CC.teal,CC.pink,'#a29bfe','#55efc4','#fab1a0'];
+var R='\u20B9';
 
-const C={purple:'#6c5ce7',purple2:'#a29bfe',green:'#00b894',red:'#e17055',amber:'#fdcb6e',blue:'#0984e3',teal:'#00cec9',pink:'#fd79a8'};
-const PAL=[C.purple,C.green,C.red,C.amber,C.blue,C.teal,C.pink,'#a29bfe','#55efc4','#fab1a0'];
+/* === UPLOAD === */
+var drop=document.getElementById('drop'),fin=document.getElementById('fin');
+drop.addEventListener('dragover',function(e){e.preventDefault();drop.classList.add('on')});
+drop.addEventListener('dragleave',function(){drop.classList.remove('on')});
+drop.addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('on');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
+fin.addEventListener('change',function(e){if(e.target.files[0])load(e.target.files[0])});
+document.addEventListener('click',function(e){if(!e.target.closest('.lab-pk'))closeLabDD();if(!e.target.closest('.btn-dl'))document.getElementById('dl-m').classList.remove('on');});
 
-// ── UPLOAD ────────────────────────────────────────────────────────────────
-const drop=document.getElementById('drop'),fin=document.getElementById('fin');
-drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('on')});
-drop.addEventListener('dragleave',()=>drop.classList.remove('on'));
-drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('on');const f=e.dataTransfer.files[0];if(f)load(f)});
-fin.addEventListener('change',e=>{if(e.target.files[0])load(e.target.files[0])});
+function load(f){drop.querySelector('p').textContent='Processing '+f.name+'...';Papa.parse(f,{header:true,skipEmptyLines:true,complete:function(r){RAW=r.data;try{process();launch()}catch(e){showErr('Error: '+e.message)}},error:function(e){showErr(e.message)}});}
+function showErr(m){var el=document.getElementById('up-err');el.textContent=m;el.style.display='block';drop.querySelector('p').textContent='Drop CSV file here, or click to browse';}
+function resetApp(){RAW=[];IDX={};killC();document.getElementById('up').style.display='flex';document.getElementById('app').style.display='none';fin.value='';FL=[];FT='ahc';FD='od';DF='';DT='';}
+function toggleDl(e){e.stopPropagation();document.getElementById('dl-m').classList.toggle('on');}
 
-document.addEventListener('click',e=>{
-  if(!e.target.closest('.lab-picker'))closeLabDD();
-  if(!e.target.closest('.btn-dl'))document.getElementById('dl-menu')?.classList.remove('on');
-});
+/* === FIELD HELPER === */
+function g(row){for(var i=1;i<arguments.length;i++){var v=row[arguments[i]];if(v!==undefined&&v!==null&&v!=='')return String(v).trim();}return '';}
+/* Normalize date: "2026-05-10 00:00:00" -> "2026-05-10" */
+function nd(s){if(!s)return '';var i=s.indexOf(' ');return i>0?s.substring(0,i):s.substring(0,10);}
 
-function load(f){
-  drop.querySelector('p').textContent='Processing…';
-  Papa.parse(f,{header:true,skipEmptyLines:true,complete:r=>{
-    RAW=r.data;
-    try{process();launch();}catch(e){showErr('Error: '+e.message);}
-  },error:e=>showErr(e.message)});
-}
-function showErr(m){const el=document.getElementById('up-err');el.textContent=m;el.style.display='block';drop.querySelector('p').textContent='Drop CSV file here, or click to browse';}
-function resetApp(){RAW=[];D={};killCharts();document.getElementById('up').style.display='flex';document.getElementById('app').style.display='none';fin.value='';FL=[];FT='ahc';FD='od';DR_FROM='';DR_TO='';document.getElementById('dr-from').value='';document.getElementById('dr-to').value='';}
-
-// ── FIELD HELPERS ─────────────────────────────────────────────────────────
-function f(row,...ns){for(let n of ns){const v=row[n];if(v!==undefined&&v!==null&&v!=='')return String(v).trim();}return'';}
-
-// Extract just YYYY-MM-DD from a datetime string
-function parseDate(s){
-  if(!s||!s.trim())return'';
-  const t=s.trim();
-  // Handles "YYYY-MM-DD HH:MM:SS" or "YYYY-MM-DD" or "DD/MM/YYYY" etc.
-  const m=t.match(/^(\d{4}-\d{2}-\d{2})/);
-  if(m)return m[1];
-  const m2=t.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
-  if(m2)return m2[3]+'-'+m2[2]+'-'+m2[1];
-  return t.slice(0,10);
-}
-
+/* === PROCESS — Build indexes for fast filtering === */
 function process(){
-  RAW.forEach(r=>{
-    r._od=parseDate(f(r,'Order Date','order_date'));
-    r._pu=parseDate(f(r,'Order Picked Up Date'));
-    r._ap=parseDate(f(r,'Appointment Date'));
-    r._lab=f(r,'Partner Name','partner_name')||'Unknown';
-    r._type=f(r,'Booking Type','booking_type');
-    r._st=f(r,'Status','status');
-    r._city=(f(r,'City','city')||'').replace(/\s+/g,' ').trim();
-    r._state=(f(r,'State','state')||'').replace(/\s+/g,' ').trim();
-    r._age=parseFloat(f(r,'Patient Age','patient_age'))||0;
-    r._gender=(f(r,'Gender','gender')||'').toLowerCase();
-    r._canc=f(r,'Cancellation Reason','Cancellation Reason','Cancel Reson','cancellation_reason');
-    r._src=f(r,'Source Buckets Mis');
-    r._ins=f(r,'Insurer Name');
-    r._mrp=parseFloat(f(r,'Order MRP'))||0;
-    r._resched=f(r,'Reschedule');
-    r._pkg=f(r,'Package / Test','package_test')||'Unknown';
-  });
-
-  const ahc=RAW.filter(r=>r._type==='AHC');
-  const add=RAW.filter(r=>r._type==='Diagnostic Funnel');
-
-  // All unique SORTED dates across the dataset
-  const allDates=[...new Set(RAW.map(r=>r._od).filter(Boolean))].sort();
-  const allLabs=[...new Set(RAW.map(r=>r._lab))].sort();
-
-  const labsMap={};
-  allLabs.forEach(l=>{
-    const la=ahc.filter(r=>r._lab===l),ld=add.filter(r=>r._lab===l);
-    const b=la.length,c=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld),acn=canc(ld);
-    labsMap[l]={b,c,cn,ab,ac,acn,
-      comp:b?r1(c/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,
-      conf:la.filter(r=>r._st==='Confirmed').length,pc:la.filter(r=>r._st==='Partial Completed').length,
-      total:b+ab,total_c:c+ac,total_cn:cn+acn};
-  });
-
-  D={ahc,add,allLabs,allDates,labsMap,
-    overall:calcOverall(ahc,add,labsMap)};
+  var t0=performance.now();
+  /* Parse fields once */
+  var i,r,len=RAW.length;
+  for(i=0;i<len;i++){
+    r=RAW[i];
+    r._od=nd(g(r,'Order Date','order_date'));
+    r._pu=nd(g(r,'Order Picked Up Date'));
+    r._ap=nd(g(r,'Appointment Date'));
+    r._lab=g(r,'Partner Name','partner_name')||'Unknown';
+    r._type=g(r,'Booking Type','booking_type');
+    r._st=g(r,'Status','status');
+    r._city=(g(r,'City','city')||'').replace(/\s+/g,' ');
+    r._state=(g(r,'State','state')||'').replace(/\s+/g,' ');
+    r._age=parseFloat(g(r,'Patient Age','patient_age'))||0;
+    r._gender=(g(r,'Gender','gender')||'').toLowerCase();
+    r._canc=g(r,'Cancellation Reason','cancellation_reason');
+    r._src=g(r,'Source Buckets Mis');
+    r._ins=g(r,'Insurer Name');
+    r._mrp=parseFloat(g(r,'Order MRP'))||0;
+    r._pkg=g(r,'Package / Test','package_test')||'Unknown';
+  }
+  /* Build indexes */
+  var dateSet={},labSet={};
+  for(i=0;i<len;i++){r=RAW[i];if(r._od)dateSet[r._od]=1;labSet[r._lab]=1;}
+  IDX.allDates=Object.keys(dateSet).sort();
+  IDX.allLabs=Object.keys(labSet).sort();
+  /* Per-lab pre-computed stats */
+  var lm={};
+  for(i=0;i<len;i++){
+    r=RAW[i];var lab=r._lab;
+    if(!lm[lab])lm[lab]={b:0,c:0,cn:0,ab:0,ac:0,acn:0,conf:0,pc:0};
+    var m=lm[lab];
+    if(r._type==='AHC'){m.b++;if(r._st==='Completed')m.c++;if(r._st==='Cancelled')m.cn++;if(r._st==='Confirmed')m.conf++;if(r._st==='Partial Completed')m.pc++;}
+    else if(r._type==='Diagnostic Funnel'){m.ab++;if(r._st==='Completed')m.ac++;if(r._st==='Cancelled')m.acn++;}
+  }
+  for(var k in lm){var m=lm[k];m.comp=m.b?r1(m.c/m.b*100):0;m.canc=m.b?r1(m.cn/m.b*100):0;m.add_comp=m.ab?r1(m.ac/m.ab*100):0;m.total=m.b+m.ab;m.total_c=m.c+m.ac;m.total_cn=m.cn+m.acn;}
+  IDX.labsMap=lm;
+  console.log('Processed '+len+' rows in '+Math.round(performance.now()-t0)+'ms');
 }
 
-function comp(a){return a.filter(r=>r._st==='Completed').length;}
-function canc(a){return a.filter(r=>r._st==='Cancelled').length;}
+/* === FILTERED DATA — optimized single pass === */
+function dk(){return{od:'_od',pu:'_pu',ap:'_ap'}[FD]||'_od';}
+function getFiltered(){
+  var key=dk(),i,r,len=RAW.length,hasLab=FL.length>0,labSet={};
+  if(hasLab)for(i=0;i<FL.length;i++)labSet[FL[i]]=1;
+  var ahc=[],add=[];
+  for(i=0;i<len;i++){
+    r=RAW[i];
+    if(hasLab&&!labSet[r._lab])continue;
+    var d=r[key];
+    if(DF&&d<DF)continue;
+    if(DT&&d>DT)continue;
+    if(r._type==='AHC')ahc.push(r);
+    else if(r._type==='Diagnostic Funnel')add.push(r);
+  }
+  return{ahc:ahc,add:add};
+}
+function cmp(a){var c=0;for(var i=0;i<a.length;i++)if(a[i]._st==='Completed')c++;return c;}
+function cnc(a){var c=0;for(var i=0;i<a.length;i++)if(a[i]._st==='Cancelled')c++;return c;}
 function r1(v){return Math.round(v*10)/10;}
 function fmt(n){return(n||0).toLocaleString();}
+function sA(){return FT==='ahc'||FT==='both';}
+function sD(){return FT==='add'||FT==='both';}
 
-function calcOverall(ahc,add,lm){
-  const b=ahc.length,c=comp(ahc),cn=canc(ahc),ab=add.length,ac=comp(add),acn=canc(add);
-  return{b,c,cn,ab,ac,acn,
-    conf:ahc.filter(r=>r._st==='Confirmed').length,
-    comp:b?r1(c/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,
-    total_labs:Object.values(lm).filter(l=>l.b>0).length,total:RAW.length};
-}
-
-// ── DATE RANGE FILTER LOGIC ───────────────────────────────────────────────
-function checkDateChange(){
-  // just store staging values; Apply button commits them
-  DR_FROM_STAGE=document.getElementById('dr-from').value;
-  DR_TO_STAGE=document.getElementById('dr-to').value;
-}
-
-function applyDateRange(){
-  DR_FROM=document.getElementById('dr-from').value;
-  DR_TO=document.getElementById('dr-to').value;
-  nav(PAGE,document.getElementById('nav-'+PAGE));
-}
-
-function clearDateRange(){
-  DR_FROM='';DR_TO='';
-  document.getElementById('dr-from').value='';
-  document.getElementById('dr-to').value='';
-  nav(PAGE,document.getElementById('nav-'+PAGE));
-}
-
-// Filter row by currently active date range using the selected date field key
-function inDateRange(r){
-  if(!DR_FROM&&!DR_TO)return true;
-  const dk={od:'_od',pu:'_pu',ap:'_ap'}[FD];
-  const d=r[dk];
-  if(!d)return false;
-  if(DR_FROM&&d<DR_FROM)return false;
-  if(DR_TO&&d>DR_TO)return false;
-  return true;
-}
-
-function renderDateBanner(){
-  if(!DR_FROM&&!DR_TO)return'';
-  const from=DR_FROM||'—',to=DR_TO||'—';
-  return`<div class="date-filter-banner"><span class="dfb-icon">📅</span><span>Filtered: <strong>${from}</strong> → <strong>${to}</strong></span><span class="dfb-clear" onclick="clearDateRange()">✕ Clear</span></div>`;
-}
-
-// ── FILTERED DATA ─────────────────────────────────────────────────────────
-function getAhc(){
-  let a=FL.length===0?D.ahc:D.ahc.filter(r=>FL.includes(r._lab));
-  return a.filter(r=>inDateRange(r));
-}
-function getAdd(){
-  let a=FL.length===0?D.add:D.add.filter(r=>FL.includes(r._lab));
-  return a.filter(r=>inDateRange(r));
-}
-
-function locArr(ahc,add,k,top){
-  const names=[...new Set([...ahc,...add].map(r=>r[k]).filter(Boolean))];
-  return names.map(n=>{
-    const la=ahc.filter(r=>r[k]===n),ld=add.filter(r=>r[k]===n);
-    const b=la.length,c=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld),acn=canc(ld);
-    return{name:n,b,c,cn,ab,ac,acn,comp:b?r1(c/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0};
-  }).sort((a,z)=>(z.b+z.ab)-(a.b+a.ab)).slice(0,top);
-}
-
-function ageArr(ahc,add){
-  return[{l:'0-18',mn:0,mx:18},{l:'19-30',mn:19,mx:30},{l:'31-45',mn:31,mx:45},{l:'46-60',mn:46,mx:60},{l:'60+',mn:61,mx:200}].map(({l,mn,mx})=>{
-    const la=ahc.filter(r=>r._age>=mn&&r._age<=mx),ld=add.filter(r=>r._age>=mn&&r._age<=mx);
-    const b=la.length,c=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld),acn=canc(ld);
-    return{l,b,c,cn,ab,ac,acn,comp:b?r1(c/b*100):0,add_comp:ab?r1(ac/ab*100):0};
-  });
-}
-
-function genArr(ahc,add){
-  return['male','female'].map(g=>{
-    const la=ahc.filter(r=>r._gender===g),ld=add.filter(r=>r._gender===g);
-    const b=la.length,c=comp(la);
-    return{g:g.charAt(0).toUpperCase()+g.slice(1),b,c,cn:canc(la),ab:ld.length,ac:comp(ld),comp:b?r1(c/b*100):0};
-  });
-}
-
-function cancArr(ahc,add){
-  const m={};
-  ahc.filter(r=>r._st==='Cancelled').forEach(r=>{const k=r._canc||'Not specified';m[k]=m[k]||{ahc:0,add:0};m[k].ahc++;});
-  add.filter(r=>r._st==='Cancelled').forEach(r=>{const k=r._canc||'Not specified';m[k]=m[k]||{ahc:0,add:0};m[k].add++;});
-  return Object.entries(m).sort((a,b)=>(b[1].ahc+b[1].add)-(a[1].ahc+a[1].add)).slice(0,15).map(([r,o])=>({r,ahc:o.ahc,add:o.add,total:o.ahc+o.add}));
-}
-
-function dowArr(ahc){
-  const ord=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],m={};
-  ahc.forEach(r=>{
-    if(!r._od)return;
-    const d=new Date(r._od+'T00:00:00');
-    if(isNaN(d))return;
-    const k=d.toLocaleDateString('en-US',{weekday:'short'});
-    if(!m[k])m[k]={b:0,c:0,cn:0};
-    m[k].b++;if(r._st==='Completed')m[k].c++;if(r._st==='Cancelled')m[k].cn++;
-  });
-  return ord.filter(d=>m[d]).map(d=>({d,b:m[d].b,c:m[d].c,cn:m[d].cn,comp:m[d].b?r1(m[d].c/m[d].b*100):0}));
-}
-
-function srcArr(ahc){const m={};ahc.forEach(r=>{const k=r._src||'Unknown';m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([s,c])=>({s,c}));}
-function insArr(ahc){const m={};ahc.forEach(r=>{const k=r._ins||'Unknown';m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([i,c])=>({i,c}));}
-
-// dodArr now uses the filtered ahc/add (which already have date range applied)
-// and sorts dates correctly as YYYY-MM-DD strings
-function dodArr(ahc,add,dk){
-  const dates=[...new Set([...ahc,...add].map(r=>r[dk]).filter(Boolean))].sort(); // lexicographic = chronological for YYYY-MM-DD
-  return dates.map(dt=>{
-    const la=ahc.filter(r=>r[dk]===dt),ld=add.filter(r=>r[dk]===dt);
-    const day=new Date(dt+'T00:00:00');
-    return{dt,day:isNaN(day)?'':day.toLocaleDateString('en-US',{weekday:'short'}),
-      b:la.length,c:comp(la),cn:canc(la),ab:ld.length,ac:comp(ld),acn:canc(ld)};
-  });
-}
-
-function getDod(){
-  const ahc=getAhc(),add=getAdd();
-  const dk={od:'_od',pu:'_pu',ap:'_ap'}[FD];
-  return dodArr(ahc,add,dk);
-}
-
-// ── LAUNCH ────────────────────────────────────────────────────────────────
-function launch(){
-  pendingSel=[];
-  buildLabMap(); // rebuild labsMap from full RAW
-  renderLabList();
-
-  const O=D.overall;
-  const d0=D.allDates[0]||'—',dN=D.allDates[D.allDates.length-1]||'—';
-  document.getElementById('tmeta').textContent=`${fmt(O.total)} records · ${d0} → ${dN} · ${O.total_labs} labs`;
-
-  // Set default date range inputs from data
-  if(D.allDates.length){
-    document.getElementById('dr-from').value=D.allDates[0];
-    document.getElementById('dr-to').value=D.allDates[D.allDates.length-1];
-    // Don't set DR_FROM/DR_TO yet — leave as empty so it shows ALL initially
+/* === LAB PICKER — fixed checkbox === */
+function toggleLabDD(e){e.stopPropagation();var dd=document.getElementById('lab-dd');dd.classList.toggle('on');if(dd.classList.contains('on')){pendL=FL.slice();renderLL();document.getElementById('lab-q').value='';document.getElementById('lab-q').focus();}}
+function closeLabDD(){document.getElementById('lab-dd').classList.remove('on');}
+function renderLL(){
+  var q=((document.getElementById('lab-q')||{}).value||'').toLowerCase();
+  var list=document.getElementById('lab-list'),lm=IDX.labsMap;
+  var entries=Object.keys(lm).filter(function(n){return(lm[n].b>0||lm[n].ab>0)&&(!q||n.toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return(lm[b].b+lm[b].ab)-(lm[a].b+lm[a].ab)});
+  var html='';
+  for(var i=0;i<entries.length;i++){
+    var n=entries[i],l=lm[n],chk=pendL.indexOf(n)>=0?' checked':'';
+    html+='<div class="lab-r" data-lab="'+n.replace(/"/g,'&quot;')+'"><input type="checkbox"'+chk+'><span class="ln">'+n+'</span><span class="lc">'+fmt(l.b+l.ab)+'</span></div>';
   }
+  list.innerHTML=html||'<div style="padding:1rem;text-align:center;color:var(--t3)">No labs found</div>';
+}
+/* Single click handler on parent — checkbox toggles via JS */
+document.addEventListener('click',function(e){
+  var row=e.target.closest('.lab-r');
+  if(!row)return;
+  var lab=row.getAttribute('data-lab');
+  if(!lab)return;
+  var idx=pendL.indexOf(lab);
+  if(idx>=0)pendL.splice(idx,1);else pendL.push(lab);
+  var cb=row.querySelector('input[type=checkbox]');
+  if(cb)cb.checked=pendL.indexOf(lab)>=0;
+});
+function labAll(){var q=((document.getElementById('lab-q')||{}).value||'').toLowerCase();var lm=IDX.labsMap;pendL=Object.keys(lm).filter(function(n){return(lm[n].b>0||lm[n].ab>0)&&(!q||n.toLowerCase().indexOf(q)>=0)});renderLL();}
+function labNone(){pendL=[];renderLL();}
+function applyLabs(){FL=pendL.slice();closeLabDD();var lbl=document.getElementById('lab-tl');lbl.textContent=FL.length===0?'All Labs':FL.length===1?(FL[0].length>14?FL[0].substring(0,14)+'…':FL[0]):FL.length+' labs';nav(PAGE,document.getElementById('nav-'+PAGE));}
+function removeChip(n){FL=FL.filter(function(x){return x!==n});pendL=FL.slice();document.getElementById('lab-tl').textContent=FL.length===0?'All Labs':FL.length===1?FL[0]:FL.length+' labs';nav(PAGE,document.getElementById('nav-'+PAGE));}
+function setTp(t){FT=t;document.querySelectorAll('.tp-b').forEach(function(b){b.classList.remove('on')});document.getElementById('tp-'+t).classList.add('on');nav(PAGE,document.getElementById('nav-'+PAGE));}
+function apply(){FD=document.getElementById('gf-dt').value;DF=document.getElementById('gf-from').value||'';DT=document.getElementById('gf-to').value||'';nav(PAGE,document.getElementById('nav-'+PAGE));}
 
-  document.getElementById('up').style.display='none';
-  document.getElementById('app').style.display='flex';
+function renderSel(){
+  var p=[];
+  if(FL.length>0){p.push('<span class="lbl">Labs:</span>');for(var i=0;i<Math.min(FL.length,5);i++){var n=FL[i];p.push('<span class="chip"><span>'+n+'</span><span class="x" onclick="removeChip(\''+n.replace(/'/g,"\\'")+'\')">×</span></span>');}if(FL.length>5)p.push('<span class="chip" style="background:var(--s3);color:var(--t3)">+'+(FL.length-5)+'</span>');}
+  if(DF||DT)p.push('<span class="lbl" style="margin-left:6px">Date:</span><span class="chip chip-d">'+(DF||'start')+' → '+(DT||'end')+'</span>');
+  if(p.length===0)return '';
+  var F=getFiltered();p.push('<span style="margin-left:auto;font-size:10px;color:var(--t3)">'+fmt(F.ahc.length+F.add.length)+' records</span>');
+  return '<div class="sel">'+p.join('')+'</div>';
+}
+
+/* === LAUNCH === */
+function launch(){
+  pendL=[];renderLL();
+  var dates=IDX.allDates;
+  if(dates.length>0){document.getElementById('gf-from').value=dates[0];document.getElementById('gf-to').value=dates[dates.length-1];DF=dates[0];DT=dates[dates.length-1];}
+  var totalLabs=0;for(var k in IDX.labsMap)if(IDX.labsMap[k].b>0)totalLabs++;
+  document.getElementById('tmeta').textContent=fmt(RAW.length)+' records · '+(dates[0]||'—')+' → '+(dates[dates.length-1]||'—')+' · '+totalLabs+' labs';
+  document.getElementById('up').style.display='none';document.getElementById('app').style.display='flex';
   nav('overview',document.getElementById('nav-overview'));
 }
 
-function buildLabMap(){
-  const {ahc,add}=D;
-  const allLabs=[...new Set(RAW.map(r=>r._lab))].sort();
-  const labsMap={};
-  allLabs.forEach(l=>{
-    const la=ahc.filter(r=>r._lab===l),ld=add.filter(r=>r._lab===l);
-    const b=la.length,c=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld),acn=canc(ld);
-    labsMap[l]={b,c,cn,ab,ac,acn,
-      comp:b?r1(c/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,
-      conf:la.filter(r=>r._st==='Confirmed').length,pc:la.filter(r=>r._st==='Partial Completed').length,
-      total:b+ab,total_c:c+ac,total_cn:cn+acn};
+/* === NAV === */
+function nav(page,el){document.querySelectorAll('.sb-i').forEach(function(n){n.classList.remove('on')});if(el)el.classList.add('on');PAGE=page;killC();document.getElementById('main').innerHTML='';var P={overview:pgOv,dod:pgDod,labs:pgLabs,location:pgLoc,age:pgAge,cancel:pgCancel,mrp:pgMrp,charts:pgCharts};if(P[page])P[page]();}
+function killC(){for(var k in charts){try{charts[k].destroy()}catch(e){}}charts={};}
+function mkC(id,cfg){var el=document.getElementById(id);if(!el)return;if(charts[id])try{charts[id].destroy()}catch(e){}charts[id]=new Chart(el,cfg);}
+var co=function(ex){return Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b83b8',font:{size:10,family:'JetBrains Mono'}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10,family:'JetBrains Mono'}},grid:{color:'#f0eefb'}}}},ex||{});};
+
+/* === BUILDERS — optimized for large data === */
+function dodArr(ahc,add){
+  var key=dk(),m={},i,r;
+  for(i=0;i<ahc.length;i++){r=ahc[i];var d=r[key];if(!d)continue;if(!m[d])m[d]={dt:d,b:0,c:0,cn:0,ab:0,ac:0,acn:0};m[d].b++;if(r._st==='Completed')m[d].c++;if(r._st==='Cancelled')m[d].cn++;}
+  for(i=0;i<add.length;i++){r=add[i];var d=r[key];if(!d)continue;if(!m[d])m[d]={dt:d,b:0,c:0,cn:0,ab:0,ac:0,acn:0};m[d].ab++;if(r._st==='Completed')m[d].ac++;if(r._st==='Cancelled')m[d].acn++;}
+  var arr=[];for(var k in m)arr.push(m[k]);
+  arr.sort(function(a,b){return a.dt<b.dt?-1:a.dt>b.dt?1:0});
+  for(i=0;i<arr.length;i++){try{arr[i].day=new Date(arr[i].dt).toLocaleDateString('en-US',{weekday:'short'})}catch(e){arr[i].day='';}}
+  return arr;
+}
+function locArr(ahc,add,key,top){
+  var m={},i,r;
+  for(i=0;i<ahc.length;i++){r=ahc[i];var n=r[key];if(!n)continue;if(!m[n])m[n]={name:n,b:0,c:0,cn:0,ab:0,ac:0,acn:0};m[n].b++;if(r._st==='Completed')m[n].c++;if(r._st==='Cancelled')m[n].cn++;}
+  for(i=0;i<add.length;i++){r=add[i];var n=r[key];if(!n)continue;if(!m[n])m[n]={name:n,b:0,c:0,cn:0,ab:0,ac:0,acn:0};m[n].ab++;if(r._st==='Completed')m[n].ac++;if(r._st==='Cancelled')m[n].acn++;}
+  var arr=[];for(var k in m){var x=m[k];x.comp=x.b?r1(x.c/x.b*100):0;x.add_comp=x.ab?r1(x.ac/x.ab*100):0;arr.push(x);}
+  arr.sort(function(a,b){return(b.b+b.ab)-(a.b+a.ab)});
+  return arr.slice(0,top);
+}
+function ageArr(ahc,add){
+  var bins=[{l:'0-18',mn:0,mx:18},{l:'19-30',mn:19,mx:30},{l:'31-45',mn:31,mx:45},{l:'46-60',mn:46,mx:60},{l:'60+',mn:61,mx:200}];
+  return bins.map(function(b){
+    var bk=0,c=0,cn=0,ab=0,ac=0,i,r;
+    for(i=0;i<ahc.length;i++){r=ahc[i];if(r._age>=b.mn&&r._age<=b.mx){bk++;if(r._st==='Completed')c++;if(r._st==='Cancelled')cn++;}}
+    for(i=0;i<add.length;i++){r=add[i];if(r._age>=b.mn&&r._age<=b.mx){ab++;if(r._st==='Completed')ac++;}}
+    return{l:b.l,b:bk,c:c,cn:cn,ab:ab,ac:ac,comp:bk?r1(c/bk*100):0,add_comp:ab?r1(ac/ab*100):0};
   });
-  D.labsMap=labsMap;
-  D.overall=calcOverall(ahc,add,labsMap);
 }
 
-// ── LAB PICKER (FIXED CHECKBOXES) ────────────────────────────────────────
-function toggleLabDD(e){
-  e.stopPropagation();
-  const dd=document.getElementById('lab-dd');
-  const isOpen=dd.classList.contains('on');
-  dd.classList.toggle('on');
-  if(!isOpen){
-    // Opening: copy current FL to pending
-    pendingSel=[...FL];
-    document.getElementById('lab-search').value='';
-    renderLabList();
-    document.getElementById('lab-search').focus();
-  }
+/* =================================================================
+   PAGES — Each page: KPIs + Charts + Tables
+   ================================================================= */
+
+function pgOv(){
+  var F=getFiltered(),ahc=F.ahc,add=F.add;
+  var b=ahc.length,c=cmp(ahc),cn=cnc(ahc),ab=add.length,ac=cmp(add),acn=cnc(add);
+  var kpis='';
+  if(sA())kpis+='<div class="kc cp"><div class="kl">AHC Booked</div><div class="kv">'+fmt(b)+'</div></div><div class="kc cg"><div class="kl">AHC Completed</div><div class="kv">'+fmt(c)+'</div><div class="ks">'+(b?r1(c/b*100):0)+'%</div></div><div class="kc cr"><div class="kl">AHC Cancelled</div><div class="kv">'+fmt(cn)+'</div><div class="ks">'+(b?r1(cn/b*100):0)+'%</div></div>';
+  if(sD())kpis+='<div class="kc ct"><div class="kl">Add-on Booked</div><div class="kv">'+fmt(ab)+'</div></div><div class="kc cg"><div class="kl">Add-on Completed</div><div class="kv">'+fmt(ac)+'</div><div class="ks">'+(ab?r1(ac/ab*100):0)+'%</div></div><div class="kc ca"><div class="kl">Add-on Cancelled</div><div class="kv">'+fmt(acn)+'</div></div>';
+  document.getElementById('main').innerHTML=renderSel()+'<div class="kg">'+kpis+'</div><div class="g2"><div class="card"><div class="ct">Day on Day Trend</div><div class="leg" id="ov-leg"></div><div class="cw" style="height:200px"><canvas id="ov-dod"></canvas></div></div><div class="card"><div class="ct">Status Mix</div><div class="cw" style="height:200px"><canvas id="ov-mix"></canvas></div></div></div><div class="sec-t">Top 15 Labs</div><div class="card"><div class="tw"><table id="ov-tbl"></table></div></div>';
+  setTimeout(function(){
+    var dod=dodArr(ahc,add),dl=dod.map(function(d){return d.day+' '+d.dt.substring(5)});
+    var ds=[];
+    if(sA()){ds.push({label:'AHC Booked',data:dod.map(function(d){return d.b}),backgroundColor:CC.purple+'bb',borderRadius:3},{label:'AHC Completed',data:dod.map(function(d){return d.c}),backgroundColor:CC.green+'bb',borderRadius:3},{label:'AHC Cancelled',data:dod.map(function(d){return d.cn}),backgroundColor:CC.red+'bb',borderRadius:3});}
+    if(sD()){ds.push({label:'Add-on Booked',data:dod.map(function(d){return d.ab}),backgroundColor:CC.teal+'bb',borderRadius:3},{label:'Add-on Comp',data:dod.map(function(d){return d.ac}),backgroundColor:'#00805cbb',borderRadius:3});}
+    document.getElementById('ov-leg').innerHTML=ds.map(function(d){return '<span class="li"><span class="lsq" style="background:'+d.backgroundColor+'"></span>'+d.label+'</span>'}).join('');
+    mkC('ov-dod',{type:'bar',data:{labels:dl,datasets:ds},options:co()});
+    var mD=[],mL=[],mC=[];if(sA()){mL.push('AHC Comp','AHC Canc','AHC Pend');mD.push(c,cn,b-c-cn);mC.push(CC.green,CC.red,'#e8e5f8');}if(sD()){mL.push('Add Comp','Add Canc');mD.push(ac,acn);mC.push(CC.teal,CC.amber);}
+    mkC('ov-mix',{type:'doughnut',data:{labels:mL,datasets:[{data:mD,backgroundColor:mC,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:true,position:'right',labels:{color:'#4a4270',font:{size:10},boxWidth:10,padding:6}}}}});
+    /* Build lab stats from filtered data */
+    var lm={},i,r;
+    for(i=0;i<ahc.length;i++){r=ahc[i];if(!lm[r._lab])lm[r._lab]={b:0,c:0,cn:0,ab:0,ac:0};lm[r._lab].b++;if(r._st==='Completed')lm[r._lab].c++;if(r._st==='Cancelled')lm[r._lab].cn++;}
+    for(i=0;i<add.length;i++){r=add[i];if(!lm[r._lab])lm[r._lab]={b:0,c:0,cn:0,ab:0,ac:0};lm[r._lab].ab++;if(r._st==='Completed')lm[r._lab].ac++;}
+    var entries=[];for(var k in lm)entries.push([k,lm[k]]);
+    entries.sort(function(a,z){return(z[1].b+z[1].ab)-(a[1].b+a[1].ab)});entries=entries.slice(0,15);
+    var h='<thead><tr><th>#</th><th>Lab</th>';if(sA())h+='<th>AHC Book</th><th>Comp</th><th>Comp%</th><th>Canc</th>';if(sD())h+='<th>Add-on</th><th>Comp</th><th>Comp%</th>';h+='</tr></thead><tbody>';
+    entries.forEach(function(e,i){var l=e[1],cp=l.b?r1(l.c/l.b*100):0,acp=l.ab?r1(l.ac/l.ab*100):0;h+='<tr><td style="color:var(--t3)">'+(i+1)+'</td><td class="fw" style="max-width:200px;overflow:hidden;text-overflow:ellipsis" title="'+e[0]+'">'+e[0]+'</td>';if(sA())h+='<td>'+fmt(l.b)+'</td><td>'+fmt(l.c)+'</td><td><span class="badge '+(cp>=80?'bg':cp>=60?'bb':'br')+'">'+cp+'%</span></td><td>'+fmt(l.cn)+'</td>';if(sD())h+='<td>'+fmt(l.ab)+'</td><td>'+fmt(l.ac)+'</td><td><span class="badge '+(acp>=80?'bg':'bb')+'">'+acp+'%</span></td>';h+='</tr>';});
+    h+='</tbody>';document.getElementById('ov-tbl').innerHTML=h;
+  },30);
 }
 
-function closeLabDD(){document.getElementById('lab-dd')?.classList.remove('on');}
-
-function renderLabList(){
-  const q=(document.getElementById('lab-search')?.value||'').toLowerCase();
-  const list=document.getElementById('lab-list');
-  const entries=Object.entries(D.labsMap)
-    .filter(([,l])=>l.b>0||l.ab>0)
-    .sort((a,z)=>(z[1].b+z[1].ab)-(a[1].b+a[1].ab));
-  const filt=entries.filter(([n])=>!q||n.toLowerCase().includes(q));
-
-  if(!filt.length){
-    list.innerHTML='<div style="padding:1rem;text-align:center;color:var(--t3);font-size:12px">No labs found</div>';
-    return;
-  }
-
-  list.innerHTML=filt.map(([n,l])=>{
-    const safeId='cb_'+n.replace(/[^a-zA-Z0-9]/g,'_');
-    const checked=pendingSel.includes(n)?'checked':'';
-    // Use data-lab attribute and onclick on the row div
-    return `<div class="lab-row" data-lab="${escHtml(n)}" onclick="toggleLabRow(this)">
-      <input type="checkbox" id="${safeId}" ${checked} tabindex="-1">
-      <label for="${safeId}" onclick="event.preventDefault()">${escHtml(n)}</label>
-      <span class="cnt">${fmt(l.b+l.ab)}</span>
-    </div>`;
-  }).join('');
-}
-
-function escHtml(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-
-function toggleLabRow(div){
-  const n=div.getAttribute('data-lab');
-  const idx=pendingSel.indexOf(n);
-  if(idx>=0)pendingSel.splice(idx,1);
-  else pendingSel.push(n);
-  // Update checkbox visual without full re-render
-  const cb=div.querySelector('input[type=checkbox]');
-  if(cb)cb.checked=pendingSel.includes(n);
-}
-
-function filterLabList(){renderLabList();}
-
-function selAll(){
-  const q=(document.getElementById('lab-search')?.value||'').toLowerCase();
-  const entries=Object.entries(D.labsMap).filter(([n,l])=>(l.b>0||l.ab>0)&&(!q||n.toLowerCase().includes(q)));
-  pendingSel=entries.map(([n])=>n);
-  renderLabList();
-}
-
-function selNone(){
-  pendingSel=[];
-  renderLabList();
-}
-
-function applyLabSel(){
-  FL=[...pendingSel];
-  closeLabDD();
-  updateLabTriggerLabel();
-  nav(PAGE,document.getElementById('nav-'+PAGE));
-}
-
-function updateLabTriggerLabel(){
-  const lbl=document.getElementById('lab-trigger-label');
-  if(FL.length===0)lbl.textContent='All Labs';
-  else if(FL.length===1)lbl.textContent=FL[0].length>18?FL[0].slice(0,18)+'…':FL[0];
-  else lbl.textContent=FL.length+' labs selected';
-}
-
-function removeChip(n){
-  FL=FL.filter(x=>x!==n);
-  pendingSel=[...FL];
-  updateLabTriggerLabel();
-  nav(PAGE,document.getElementById('nav-'+PAGE));
-}
-
-function setType(t){
-  FT=t;
-  document.querySelectorAll('.tp-btn').forEach(b=>b.classList.remove('on'));
-  document.getElementById('tp-'+t).classList.add('on');
-  nav(PAGE,document.getElementById('nav-'+PAGE));
-}
-
-function applyF(){
-  FD=document.getElementById('gf-date').value;
-  nav(PAGE,document.getElementById('nav-'+PAGE));
-}
-
-function toggleDl(e){e.stopPropagation();document.getElementById('dl-menu').classList.toggle('on');}
-
-function renderSelBar(){
-  let out=renderDateBanner();
-  if(FL.length===0)return out;
-  const chips=FL.slice(0,8).map(n=>`<span class="chip"><span>${escHtml(n)}</span><span class="x" onclick="removeChip('${n.replace(/'/g,"\\'")}')">×</span></span>`).join('');
-  const more=FL.length>8?`<span class="chip" style="background:var(--s3);color:var(--t3)">+${FL.length-8} more</span>`:'';
-  out+=`<div class="sel-bar"><span class="lbl">Filtered to:</span>${chips}${more}<span style="margin-left:auto;font-size:11px;color:var(--t3);font-family:'JetBrains Mono',monospace">${FL.length} of ${D.overall.total_labs} labs</span></div>`;
-  return out;
-}
-
-// ── NAV ───────────────────────────────────────────────────────────────────
-function nav(page,el){
-  document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('on'));
-  if(el)el.classList.add('on');
-  PAGE=page;killCharts();
-  const r={overview:pgOverview,dod:pgDod,labs:pgLabs,location:pgLoc,age:pgAge,cancel:pgCancel,mrp:pgMrp,charts:pgCharts};
-  document.getElementById('main').innerHTML='';
-  if(r[page])r[page]();
-}
-
-function killCharts(){Object.values(charts).forEach(c=>{try{c.destroy()}catch(e){}});charts={};}
-function mkChart(id,cfg){const el=document.getElementById(id);if(!el)return;if(charts[id])try{charts[id].destroy()}catch(e){}charts[id]=new Chart(el,cfg);}
-const co=(ex={})=>Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b83b8',font:{size:11,family:"'JetBrains Mono'"}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:11,family:"'JetBrains Mono'"}},grid:{color:'#f0eefb'}}}},ex);
-
-// ── OVERVIEW ──────────────────────────────────────────────────────────────
-function pgOverview(){
-  const ahc=getAhc(),add=getAdd();
-  const b=ahc.length,c=comp(ahc),cn=canc(ahc),ab=add.length,ac=comp(add),acn=canc(add);
-  const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-
-  let kpis='';
-  if(showAhc){
-    kpis+=`<div class="kcard cp"><div class="kl">AHC Booked</div><div class="kv">${fmt(b)}</div><div class="ks">Annual Health Check</div></div>
-    <div class="kcard cg"><div class="kl">AHC Completed</div><div class="kv">${fmt(c)}</div><div class="ks">${b?r1(c/b*100):0}% completion</div></div>
-    <div class="kcard cr"><div class="kl">AHC Cancelled</div><div class="kv">${fmt(cn)}</div><div class="ks">${b?r1(cn/b*100):0}% rate</div></div>`;
-  }
-  if(showAdd){
-    kpis+=`<div class="kcard ct"><div class="kl">Add-on Booked</div><div class="kv">${fmt(ab)}</div><div class="ks">Diagnostic Funnel</div></div>
-    <div class="kcard cg"><div class="kl">Add-on Completed</div><div class="kv">${fmt(ac)}</div><div class="ks">${ab?r1(ac/ab*100):0}% completion</div></div>
-    <div class="kcard ca"><div class="kl">Add-on Cancelled</div><div class="kv">${fmt(acn)}</div><div class="ks">${ab?r1(acn/ab*100):0}% rate</div></div>`;
-  }
-  if(FT==='both'){
-    kpis+=`<div class="kcard cb"><div class="kl">Combined Total</div><div class="kv">${fmt(b+ab)}</div><div class="ks">AHC + Add-on</div></div>`;
-  }
-
-  const dod=getDod();
-  const d0=dod[0]?.dt||'—',dN=dod[dod.length-1]?.dt||'—';
-
-  document.getElementById('main').innerHTML=renderSelBar()+`
-  <div class="kgrid">${kpis}</div>
-  <div class="sum-box">
-    <h4>${FT==='ahc'?'AHC':FT==='add'?'Add-on':'AHC + Add-on Combined'} Summary</h4>
-    <div class="sum-grid">
-      ${showAhc?`<div class="sum-item"><div class="sl">AHC Comp %</div><div class="sv">${b?r1(c/b*100):0}%</div></div>`:''}
-      ${showAhc?`<div class="sum-item"><div class="sl">AHC Canc %</div><div class="sv">${b?r1(cn/b*100):0}%</div></div>`:''}
-      ${showAdd?`<div class="sum-item"><div class="sl">Add-on Comp %</div><div class="sv">${ab?r1(ac/ab*100):0}%</div></div>`:''}
-      <div class="sum-item"><div class="sl">Labs (filtered)</div><div class="sv">${FL.length===0?fmt(D.overall.total_labs):FL.length}</div></div>
-      <div class="sum-item"><div class="sl">Date Range</div><div class="sv" style="font-size:11px">${d0} → ${dN}</div></div>
-      <div class="sum-item"><div class="sl">Total Records</div><div class="sv">${fmt((showAhc?b:0)+(showAdd?ab:0))}</div></div>
-    </div>
-  </div>
-  <div class="g2">
-    <div class="card">
-      <div class="ct">Day on Day Trend</div>
-      <div class="leg" id="ov-leg"></div>
-      <div class="cw" style="height:220px"><canvas id="ov-dod"></canvas></div>
-    </div>
-    <div class="card">
-      <div class="ct">Status Mix</div>
-      <div class="cw" style="height:220px"><canvas id="ov-mix"></canvas></div>
-    </div>
-  </div>
-  <div class="sec-title">Top 15 Labs — Combined AHC + Add-on Performance</div>
-  <div class="card"><div class="tw"><table id="ov-tbl" class="dual-tbl"></table></div></div>`;
-
-  setTimeout(()=>{
-    const dl=dod.map(d=>(d.day||'')+' '+(d.dt||'').slice(5));
-    const ds=[];
-    if(showAhc){
-      ds.push({label:'AHC Booked',data:dod.map(d=>d.b),backgroundColor:C.purple+'bb',borderRadius:3});
-      ds.push({label:'AHC Completed',data:dod.map(d=>d.c),backgroundColor:C.green+'bb',borderRadius:3});
-      ds.push({label:'AHC Cancelled',data:dod.map(d=>d.cn),backgroundColor:C.red+'bb',borderRadius:3});
-    }
-    if(showAdd){
-      ds.push({label:'Add-on Booked',data:dod.map(d=>d.ab),backgroundColor:C.teal+'bb',borderRadius:3});
-      ds.push({label:'Add-on Completed',data:dod.map(d=>d.ac),backgroundColor:'#00805cbb',borderRadius:3});
-    }
-    document.getElementById('ov-leg').innerHTML=ds.map(d=>`<span class="li"><span class="lsq" style="background:${d.backgroundColor}"></span>${d.label}</span>`).join('');
-    mkChart('ov-dod',{type:'bar',data:{labels:dl,datasets:ds},options:co()});
-
-    const mixData=[],mixLabel=[],mixCol=[];
-    if(showAhc){mixLabel.push('AHC Completed','AHC Cancelled','AHC Pending');mixData.push(c,cn,b-c-cn);mixCol.push(C.green,C.red,'#e8e5f8');}
-    if(showAdd){mixLabel.push('Add-on Completed','Add-on Cancelled');mixData.push(ac,acn);mixCol.push(C.teal,C.amber);}
-    mkChart('ov-mix',{type:'doughnut',data:{labels:mixLabel,datasets:[{data:mixData,backgroundColor:mixCol,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:true,position:'right',labels:{color:'#4a4270',font:{size:11,family:"'Plus Jakarta Sans'"},boxWidth:11,padding:8}}}}});
-
-    // Build filtered lab metrics from getAhc/getAdd
-    const filtAhc=getAhc(),filtAdd=getAdd();
-    const labNames=FL.length>0?FL:[...new Set([...filtAhc,...filtAdd].map(r=>r._lab))];
-    const entries=labNames.map(l=>{
-      const la=filtAhc.filter(r=>r._lab===l),ld=filtAdd.filter(r=>r._lab===l);
-      const b2=la.length,c2=comp(la),cn2=canc(la),ab2=ld.length,ac2=comp(ld),acn2=canc(ld);
-      return[l,{b:b2,c:c2,cn:cn2,ab:ab2,ac:ac2,acn:acn2,
-        comp:b2?r1(c2/b2*100):0,canc:b2?r1(cn2/b2*100):0,add_comp:ab2?r1(ac2/ab2*100):0,
-        total:b2+ab2,total_c:c2+ac2}];
-    }).filter(([,l])=>l.b>0||l.ab>0).sort((a,z)=>(z[1].total)-(a[1].total)).slice(0,15);
-
-    document.getElementById('ov-tbl').innerHTML=`
-    <thead>
-      <tr class="grp"><th colspan="2"></th>${showAhc?'<th colspan="3" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="3" class="gr-add">Add-on</th>':''}${FT==='both'?'<th colspan="2" class="gr-tot">Combined</th>':''}</tr>
-      <tr><th>#</th><th>Lab Name</th>${showAhc?'<th>Booked</th><th>Completed</th><th>Comp %</th>':''}${showAdd?'<th class="sep-l">Booked</th><th>Completed</th><th>Comp %</th>':''}${FT==='both'?'<th class="sep-l">Total</th><th>Total Comp</th>':''}</tr>
-    </thead><tbody>
-    ${entries.map(([n,l],i)=>`<tr><td style="color:var(--t3)">${i+1}</td><td class="fw" style="max-width:220px;overflow:hidden;text-overflow:ellipsis" title="${escHtml(n)}">${escHtml(n)}</td>${showAhc?`<td>${fmt(l.b)}</td><td>${fmt(l.c)}</td><td><span class="badge ${l.comp>=80?'bg':l.comp>=60?'bb':'br'}">${l.comp}%</span></td>`:''}${showAdd?`<td class="sep-l">${fmt(l.ab)}</td><td>${fmt(l.ac)}</td><td><span class="badge ${l.add_comp>=80?'bg':l.add_comp>=60?'bb':'br'}">${l.add_comp}%</span></td>`:''}${FT==='both'?`<td class="sep-l">${fmt(l.total)}</td><td>${fmt(l.total_c)}</td>`:''}</tr>`).join('')}
-    </tbody>`;
-  },50);
-}
-
-// ── DAY ON DAY ────────────────────────────────────────────────────────────
 function pgDod(){
-  document.getElementById('main').innerHTML=renderSelBar()+`
-  <div class="kgrid" id="dod-kpis"></div>
-  <div class="card" style="margin-bottom:.75rem">
-    <div class="ct">Volumes — ${FT==='ahc'?'AHC':FT==='add'?'Add-on':'AHC + Add-on'} <em>by ${document.getElementById('gf-date').options[document.getElementById('gf-date').selectedIndex].text}</em></div>
-    <div class="leg" id="dod-leg"></div>
-    <div class="cw" style="height:260px"><canvas id="dod-m"></canvas></div>
-  </div>
-  <div class="g2">
-    <div class="card"><div class="ct">Completion Rate %</div>
-      <div class="cw" style="height:180px"><canvas id="dod-pct"></canvas></div>
-    </div>
-    <div class="card"><div class="ct">Cancellation Rate %</div>
-      <div class="cw" style="height:180px"><canvas id="dod-canc"></canvas></div>
-    </div>
-  </div>
-  <div class="sec-title">Day on Day Detail Table</div>
-  <div class="card"><div class="tw"><table id="dod-tbl" class="dual-tbl"></table></div></div>`;
-  setTimeout(renderDodC,50);
+  var F=getFiltered(),ahc=F.ahc,add=F.add,dod=dodArr(ahc,add);
+  var totB=0,totC=0,totCn=0,totAB=0,totAC=0,totACn=0;dod.forEach(function(d){totB+=d.b;totC+=d.c;totCn+=d.cn;totAB+=d.ab;totAC+=d.ac;totACn+=d.acn;});
+  var kp='';
+  if(sA())kp+='<div class="kc cp"><div class="kl">AHC Booked</div><div class="kv">'+fmt(totB)+'</div></div><div class="kc cg"><div class="kl">AHC Comp</div><div class="kv">'+fmt(totC)+'</div><div class="ks">'+(totB?r1(totC/totB*100):0)+'%</div></div><div class="kc cr"><div class="kl">AHC Canc</div><div class="kv">'+fmt(totCn)+'</div></div>';
+  if(sD())kp+='<div class="kc ct"><div class="kl">Add-on Book</div><div class="kv">'+fmt(totAB)+'</div></div><div class="kc cg"><div class="kl">Add-on Comp</div><div class="kv">'+fmt(totAC)+'</div><div class="ks">'+(totAB?r1(totAC/totAB*100):0)+'%</div></div>';
+  document.getElementById('main').innerHTML=renderSel()+'<div class="kg">'+kp+'</div><div class="card" style="margin-bottom:.75rem"><div class="ct">Volumes <em>by '+document.getElementById('gf-dt').options[document.getElementById('gf-dt').selectedIndex].text+'</em></div><div class="leg" id="dod-lg"></div><div class="cw" style="height:240px"><canvas id="dod-m"></canvas></div></div><div class="g2"><div class="card"><div class="ct">Completion %</div><div class="cw" style="height:180px"><canvas id="dod-p"></canvas></div></div><div class="card"><div class="ct">Cancellation %</div><div class="cw" style="height:180px"><canvas id="dod-c"></canvas></div></div></div><div class="sec-t">Day on Day Table</div><div class="card"><div class="tw"><table id="dod-t"></table></div></div>';
+  setTimeout(function(){
+    var dl=dod.map(function(d){return d.day+' '+d.dt.substring(5)});
+    var ds=[],pds=[],cds=[];
+    if(sA()){ds.push({label:'AHC Book',data:dod.map(function(d){return d.b}),backgroundColor:CC.purple+'bb',borderRadius:3},{label:'AHC Comp',data:dod.map(function(d){return d.c}),backgroundColor:CC.green+'bb',borderRadius:3},{label:'AHC Canc',data:dod.map(function(d){return d.cn}),backgroundColor:CC.red+'bb',borderRadius:3});pds.push({label:'AHC',data:dod.map(function(d){return d.b?r1(d.c/d.b*100):0}),borderColor:CC.purple,backgroundColor:'transparent',tension:.35,pointRadius:3,borderWidth:2});cds.push({label:'AHC Canc',data:dod.map(function(d){return d.b?r1(d.cn/d.b*100):0}),borderColor:CC.red,backgroundColor:'transparent',tension:.35,pointRadius:3,borderWidth:2});}
+    if(sD()){ds.push({label:'Add Book',data:dod.map(function(d){return d.ab}),backgroundColor:CC.teal+'bb',borderRadius:3},{label:'Add Comp',data:dod.map(function(d){return d.ac}),backgroundColor:'#00805cbb',borderRadius:3});pds.push({label:'Add-on',data:dod.map(function(d){return d.ab?r1(d.ac/d.ab*100):0}),borderColor:CC.teal,backgroundColor:'transparent',tension:.35,pointRadius:3,borderDash:[5,3],borderWidth:2});}
+    document.getElementById('dod-lg').innerHTML=ds.map(function(d){return '<span class="li"><span class="lsq" style="background:'+d.backgroundColor+'"></span>'+d.label+'</span>'}).join('');
+    var xo={ticks:{color:'#8b83b8',font:{size:9},autoSkip:false,maxRotation:45},grid:{color:'#f0eefb'}};
+    mkC('dod-m',{type:'bar',data:{labels:dl,datasets:ds},options:co({scales:{x:xo}})});
+    mkC('dod-p',{type:'line',data:{labels:dl,datasets:pds},options:co({scales:{x:xo,y:{min:0,max:100,ticks:{color:'#8b83b8',font:{size:10},callback:function(v){return v+'%'}},grid:{color:'#f0eefb'}}}})});
+    mkC('dod-c',{type:'line',data:{labels:dl,datasets:cds},options:co({scales:{x:xo,y:{min:0,ticks:{color:'#8b83b8',font:{size:10},callback:function(v){return v+'%'}},grid:{color:'#f0eefb'}}}})});
+    var h='<thead><tr><th>Date</th><th>Day</th>';if(sA())h+='<th>AHC Book</th><th>Comp</th><th>%</th><th>Canc</th>';if(sD())h+='<th>Add Book</th><th>Comp</th><th>%</th><th>Canc</th>';h+='</tr></thead><tbody>';
+    dod.forEach(function(d){h+='<tr><td class="fw">'+d.dt+'</td><td>'+d.day+'</td>';if(sA())h+='<td>'+fmt(d.b)+'</td><td>'+fmt(d.c)+'</td><td><span class="badge '+(d.b&&d.c/d.b>=.8?'bg':'bb')+'">'+(d.b?r1(d.c/d.b*100):0)+'%</span></td><td>'+fmt(d.cn)+'</td>';if(sD())h+='<td>'+fmt(d.ab)+'</td><td>'+fmt(d.ac)+'</td><td>'+(d.ab?r1(d.ac/d.ab*100):0)+'%</td><td>'+fmt(d.acn)+'</td>';h+='</tr>';});
+    h+='<tr style="background:var(--purple3);font-weight:700"><td class="fw" colspan="2">TOTAL</td>';if(sA())h+='<td>'+fmt(totB)+'</td><td>'+fmt(totC)+'</td><td><span class="badge bp">'+(totB?r1(totC/totB*100):0)+'%</span></td><td>'+fmt(totCn)+'</td>';if(sD())h+='<td>'+fmt(totAB)+'</td><td>'+fmt(totAC)+'</td><td>'+(totAB?r1(totAC/totAB*100):0)+'%</td><td>'+fmt(totACn)+'</td>';h+='</tr></tbody>';
+    document.getElementById('dod-t').innerHTML=h;
+  },30);
 }
 
-function renderDodC(){
-  const dod=getDod();
-  const dl=dod.map(d=>(d.day||'')+' '+(d.dt||'').slice(5));
-  const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  const totB=dod.reduce((a,d)=>a+d.b,0),totC=dod.reduce((a,d)=>a+d.c,0),totCn=dod.reduce((a,d)=>a+d.cn,0);
-  const totAB=dod.reduce((a,d)=>a+d.ab,0),totAC=dod.reduce((a,d)=>a+d.ac,0),totACn=dod.reduce((a,d)=>a+d.acn,0);
-
-  let kpis='';
-  if(showAhc){
-    kpis+=`<div class="kcard cp"><div class="kl">AHC Booked</div><div class="kv">${fmt(totB)}</div></div>
-    <div class="kcard cg"><div class="kl">AHC Completed</div><div class="kv">${fmt(totC)}</div><div class="ks">${totB?r1(totC/totB*100):0}%</div></div>
-    <div class="kcard cr"><div class="kl">AHC Cancelled</div><div class="kv">${fmt(totCn)}</div><div class="ks">${totB?r1(totCn/totB*100):0}%</div></div>`;
-  }
-  if(showAdd){
-    kpis+=`<div class="kcard ct"><div class="kl">Add-on Booked</div><div class="kv">${fmt(totAB)}</div></div>
-    <div class="kcard cg"><div class="kl">Add-on Completed</div><div class="kv">${fmt(totAC)}</div><div class="ks">${totAB?r1(totAC/totAB*100):0}%</div></div>
-    <div class="kcard ca"><div class="kl">Add-on Cancelled</div><div class="kv">${fmt(totACn)}</div><div class="ks">${totAB?r1(totACn/totAB*100):0}%</div></div>`;
-  }
-  document.getElementById('dod-kpis').innerHTML=kpis;
-
-  const ds=[],pctDs=[],cancDs=[];
-  if(showAhc){
-    ds.push({label:'AHC Booked',data:dod.map(d=>d.b),backgroundColor:C.purple+'bb',borderRadius:3});
-    ds.push({label:'AHC Completed',data:dod.map(d=>d.c),backgroundColor:C.green+'bb',borderRadius:3});
-    ds.push({label:'AHC Cancelled',data:dod.map(d=>d.cn),backgroundColor:C.red+'bb',borderRadius:3});
-    pctDs.push({label:'AHC',data:dod.map(d=>d.b?r1(d.c/d.b*100):0),borderColor:C.purple,backgroundColor:'transparent',tension:.35,pointRadius:3,pointBackgroundColor:C.purple,borderWidth:2});
-    cancDs.push({label:'AHC Canc %',data:dod.map(d=>d.b?r1(d.cn/d.b*100):0),borderColor:C.red,backgroundColor:'transparent',tension:.35,pointRadius:3,pointBackgroundColor:C.red,borderWidth:2});
-  }
-  if(showAdd){
-    ds.push({label:'Add-on Booked',data:dod.map(d=>d.ab),backgroundColor:C.teal+'bb',borderRadius:3});
-    ds.push({label:'Add-on Completed',data:dod.map(d=>d.ac),backgroundColor:'#00805cbb',borderRadius:3});
-    ds.push({label:'Add-on Cancelled',data:dod.map(d=>d.acn),backgroundColor:C.amber+'bb',borderRadius:3});
-    pctDs.push({label:'Add-on',data:dod.map(d=>d.ab?r1(d.ac/d.ab*100):0),borderColor:C.teal,backgroundColor:'transparent',tension:.35,pointRadius:3,pointBackgroundColor:C.teal,borderDash:[5,3],borderWidth:2});
-    cancDs.push({label:'Add-on Canc %',data:dod.map(d=>d.ab?r1(d.acn/d.ab*100):0),borderColor:C.amber,backgroundColor:'transparent',tension:.35,pointRadius:3,pointBackgroundColor:C.amber,borderDash:[5,3],borderWidth:2});
-  }
-  document.getElementById('dod-leg').innerHTML=ds.map(d=>`<span class="li"><span class="lsq" style="background:${d.backgroundColor}"></span>${d.label}</span>`).join('');
-  const xo={ticks:{color:'#8b83b8',font:{size:10},autoSkip:false,maxRotation:45},grid:{color:'#f0eefb'}};
-  mkChart('dod-m',{type:'bar',data:{labels:dl,datasets:ds},options:co({scales:{x:xo,y:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}}}})});
-  mkChart('dod-pct',{type:'line',data:{labels:dl,datasets:pctDs},options:co({scales:{x:xo,y:{min:0,max:100,ticks:{color:'#8b83b8',font:{size:11},callback:v=>v+'%'},grid:{color:'#f0eefb'}}}})});
-  mkChart('dod-canc',{type:'line',data:{labels:dl,datasets:cancDs},options:co({scales:{x:xo,y:{min:0,ticks:{color:'#8b83b8',font:{size:11},callback:v=>v+'%'},grid:{color:'#f0eefb'}}}})});
-
-  document.getElementById('dod-tbl').innerHTML=`
-  <thead>
-    <tr class="grp"><th colspan="2"></th>${showAhc?'<th colspan="4" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="4" class="gr-add">Add-on</th>':''}</tr>
-    <tr><th>Date</th><th>Day</th>${showAhc?'<th>Booked</th><th>Completed</th><th>Comp %</th><th>Cancelled</th>':''}${showAdd?'<th class="sep-l">Booked</th><th>Completed</th><th>Comp %</th><th>Cancelled</th>':''}</tr>
-  </thead><tbody>
-  ${dod.map(d=>`<tr><td class="fw">${d.dt||'—'}</td><td>${d.day||'—'}</td>${showAhc?`<td>${fmt(d.b)}</td><td>${fmt(d.c)}</td><td><span class="badge ${d.b&&d.c/d.b>=.8?'bg':d.b&&d.c/d.b>=.6?'bb':'br'}">${d.b?r1(d.c/d.b*100):0}%</span></td><td>${fmt(d.cn)}</td>`:''}${showAdd?`<td class="sep-l">${fmt(d.ab)}</td><td>${fmt(d.ac)}</td><td><span class="badge ${d.ab&&d.ac/d.ab>=.8?'bg':'bb'}">${d.ab?r1(d.ac/d.ab*100):0}%</span></td><td>${fmt(d.acn)}</td>`:''}</tr>`).join('')}
-  <tr style="background:var(--purple3);font-weight:700"><td class="fw" colspan="2">TOTAL</td>${showAhc?`<td>${fmt(totB)}</td><td>${fmt(totC)}</td><td><span class="badge bp">${totB?r1(totC/totB*100):0}%</span></td><td>${fmt(totCn)}</td>`:''}${showAdd?`<td class="sep-l">${fmt(totAB)}</td><td>${fmt(totAC)}</td><td><span class="badge bp">${totAB?r1(totAC/totAB*100):0}%</span></td><td>${fmt(totACn)}</td>`:''}</tr>
-  </tbody>`;
-}
-
-// ── ALL LABS ──────────────────────────────────────────────────────────────
 function pgLabs(){
-  document.getElementById('main').innerHTML=renderSelBar()+`
-  <div class="frow">
-    <span class="fl">Sort</span><select class="sort-sel" id="ls-s" onchange="renderLT()"><option value="b">AHC Booked</option><option value="comp">AHC Comp %</option><option value="canc">AHC Canc %</option><option value="ab">Add-on Booked</option><option value="add_comp">Add-on Comp %</option><option value="total">Combined Total</option></select>
-    <span class="fl">Show</span><select class="sort-sel" id="ls-n" onchange="renderLT()"><option value="20">Top 20</option><option value="50">Top 50</option><option value="100">Top 100</option><option value="0">All</option></select>
-    <input type="text" class="search-box" id="ls-q" placeholder="Search lab name..." oninput="renderLT()">
-    <span id="ls-cnt" style="font-size:12px;color:var(--t3);font-family:'JetBrains Mono',monospace;margin-left:4px"></span>
-  </div>
-  <div class="sum-box">
-    <h4>Labs Summary ${FL.length>0?'(filtered to '+FL.length+' lab'+(FL.length>1?'s':'')+')':''}</h4>
-    <div class="sum-grid" id="labs-summary"></div>
-  </div>
-  <div class="card"><div class="tw"><table id="labs-tbl" class="dual-tbl"></table></div></div>`;
-  setTimeout(renderLT,50);
+  document.getElementById('main').innerHTML=renderSel()+'<div class="frow"><span class="fl">Sort</span><select class="sort-sel" id="ls-s" onchange="renderLT()"><option value="b">AHC Booked</option><option value="comp">Comp%</option><option value="ab">Add-on</option><option value="total">Combined</option></select><span class="fl">Show</span><select class="sort-sel" id="ls-n" onchange="renderLT()"><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="0">All</option></select><input type="text" class="search-box" id="ls-q" placeholder="Search lab..." oninput="renderLT()"><span id="ls-cnt" style="font-size:10px;color:var(--t3);margin-left:4px"></span></div><div class="card"><div class="tw"><table id="lt"></table></div></div>';
+  setTimeout(renderLT,30);
 }
-
 function renderLT(){
-  const s=document.getElementById('ls-s')?.value||'b';
-  const n=parseInt(document.getElementById('ls-n')?.value)||20;
-  const q=(document.getElementById('ls-q')?.value||'').toLowerCase();
-  const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  const filtAhc=getAhc(),filtAdd=getAdd();
-
-  // Build live filtered labsMap
-  const labNames=[...new Set([...filtAhc,...filtAdd].map(r=>r._lab))];
-  let e=labNames.map(l=>{
-    const la=filtAhc.filter(r=>r._lab===l),ld=filtAdd.filter(r=>r._lab===l);
-    const b=la.length,c2=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld);
-    return[l,{b,c:c2,cn,ab,ac,
-      comp:b?r1(c2/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,
-      total:b+ab,total_c:c2+ac}];
-  }).filter(([nm,[,l]])=>(!q||nm.toLowerCase().includes(q)));
-
-  if(FL.length>0)e=e.filter(([nm])=>FL.includes(nm));
-  e.sort((a,z)=>z[1][s]-a[1][s]);
-  if(n>0)e=e.slice(0,n);
-
-  document.getElementById('ls-cnt').textContent=e.length+' labs shown';
-
-  const totB=e.reduce((a,[,l])=>a+l.b,0),totC=e.reduce((a,[,l])=>a+l.c,0),totCn=e.reduce((a,[,l])=>a+l.cn,0);
-  const totAB=e.reduce((a,[,l])=>a+l.ab,0),totAC=e.reduce((a,[,l])=>a+l.ac,0);
-
-  let sum='';
-  if(showAhc){
-    sum+=`<div class="sum-item"><div class="sl">Total AHC Booked</div><div class="sv">${fmt(totB)}</div></div>
-    <div class="sum-item"><div class="sl">Total AHC Completed</div><div class="sv">${fmt(totC)}</div></div>
-    <div class="sum-item"><div class="sl">AHC Comp %</div><div class="sv">${totB?r1(totC/totB*100):0}%</div></div>
-    <div class="sum-item"><div class="sl">AHC Cancelled</div><div class="sv">${fmt(totCn)}</div></div>`;
-  }
-  if(showAdd){
-    sum+=`<div class="sum-item"><div class="sl">Total Add-on</div><div class="sv">${fmt(totAB)}</div></div>
-    <div class="sum-item"><div class="sl">Add-on Completed</div><div class="sv">${fmt(totAC)}</div></div>
-    <div class="sum-item"><div class="sl">Add-on Comp %</div><div class="sv">${totAB?r1(totAC/totAB*100):0}%</div></div>`;
-  }
-  document.getElementById('labs-summary').innerHTML=sum;
-
-  const tbl=document.getElementById('labs-tbl');
-  tbl.innerHTML=`
-  <thead>
-    <tr class="grp"><th colspan="2"></th>${showAhc?'<th colspan="5" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="3" class="gr-add">Add-on</th>':''}${FT==='both'?'<th colspan="2" class="gr-tot">Combined</th>':''}</tr>
-    <tr><th>#</th><th>Lab Name</th>${showAhc?'<th>Booked</th><th>Completed</th><th>Comp %</th><th>Cancelled</th><th>Canc %</th>':''}${showAdd?'<th class="sep-l">Booked</th><th>Completed</th><th>Comp %</th>':''}${FT==='both'?'<th class="sep-l">Total</th><th>Total Comp</th>':''}</tr>
-  </thead><tbody>
-  ${e.map(([nm,l],i)=>`<tr><td style="color:var(--t3)">${i+1}</td><td class="fw" style="max-width:220px;overflow:hidden;text-overflow:ellipsis" title="${escHtml(nm)}">${escHtml(nm)}</td>${showAhc?`<td>${fmt(l.b)}</td><td>${fmt(l.c)}</td><td><span class="badge ${l.comp>=80?'bg':l.comp>=60?'bb':'br'}">${l.comp}%</span></td><td>${fmt(l.cn)}</td><td><span class="badge ${l.canc>10?'br':l.canc>5?'ba':'bg'}">${l.canc}%</span></td>`:''}${showAdd?`<td class="sep-l">${fmt(l.ab)}</td><td>${fmt(l.ac)}</td><td><span class="badge ${l.add_comp>=80?'bg':l.add_comp>=60?'bb':'br'}">${l.add_comp}%</span></td>`:''}${FT==='both'?`<td class="sep-l">${fmt(l.total)}</td><td>${fmt(l.total_c)}</td>`:''}</tr>`).join('')}
-  <tr style="background:var(--purple3);font-weight:700"><td class="fw" colspan="2">TOTAL (${e.length} labs)</td>${showAhc?`<td>${fmt(totB)}</td><td>${fmt(totC)}</td><td><span class="badge bp">${totB?r1(totC/totB*100):0}%</span></td><td>${fmt(totCn)}</td><td>${totB?r1(totCn/totB*100):0}%</td>`:''}${showAdd?`<td class="sep-l">${fmt(totAB)}</td><td>${fmt(totAC)}</td><td><span class="badge bp">${totAB?r1(totAC/totAB*100):0}%</span></td>`:''}${FT==='both'?`<td class="sep-l">${fmt(totB+totAB)}</td><td>${fmt(totC+totAC)}</td>`:''}</tr>
-  </tbody>`;
+  var F=getFiltered(),ahc=F.ahc,add=F.add,lm={},i,r;
+  for(i=0;i<ahc.length;i++){r=ahc[i];if(!lm[r._lab])lm[r._lab]={b:0,c:0,cn:0,ab:0,ac:0};lm[r._lab].b++;if(r._st==='Completed')lm[r._lab].c++;if(r._st==='Cancelled')lm[r._lab].cn++;}
+  for(i=0;i<add.length;i++){r=add[i];if(!lm[r._lab])lm[r._lab]={b:0,c:0,cn:0,ab:0,ac:0};lm[r._lab].ab++;if(r._st==='Completed')lm[r._lab].ac++;}
+  var s=(document.getElementById('ls-s')||{}).value||'b',n=parseInt((document.getElementById('ls-n')||{}).value)||20,q=((document.getElementById('ls-q')||{}).value||'').toLowerCase();
+  var e=[];for(var k in lm){var l=lm[k];l.comp=l.b?r1(l.c/l.b*100):0;l.canc=l.b?r1(l.cn/l.b*100):0;l.add_comp=l.ab?r1(l.ac/l.ab*100):0;l.total=l.b+l.ab;if(!q||k.toLowerCase().indexOf(q)>=0)e.push([k,l]);}
+  e.sort(function(a,z){return z[1][s]-a[1][s]});if(n>0)e=e.slice(0,n);
+  (document.getElementById('ls-cnt')||{}).textContent=e.length+' labs';
+  var sumB=0,sumC=0,sumCn=0,sumAB=0,sumAC=0;
+  var h='<thead><tr><th>#</th><th>Lab</th>';if(sA())h+='<th>AHC Book</th><th>Comp</th><th>Comp%</th><th>Canc</th><th>Canc%</th>';if(sD())h+='<th>Add Book</th><th>Comp</th><th>Comp%</th>';if(FT==='both')h+='<th>Total</th>';h+='</tr></thead><tbody>';
+  e.forEach(function(x,i){var l=x[1];sumB+=l.b;sumC+=l.c;sumCn+=l.cn;sumAB+=l.ab;sumAC+=l.ac;h+='<tr><td style="color:var(--t3)">'+(i+1)+'</td><td class="fw" style="max-width:200px;overflow:hidden;text-overflow:ellipsis" title="'+x[0]+'">'+x[0]+'</td>';if(sA())h+='<td>'+fmt(l.b)+'</td><td>'+fmt(l.c)+'</td><td><span class="badge '+(l.comp>=80?'bg':l.comp>=60?'bb':'br')+'">'+l.comp+'%</span></td><td>'+fmt(l.cn)+'</td><td><span class="badge '+(l.canc>10?'br':l.canc>5?'ba':'bg')+'">'+l.canc+'%</span></td>';if(sD())h+='<td>'+fmt(l.ab)+'</td><td>'+fmt(l.ac)+'</td><td>'+l.add_comp+'%</td>';if(FT==='both')h+='<td>'+fmt(l.total)+'</td>';h+='</tr>';});
+  h+='<tr style="background:var(--purple3);font-weight:700"><td colspan="2" class="fw">TOTAL ('+e.length+')</td>';if(sA())h+='<td>'+fmt(sumB)+'</td><td>'+fmt(sumC)+'</td><td><span class="badge bp">'+(sumB?r1(sumC/sumB*100):0)+'%</span></td><td>'+fmt(sumCn)+'</td><td>'+(sumB?r1(sumCn/sumB*100):0)+'%</td>';if(sD())h+='<td>'+fmt(sumAB)+'</td><td>'+fmt(sumAC)+'</td><td>'+(sumAB?r1(sumAC/sumAB*100):0)+'%</td>';if(FT==='both')h+='<td>'+fmt(sumB+sumAB)+'</td>';h+='</tr></tbody>';
+  (document.getElementById('lt')||{}).innerHTML=h;
 }
 
-// ── LOCATION ──────────────────────────────────────────────────────────────
 function pgLoc(){
-  document.getElementById('main').innerHTML=renderSelBar()+`
-  <div class="tab-row"><button class="tab on" onclick="setLT('state',this)">State wise</button><button class="tab" onclick="setLT('city',this)">City wise</button></div>
-  <div class="g2">
-    <div class="card"><div class="ct" id="lc1">State — Booked vs Completed</div>
-      <div class="leg" id="lc-leg"></div>
-      <div class="cw" style="height:420px"><canvas id="lc-bar"></canvas></div>
-    </div>
-    <div class="card"><div class="ct" id="lc2">Completion Rate %</div>
-      <div class="cw" style="height:420px"><canvas id="lc-comp"></canvas></div>
-    </div>
-  </div>
-  <div class="sec-title" id="lc3">State-wise Detail</div>
-  <div class="card"><div class="tw"><table id="lc-tbl" class="dual-tbl"></table></div></div>`;
-  setTimeout(()=>renderLocC('state'),50);
+  document.getElementById('main').innerHTML=renderSel()+'<div class="tab-r"><button class="tab on" onclick="setLoc(\'state\',this)">State</button><button class="tab" onclick="setLoc(\'city\',this)">City</button></div><div class="g2"><div class="card"><div class="ct" id="lc1">Volumes</div><div class="leg" id="lc-lg"></div><div class="cw" style="height:420px"><canvas id="lc-b"></canvas></div></div><div class="card"><div class="ct" id="lc2">Completion %</div><div class="cw" style="height:420px"><canvas id="lc-c"></canvas></div></div></div><div class="sec-t" id="lc3">Table</div><div class="card"><div class="tw"><table id="lc-t"></table></div></div>';
+  setTimeout(function(){renderLoc('state')},30);
+}
+function setLoc(t,el){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on')});el.classList.add('on');renderLoc(t);}
+function renderLoc(t){
+  var F=getFiltered(),data=locArr(F.ahc,F.add,t==='state'?'_state':'_city',25),w=t==='state'?'State':'City';
+  document.getElementById('lc1').textContent=w+' — Volumes';document.getElementById('lc2').textContent=w+' — Completion %';document.getElementById('lc3').textContent=w+' Detail';
+  var h=Math.max(380,data.length*20+80);['lc-b','lc-c'].forEach(function(id){var e=document.getElementById(id);if(e)e.parentElement.style.height=h+'px';});
+  var labels=data.map(function(d){return d.name}),ds=[];
+  if(sA())ds.push({label:'AHC Booked',data:data.map(function(d){return d.b}),backgroundColor:CC.purple+'bb',borderRadius:2},{label:'AHC Comp',data:data.map(function(d){return d.c}),backgroundColor:CC.green+'bb',borderRadius:2});
+  if(sD())ds.push({label:'Add-on Comp',data:data.map(function(d){return d.ac}),backgroundColor:CC.teal+'bb',borderRadius:2});
+  document.getElementById('lc-lg').innerHTML=ds.map(function(d){return '<span class="li"><span class="lsq" style="background:'+d.backgroundColor+'"></span>'+d.label+'</span>'}).join('');
+  mkC('lc-b',{type:'bar',data:{labels:labels,datasets:ds},options:co({indexAxis:'y'})});
+  var compD=sA()?data.map(function(d){return d.comp}):data.map(function(d){return d.add_comp});
+  mkC('lc-c',{type:'bar',data:{labels:labels,datasets:[{data:compD,backgroundColor:compD.map(function(v){return v>=80?CC.green+'bb':v>=60?CC.purple+'bb':CC.red+'bb'}),borderRadius:2}]},options:co({indexAxis:'y',scales:{x:{min:0,max:100,ticks:{callback:function(v){return v+'%'}},grid:{color:'#f0eefb'}}}})});
+  var th='<thead><tr><th>#</th><th>'+w+'</th>';if(sA())th+='<th>AHC Book</th><th>Comp</th><th>%</th><th>Canc</th>';if(sD())th+='<th>Add Book</th><th>Comp</th><th>%</th>';th+='</tr></thead><tbody>';
+  data.forEach(function(d,i){th+='<tr><td style="color:var(--t3)">'+(i+1)+'</td><td class="fw">'+d.name+'</td>';if(sA())th+='<td>'+fmt(d.b)+'</td><td>'+fmt(d.c)+'</td><td><span class="badge '+(d.comp>=80?'bg':d.comp>=60?'bb':'br')+'">'+d.comp+'%</span></td><td>'+fmt(d.cn)+'</td>';if(sD())th+='<td>'+fmt(d.ab)+'</td><td>'+fmt(d.ac)+'</td><td>'+d.add_comp+'%</td>';th+='</tr>';});
+  th+='</tbody>';document.getElementById('lc-t').innerHTML=th;
 }
 
-let locTab='state';
-function setLT(t,el){locTab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));el.classList.add('on');renderLocC(t);}
-function renderLocC(t){
-  const ahc=getAhc(),add=getAdd();
-  const data=locArr(ahc,add,t==='state'?'_state':'_city',30);
-  const w=t==='state'?'State':'City';
-  const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  document.getElementById('lc1').textContent=w+' — Booked vs Completed';
-  document.getElementById('lc2').textContent=w+' — '+(showAhc?'AHC':'Add-on')+' Completion Rate %';
-  document.getElementById('lc3').textContent=w+'-wise Detail';
-  const h=Math.max(380,data.length*22+80);
-  ['lc-bar','lc-comp'].forEach(id=>{const e=document.getElementById(id);if(e)e.parentElement.style.height=h+'px';});
-  const labels=data.map(d=>d.name);
-  const ds=[];
-  if(showAhc){ds.push({label:'AHC Booked',data:data.map(d=>d.b),backgroundColor:C.purple+'bb',borderRadius:2});ds.push({label:'AHC Completed',data:data.map(d=>d.c),backgroundColor:C.green+'bb',borderRadius:2});}
-  if(showAdd){ds.push({label:'Add-on Booked',data:data.map(d=>d.ab),backgroundColor:C.teal+'bb',borderRadius:2});ds.push({label:'Add-on Completed',data:data.map(d=>d.ac),backgroundColor:'#00805cbb',borderRadius:2});}
-  document.getElementById('lc-leg').innerHTML=ds.map(d=>`<span class="li"><span class="lsq" style="background:${d.backgroundColor}"></span>${d.label}</span>`).join('');
-  mkChart('lc-bar',{type:'bar',data:{labels,datasets:ds},options:co({indexAxis:'y',scales:{x:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}})});
-  const compData=showAhc?data.map(d=>d.comp):data.map(d=>d.add_comp);
-  mkChart('lc-comp',{type:'bar',data:{labels,datasets:[{data:compData,backgroundColor:compData.map(v=>v>=80?C.green+'bb':v>=60?C.purple+'bb':C.red+'bb'),borderRadius:2}]},options:co({indexAxis:'y',scales:{x:{min:0,max:100,ticks:{color:'#8b83b8',font:{size:10},callback:v=>v+'%'},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}})});
-  const sumB=data.reduce((a,d)=>a+d.b,0),sumC=data.reduce((a,d)=>a+d.c,0),sumCn=data.reduce((a,d)=>a+d.cn,0),sumAB=data.reduce((a,d)=>a+d.ab,0),sumAC=data.reduce((a,d)=>a+d.ac,0);
-  document.getElementById('lc-tbl').innerHTML=`
-  <thead>
-    <tr class="grp"><th colspan="2"></th>${showAhc?'<th colspan="4" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="3" class="gr-add">Add-on</th>':''}</tr>
-    <tr><th>#</th><th>${w}</th>${showAhc?'<th>Booked</th><th>Completed</th><th>Comp %</th><th>Cancelled</th>':''}${showAdd?'<th class="sep-l">Booked</th><th>Completed</th><th>Comp %</th>':''}</tr>
-  </thead><tbody>
-  ${data.map((d,i)=>`<tr><td style="color:var(--t3)">${i+1}</td><td class="fw">${d.name}</td>${showAhc?`<td>${fmt(d.b)}</td><td>${fmt(d.c)}</td><td><span class="badge ${d.comp>=80?'bg':d.comp>=60?'bb':'br'}">${d.comp}%</span></td><td>${fmt(d.cn)}</td>`:''}${showAdd?`<td class="sep-l">${fmt(d.ab)}</td><td>${fmt(d.ac)}</td><td><span class="badge ${d.add_comp>=80?'bg':'bb'}">${d.add_comp}%</span></td>`:''}</tr>`).join('')}
-  <tr style="background:var(--purple3);font-weight:700"><td colspan="2" class="fw">TOTAL</td>${showAhc?`<td>${fmt(sumB)}</td><td>${fmt(sumC)}</td><td><span class="badge bp">${r1(sumC/Math.max(1,sumB)*100)}%</span></td><td>${fmt(sumCn)}</td>`:''}${showAdd?`<td class="sep-l">${fmt(sumAB)}</td><td>${fmt(sumAC)}</td><td><span class="badge bp">${r1(sumAC/Math.max(1,sumAB)*100)}%</span></td>`:''}</tr>
-  </tbody>`;
-}
-
-// ── AGE & GENDER ──────────────────────────────────────────────────────────
 function pgAge(){
-  const ahc=getAhc(),add=getAdd();
-  const age=ageArr(ahc,add),gen=genArr(ahc,add);
-  const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  document.getElementById('main').innerHTML=renderSelBar()+`
-  <div class="kgrid">${age.map(a=>`<div class="kcard cp"><div class="kl">Age ${a.l}</div><div class="kv">${fmt(showAhc&&showAdd?a.b+a.ab:showAhc?a.b:a.ab)}</div><div class="ks">${showAhc?a.comp+'% AHC':''}${showAhc&&showAdd?' · ':''}${showAdd?a.add_comp+'% Add-on':''}</div></div>`).join('')}</div>
-  <div class="g2">
-    <div class="card"><div class="ct">${showAhc&&showAdd?'AHC vs Add-on by Age Group':showAhc?'AHC by Age Group':'Add-on by Age Group'}</div>
-      <div class="leg" id="ag-leg"></div><div class="cw" style="height:240px"><canvas id="ag-a"></canvas></div>
-    </div>
-    <div class="card"><div class="ct">Completion Rate % by Age</div>
-      <div class="leg" id="agp-leg"></div><div class="cw" style="height:240px"><canvas id="ag-p"></canvas></div>
-    </div>
-  </div>
-  <div class="g2">
-    <div class="card"><div class="ct">Gender Split — Booked Volume</div>
-      <div style="display:flex;align-items:center;gap:2rem;height:200px">
-        <div class="cw" style="flex:1;height:180px"><canvas id="ag-g"></canvas></div>
-        <div style="display:flex;flex-direction:column;gap:16px">${gen.map(g=>`<div><div style="font-size:11px;color:var(--t3);margin-bottom:3px;font-weight:600">${g.g}</div><div style="font-size:22px;font-weight:700">${fmt(showAhc&&showAdd?g.b+g.ab:showAhc?g.b:g.ab)}</div><div style="font-size:11px;color:var(--t3);font-family:'JetBrains Mono'">${g.comp}% AHC comp</div></div>`).join('')}</div>
-      </div>
-    </div>
-    <div class="card"><div class="ct">Cancellation Volume by Age</div>
-      <div class="leg" id="agc-leg"></div><div class="cw" style="height:200px"><canvas id="ag-c"></canvas></div>
-    </div>
-  </div>
-  <div class="sec-title">Age Group Detail Table</div>
-  <div class="card"><div class="tw"><table id="age-tbl" class="dual-tbl"></table></div></div>
-  <div class="sec-title" style="margin-top:1rem">Gender Detail Table</div>
-  <div class="card"><div class="tw"><table id="gen-tbl" class="dual-tbl"></table></div></div>`;
-
-  const gl=age.map(a=>a.l);
-  setTimeout(()=>{
-    const ds=[],pctDs=[],cancDs=[];
-    if(showAhc){
-      ds.push({label:'AHC Booked',data:age.map(a=>a.b),backgroundColor:C.purple+'bb',borderRadius:4});
-      ds.push({label:'AHC Completed',data:age.map(a=>a.c),backgroundColor:C.green+'bb',borderRadius:4});
-      pctDs.push({label:'AHC',data:age.map(a=>a.comp),borderColor:C.purple,tension:.35,pointRadius:5,pointBackgroundColor:C.purple,backgroundColor:'transparent',borderWidth:2});
-      cancDs.push({label:'AHC Cancelled',data:age.map(a=>a.cn),backgroundColor:C.red+'bb',borderRadius:3});
-    }
-    if(showAdd){
-      ds.push({label:'Add-on Booked',data:age.map(a=>a.ab),backgroundColor:C.teal+'bb',borderRadius:4});
-      ds.push({label:'Add-on Completed',data:age.map(a=>a.ac),backgroundColor:'#00805cbb',borderRadius:4});
-      pctDs.push({label:'Add-on',data:age.map(a=>a.add_comp),borderColor:C.teal,tension:.35,pointRadius:5,pointBackgroundColor:C.teal,backgroundColor:'transparent',borderDash:[5,3],borderWidth:2});
-      cancDs.push({label:'Add-on Cancelled',data:age.map(a=>a.acn),backgroundColor:C.amber+'bb',borderRadius:3});
-    }
-    document.getElementById('ag-leg').innerHTML=ds.map(d=>`<span class="li"><span class="lsq" style="background:${d.backgroundColor}"></span>${d.label}</span>`).join('');
-    document.getElementById('agp-leg').innerHTML=pctDs.map(d=>`<span class="li"><span class="lsq" style="background:${d.borderColor}"></span>${d.label}</span>`).join('');
-    document.getElementById('agc-leg').innerHTML=cancDs.map(d=>`<span class="li"><span class="lsq" style="background:${d.backgroundColor}"></span>${d.label}</span>`).join('');
-    mkChart('ag-a',{type:'bar',data:{labels:gl,datasets:ds},options:co()});
-    mkChart('ag-p',{type:'line',data:{labels:gl,datasets:pctDs},options:co({scales:{x:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:11},callback:v=>v+'%'},grid:{color:'#f0eefb'}}}})});
-    mkChart('ag-c',{type:'bar',data:{labels:gl,datasets:cancDs},options:co()});
-    const genData=showAhc?gen.map(g=>g.b):gen.map(g=>g.ab);
-    mkChart('ag-g',{type:'doughnut',data:{labels:gen.map(g=>g.g),datasets:[{data:genData,backgroundColor:[C.purple,C.teal],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'66%',plugins:{legend:{display:true,position:'bottom',labels:{color:'#4a4270',font:{size:11,family:"'Plus Jakarta Sans'"},boxWidth:10,padding:10}}}}});
-    document.getElementById('age-tbl').innerHTML=`
-    <thead>
-      <tr class="grp"><th></th>${showAhc?'<th colspan="4" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="3" class="gr-add">Add-on</th>':''}</tr>
-      <tr><th>Age Group</th>${showAhc?'<th>Booked</th><th>Completed</th><th>Comp %</th><th>Cancelled</th>':''}${showAdd?'<th class="sep-l">Booked</th><th>Completed</th><th>Comp %</th>':''}</tr>
-    </thead><tbody>
-    ${age.map(a=>`<tr><td class="fw">Age ${a.l}</td>${showAhc?`<td>${fmt(a.b)}</td><td>${fmt(a.c)}</td><td><span class="badge ${a.comp>=80?'bg':a.comp>=60?'bb':'br'}">${a.comp}%</span></td><td>${fmt(a.cn)}</td>`:''}${showAdd?`<td class="sep-l">${fmt(a.ab)}</td><td>${fmt(a.ac)}</td><td><span class="badge ${a.add_comp>=80?'bg':'bb'}">${a.add_comp}%</span></td>`:''}</tr>`).join('')}
-    <tr style="background:var(--purple3);font-weight:700"><td class="fw">TOTAL</td>${showAhc?`<td>${fmt(age.reduce((a,d)=>a+d.b,0))}</td><td>${fmt(age.reduce((a,d)=>a+d.c,0))}</td><td><span class="badge bp">${r1(age.reduce((a,d)=>a+d.c,0)/Math.max(1,age.reduce((a,d)=>a+d.b,0))*100)}%</span></td><td>${fmt(age.reduce((a,d)=>a+d.cn,0))}</td>`:''}${showAdd?`<td class="sep-l">${fmt(age.reduce((a,d)=>a+d.ab,0))}</td><td>${fmt(age.reduce((a,d)=>a+d.ac,0))}</td><td><span class="badge bp">${r1(age.reduce((a,d)=>a+d.ac,0)/Math.max(1,age.reduce((a,d)=>a+d.ab,0))*100)}%</span></td>`:''}</tr>
-    </tbody>`;
-    document.getElementById('gen-tbl').innerHTML=`
-    <thead>
-      <tr class="grp"><th></th>${showAhc?'<th colspan="3" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="2" class="gr-add">Add-on</th>':''}</tr>
-      <tr><th>Gender</th>${showAhc?'<th>Booked</th><th>Completed</th><th>Comp %</th>':''}${showAdd?'<th class="sep-l">Booked</th><th>Completed</th>':''}</tr>
-    </thead><tbody>
-    ${gen.map(g=>`<tr><td class="fw">${g.g}</td>${showAhc?`<td>${fmt(g.b)}</td><td>${fmt(g.c)}</td><td><span class="badge ${g.comp>=80?'bg':'bb'}">${g.comp}%</span></td>`:''}${showAdd?`<td class="sep-l">${fmt(g.ab)}</td><td>${fmt(g.ac)}</td>`:''}</tr>`).join('')}
-    </tbody>`;
-  },50);
+  var F=getFiltered(),ahc=F.ahc,add=F.add,age=ageArr(ahc,add);
+  var genM=ahc.filter(function(r){return r._gender==='male'}),genF=ahc.filter(function(r){return r._gender==='female'});
+  document.getElementById('main').innerHTML=renderSel()+'<div class="kg">'+age.map(function(a){return '<div class="kc cp"><div class="kl">Age '+a.l+'</div><div class="kv">'+fmt(a.b+a.ab)+'</div><div class="ks">'+a.comp+'% AHC</div></div>'}).join('')+'</div><div class="g2"><div class="card"><div class="ct">By Age Group</div><div class="leg" id="ag-l"></div><div class="cw" style="height:220px"><canvas id="ag-a"></canvas></div></div><div class="card"><div class="ct">Gender</div><div style="display:flex;align-items:center;gap:2rem;height:220px"><div class="cw" style="flex:1;height:200px"><canvas id="ag-g"></canvas></div><div><div style="margin-bottom:12px"><div style="font-size:10px;color:var(--t3);font-weight:700">Male</div><div style="font-size:20px;font-weight:700">'+fmt(genM.length)+'</div><div style="font-size:10px;color:var(--t3)">'+r1(cmp(genM)/Math.max(1,genM.length)*100)+'% comp</div></div><div><div style="font-size:10px;color:var(--t3);font-weight:700">Female</div><div style="font-size:20px;font-weight:700">'+fmt(genF.length)+'</div><div style="font-size:10px;color:var(--t3)">'+r1(cmp(genF)/Math.max(1,genF.length)*100)+'% comp</div></div></div></div></div></div><div class="sec-t">Age Group Table</div><div class="card"><div class="tw"><table id="ag-t"></table></div></div>';
+  setTimeout(function(){
+    var gl=age.map(function(a){return a.l}),ds=[];
+    if(sA())ds.push({label:'AHC Book',data:age.map(function(a){return a.b}),backgroundColor:CC.purple+'bb',borderRadius:4},{label:'AHC Comp',data:age.map(function(a){return a.c}),backgroundColor:CC.green+'bb',borderRadius:4});
+    if(sD())ds.push({label:'Add Book',data:age.map(function(a){return a.ab}),backgroundColor:CC.teal+'bb',borderRadius:4},{label:'Add Comp',data:age.map(function(a){return a.ac}),backgroundColor:'#00805cbb',borderRadius:4});
+    document.getElementById('ag-l').innerHTML=ds.map(function(d){return '<span class="li"><span class="lsq" style="background:'+d.backgroundColor+'"></span>'+d.label+'</span>'}).join('');
+    mkC('ag-a',{type:'bar',data:{labels:gl,datasets:ds},options:co()});
+    mkC('ag-g',{type:'doughnut',data:{labels:['Male','Female'],datasets:[{data:[genM.length,genF.length],backgroundColor:[CC.purple,CC.teal],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:true,position:'bottom',labels:{color:'#4a4270',font:{size:10},boxWidth:10}}}}});
+    var h='<thead><tr><th>Age</th>';if(sA())h+='<th>AHC Book</th><th>Comp</th><th>%</th><th>Canc</th>';if(sD())h+='<th>Add Book</th><th>Comp</th><th>%</th>';h+='</tr></thead><tbody>';
+    age.forEach(function(a){h+='<tr><td class="fw">'+a.l+'</td>';if(sA())h+='<td>'+fmt(a.b)+'</td><td>'+fmt(a.c)+'</td><td><span class="badge '+(a.comp>=80?'bg':'bb')+'">'+a.comp+'%</span></td><td>'+fmt(a.cn)+'</td>';if(sD())h+='<td>'+fmt(a.ab)+'</td><td>'+fmt(a.ac)+'</td><td>'+a.add_comp+'%</td>';h+='</tr>';});
+    h+='</tbody>';document.getElementById('ag-t').innerHTML=h;
+  },30);
 }
 
-// ── CANCELLATIONS ─────────────────────────────────────────────────────────
 function pgCancel(){
-  const ahc=getAhc(),add=getAdd();
-  const cAll=cancArr(ahc,add);
-  const dowD=dowArr(ahc);
-  const O={cn:canc(ahc),acn:canc(add),b:ahc.length,ab:add.length,c:comp(ahc)};
-  const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  document.getElementById('main').innerHTML=renderSelBar()+`
-  <div class="kgrid">
-    ${showAhc?`<div class="kcard cr"><div class="kl">AHC Cancelled</div><div class="kv">${fmt(O.cn)}</div><div class="ks">${O.b?r1(O.cn/O.b*100):0}% rate</div></div>`:''}
-    ${showAdd?`<div class="kcard ca"><div class="kl">Add-on Cancelled</div><div class="kv">${fmt(O.acn)}</div><div class="ks">${O.ab?r1(O.acn/O.ab*100):0}% rate</div></div>`:''}
-    <div class="kcard cp"><div class="kl">Distinct Reasons</div><div class="kv">${cAll.length}</div></div>
-    <div class="kcard cg"><div class="kl">AHC Completion</div><div class="kv">${O.b?r1(O.c/O.b*100):0}%</div></div>
-  </div>
-  <div class="g2">
-    <div class="card"><div class="ct">Cancellation Reasons</div>
-      <div class="leg" id="cc-leg"></div>
-      <div class="cw" style="height:${Math.max(280,cAll.length*30+60)}px"><canvas id="cc-r"></canvas></div>
-    </div>
-    <div class="card"><div class="ct">Day of Week Pattern (AHC)</div>
-      <div class="leg"><span class="li"><span class="lsq" style="background:${C.purple}"></span>Booked</span><span class="li"><span style="width:18px;height:2px;background:${C.red};display:inline-block"></span>Canc %</span></div>
-      <div class="cw" style="height:280px"><canvas id="cc-d"></canvas></div>
-    </div>
-  </div>
-  <div class="sec-title">Cancellation Reasons Detail</div>
-  <div class="card"><div class="tw"><table id="cc-tbl" class="dual-tbl"></table></div></div>
-  <div class="sec-title" style="margin-top:.75rem">Day of Week Detail</div>
-  <div class="card"><div class="tw"><table id="dow-tbl"></table></div></div>`;
-  setTimeout(()=>{
-    const cl=cAll.map(d=>d.r.length>35?d.r.slice(0,35)+'…':d.r);
-    const ds=[];
-    if(showAhc)ds.push({label:'AHC',data:cAll.map(d=>d.ahc),backgroundColor:C.red+'bb',borderRadius:3});
-    if(showAdd)ds.push({label:'Add-on',data:cAll.map(d=>d.add),backgroundColor:C.amber+'bb',borderRadius:3});
-    document.getElementById('cc-leg').innerHTML=ds.map(d=>`<span class="li"><span class="lsq" style="background:${d.backgroundColor}"></span>${d.label}</span>`).join('');
-    mkChart('cc-r',{type:'bar',data:{labels:cl,datasets:ds},options:co({indexAxis:'y',scales:{x:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}}}})});
-    mkChart('cc-d',{type:'bar',data:{labels:dowD.map(d=>d.d),datasets:[{type:'bar',label:'Booked',data:dowD.map(d=>d.b),backgroundColor:C.purple+'bb',borderRadius:3,yAxisID:'y'},{type:'line',label:'Canc %',data:dowD.map(d=>d.b?r1(d.cn/d.b*100):0),borderColor:C.red,backgroundColor:'transparent',pointRadius:4,pointBackgroundColor:C.red,tension:.3,borderWidth:2,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}},y1:{position:'right',min:0,ticks:{color:'#8b83b8',font:{size:11},callback:v=>v+'%'},grid:{drawOnChartArea:false}}}}});
-    const totAhcCn=cAll.reduce((a,d)=>a+d.ahc,0),totAddCn=cAll.reduce((a,d)=>a+d.add,0);
-    document.getElementById('cc-tbl').innerHTML=`
-    <thead><tr><th>Cancellation Reason</th>${showAhc?'<th>AHC Count</th><th>% of AHC Canc</th>':''}${showAdd?'<th class="sep-l">Add-on Count</th><th>% of Add-on Canc</th>':''}<th class="sep-l">Combined</th></tr></thead><tbody>
-    ${cAll.map(d=>`<tr><td class="fw">${d.r}</td>${showAhc?`<td>${fmt(d.ahc)}</td><td>${r1(d.ahc/Math.max(1,totAhcCn)*100)}%</td>`:''}${showAdd?`<td class="sep-l">${fmt(d.add)}</td><td>${r1(d.add/Math.max(1,totAddCn)*100)}%</td>`:''}<td class="sep-l fw">${fmt(d.total)}</td></tr>`).join('')}
-    <tr style="background:var(--purple3);font-weight:700"><td class="fw">TOTAL</td>${showAhc?`<td>${fmt(totAhcCn)}</td><td>100%</td>`:''}${showAdd?`<td class="sep-l">${fmt(totAddCn)}</td><td>100%</td>`:''}<td class="sep-l">${fmt(totAhcCn+totAddCn)}</td></tr>
-    </tbody>`;
-    document.getElementById('dow-tbl').innerHTML='<thead><tr><th>Day</th><th>AHC Booked</th><th>% of Week</th><th>Completed</th><th>Comp %</th><th>Cancelled</th><th>Canc %</th></tr></thead><tbody>'+
-    dowD.map(d=>`<tr><td class="fw">${d.d}</td><td>${fmt(d.b)}</td><td>${r1(d.b/Math.max(1,dowD.reduce((a,x)=>a+x.b,0))*100)}%</td><td>${fmt(d.c)}</td><td><span class="badge ${d.comp>=80?'bg':'bb'}">${d.comp}%</span></td><td>${fmt(d.cn)}</td><td>${d.b?r1(d.cn/d.b*100):0}%</td></tr>`).join('')+'</tbody>';
-  },50);
+  var F=getFiltered(),ahc=F.ahc,add=F.add,cn=cnc(ahc),acn=cnc(add);
+  var cm={},i;for(i=0;i<ahc.length;i++){var r=ahc[i];if(r._st==='Cancelled'){var k=r._canc||'Not specified';cm[k]=(cm[k]||0)+1;}}
+  for(i=0;i<add.length;i++){var r=add[i];if(r._st==='Cancelled'){var k=r._canc||'Not specified';cm[k]=(cm[k]||0)+1;}}
+  var cl=[];for(var k in cm)cl.push({r:k,c:cm[k]});cl.sort(function(a,z){return z.c-a.c});cl=cl.slice(0,12);
+  document.getElementById('main').innerHTML=renderSel()+'<div class="kg"><div class="kc cr"><div class="kl">AHC Cancelled</div><div class="kv">'+fmt(cn)+'</div><div class="ks">'+(ahc.length?r1(cn/ahc.length*100):0)+'%</div></div><div class="kc ca"><div class="kl">Add-on Cancelled</div><div class="kv">'+fmt(acn)+'</div><div class="ks">'+(add.length?r1(acn/add.length*100):0)+'%</div></div><div class="kc cp"><div class="kl">Reasons</div><div class="kv">'+cl.length+'</div></div></div><div class="card" style="margin-bottom:.75rem"><div class="ct">Top Cancellation Reasons</div><div class="cw" style="height:'+Math.max(260,cl.length*28+60)+'px"><canvas id="cc-r"></canvas></div></div><div class="sec-t">Reasons Table</div><div class="card"><div class="tw"><table id="cc-t"></table></div></div>';
+  setTimeout(function(){
+    mkC('cc-r',{type:'bar',data:{labels:cl.map(function(d){return d.r.length>28?d.r.substring(0,28)+'…':d.r}),datasets:[{data:cl.map(function(d){return d.c}),backgroundColor:CC.red+'bb',borderRadius:3}]},options:co({indexAxis:'y'})});
+    var tot=0;cl.forEach(function(d){tot+=d.c});
+    var h='<thead><tr><th>Reason</th><th>Count</th><th>% of Total</th></tr></thead><tbody>';
+    cl.forEach(function(d){h+='<tr><td class="fw">'+d.r+'</td><td>'+fmt(d.c)+'</td><td>'+r1(d.c/Math.max(1,tot)*100)+'%</td></tr>';});
+    h+='<tr style="background:var(--purple3);font-weight:700"><td class="fw">TOTAL</td><td>'+fmt(tot)+'</td><td>100%</td></tr></tbody>';
+    document.getElementById('cc-t').innerHTML=h;
+  },30);
 }
 
-// ── VISUAL CHARTS ─────────────────────────────────────────────────────────
-function pgCharts(){
-  const filtAhc=getAhc(),filtAdd=getAdd();
-  const labNames=[...new Set([...filtAhc,...filtAdd].map(r=>r._lab))];
-  let entries=labNames.map(l=>{
-    const la=filtAhc.filter(r=>r._lab===l),ld=filtAdd.filter(r=>r._lab===l);
-    const b=la.length,c2=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld);
-    return[l,{b,c:c2,cn,ab,ac,comp:b?r1(c2/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,total:b+ab}];
-  }).filter(([,l])=>l.b>0||l.ab>0);
-  if(FL.length>0)entries=entries.filter(([n])=>FL.includes(n));
-  entries.sort((a,z)=>z[1].b-a[1].b);
-  const top15=entries.slice(0,15),top20=entries.slice(0,20),top10=entries.slice(0,10);
-  const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  document.getElementById('main').innerHTML=renderSelBar()+`
-  <div class="g2">
-    <div class="card"><div class="ct">Top 15 — Completion Rate % <em>${showAhc?'AHC':'Add-on'}</em></div>
-      <div class="cw" style="height:${top15.length*25+80}px"><canvas id="vc-c"></canvas></div>
-    </div>
-    <div class="card"><div class="ct">Volume vs Completion — Bubble</div>
-      <div class="cw" style="height:${top15.length*25+80}px"><canvas id="vc-b"></canvas></div>
-    </div>
-  </div>
-  <div class="g3">
-    <div class="card"><div class="ct">Status Distribution</div><div class="cw" style="height:240px"><canvas id="vc-s"></canvas></div></div>
-    <div class="card"><div class="ct">Top 10 — AHC vs Add-on</div><div class="cw" style="height:240px"><canvas id="vc-aa"></canvas></div></div>
-    <div class="card"><div class="ct">Completion % Distribution</div><div class="cw" style="height:240px"><canvas id="vc-h"></canvas></div></div>
-  </div>
-  <div class="g2">
-    <div class="card"><div class="ct">Top 20 — Cancellation Rate %</div><div class="cw" style="height:${Math.max(260,top20.length*18+60)}px"><canvas id="vc-cr"></canvas></div></div>
-    <div class="card"><div class="ct">Top 15 — Add-on Completion %</div><div class="cw" style="height:${Math.max(260,top15.length*18+60)}px"><canvas id="vc-ac"></canvas></div></div>
-  </div>`;
-  setTimeout(()=>{
-    const compData=showAhc?top15.map(([,l])=>l.comp):top15.map(([,l])=>l.add_comp);
-    mkChart('vc-c',{type:'bar',data:{labels:top15.map(([n])=>n.length>22?n.slice(0,22)+'…':n),datasets:[{data:compData,backgroundColor:compData.map(v=>v>=80?C.green+'bb':v>=60?C.purple+'bb':C.red+'bb'),borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{min:0,max:100,ticks:{color:'#8b83b8',font:{size:10},callback:v=>v+'%'},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}})});
-    mkChart('vc-b',{type:'bubble',data:{datasets:top20.map(([n,l],i)=>({label:n,data:[{x:l.b,y:l.comp,r:Math.max(4,Math.sqrt(l.ab/2))}],backgroundColor:PAL[i%PAL.length]+'bb'}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'AHC Booked',color:'#8b83b8',font:{size:11}},ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y:{title:{display:true,text:'Completion %',color:'#8b83b8',font:{size:11}},ticks:{color:'#8b83b8',font:{size:10},callback:v=>v+'%'},grid:{color:'#f0eefb'}}}}});
-    const b=filtAhc.length,c2=comp(filtAhc),cn=canc(filtAhc),conf=filtAhc.filter(r=>r._st==='Confirmed').length,pc=filtAhc.filter(r=>r._st==='Partial Completed').length;
-    mkChart('vc-s',{type:'doughnut',data:{labels:['Completed','Cancelled','Confirmed','Placed','Partial'],datasets:[{data:[c2,cn,conf,b-c2-cn-conf-pc,pc],backgroundColor:[C.green,C.red,C.amber,C.purple+'66','#e8e5f8'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:true,position:'right',labels:{color:'#4a4270',font:{size:10,family:"'Plus Jakarta Sans'"},boxWidth:10,padding:7}}}}});
-    mkChart('vc-aa',{type:'bar',data:{labels:top10.map(([n])=>n.length>16?n.slice(0,16)+'…':n),datasets:[{label:'AHC',data:top10.map(([,l])=>l.b),backgroundColor:C.purple+'bb',borderRadius:3},{label:'Add-on',data:top10.map(([,l])=>l.ab),backgroundColor:C.teal+'bb',borderRadius:3}]},options:co({scales:{x:{ticks:{color:'#8b83b8',font:{size:9},maxRotation:40},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}}}})});
-    const labComps=entries.filter(([,l])=>l.b>=3).map(([,l])=>l.comp);
-    const bins=[0,10,20,30,40,50,60,70,80,90,100],counts=Array(10).fill(0);
-    labComps.forEach(v=>{counts[Math.min(Math.floor(v/10),9)]++;});
-    mkChart('vc-h',{type:'bar',data:{labels:bins.slice(0,-1).map((v,i)=>v+'-'+bins[i+1]+'%'),datasets:[{data:counts,backgroundColor:counts.map((_,i)=>i>=8?C.green+'bb':i>=6?C.purple+'bb':C.red+'bb'),borderRadius:3}]},options:co({scales:{x:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}}}})});
-    const cancRanked=[...entries].sort((a,z)=>z[1].canc-a[1].canc).slice(0,20);
-    mkChart('vc-cr',{type:'bar',data:{labels:cancRanked.map(([n])=>n.length>20?n.slice(0,20)+'…':n),datasets:[{data:cancRanked.map(([,l])=>l.canc),backgroundColor:cancRanked.map(([,l])=>l.canc>10?C.red+'bb':l.canc>5?C.amber+'bb':C.green+'bb'),borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{min:0,ticks:{color:'#8b83b8',font:{size:10},callback:v=>v+'%'},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}})});
-    const addRanked=entries.filter(([,l])=>l.ab>0).sort((a,z)=>z[1].add_comp-a[1].add_comp).slice(0,15);
-    mkChart('vc-ac',{type:'bar',data:{labels:addRanked.map(([n])=>n.length>20?n.slice(0,20)+'…':n),datasets:[{data:addRanked.map(([,l])=>l.add_comp),backgroundColor:addRanked.map(([,l])=>l.add_comp>=80?C.green+'bb':l.add_comp>=60?C.purple+'bb':C.red+'bb'),borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{min:0,max:100,ticks:{color:'#8b83b8',font:{size:10},callback:v=>v+'%'},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}})});
-  },50);
-}
-
-// ── MRP & TESTS ───────────────────────────────────────────────────────────
 function pgMrp(){
-  const ahc=getAhc(),add=getAdd();
-  const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  const all=[...(showAhc?ahc:[]),...(showAdd?add:[])].filter(r=>r._mrp>0&&r._pkg);
-  if(all.length===0){
-    document.getElementById('main').innerHTML=renderSelBar()+'<div class="card" style="text-align:center;padding:3rem;color:var(--t3)"><div style="font-size:42px;margin-bottom:1rem">💰</div><div style="font-size:14px">No MRP/Package data available for current filter</div></div>';
-    return;
-  }
-  const pm={};
-  all.forEach(r=>{
-    const k=r._pkg;
-    if(!pm[k])pm[k]={pkg:k,count:0,total_mrp:0,completed:0,cancelled:0,realized:0,labs:new Set()};
-    pm[k].count++;pm[k].total_mrp+=r._mrp;pm[k].labs.add(r._lab);
-    if(r._st==='Completed'){pm[k].completed++;pm[k].realized+=r._mrp;}
-    if(r._st==='Cancelled')pm[k].cancelled++;
+  var F=getFiltered(),all=[];
+  if(sA())all=all.concat(F.ahc);if(sD())all=all.concat(F.add);
+  all=all.filter(function(r){return r._mrp>0&&r._pkg!=='Unknown'});
+  if(all.length===0){document.getElementById('main').innerHTML=renderSel()+'<div class="card" style="text-align:center;padding:3rem;color:var(--t3)"><div style="font-size:42px;margin-bottom:1rem">💰</div><div>No MRP data for current selection</div></div>';return;}
+  var pm={},i,r;
+  for(i=0;i<all.length;i++){r=all[i];var k=r._pkg;if(!pm[k])pm[k]={pkg:k,n:0,tot:0,comp:0,canc:0,real:0,labs:{},min:r._mrp,max:r._mrp};var p=pm[k];p.n++;p.tot+=r._mrp;p.labs[r._lab]=1;if(r._mrp<p.min)p.min=r._mrp;if(r._mrp>p.max)p.max=r._mrp;if(r._st==='Completed'){p.comp++;p.real+=r._mrp;}if(r._st==='Cancelled')p.canc++;}
+  var pkgs=[];for(var k in pm){var p=pm[k];pkgs.push({pkg:p.pkg,n:p.n,tot:p.tot,comp:p.comp,canc:p.canc,real:p.real,labs:Object.keys(p.labs).length,min:p.min,max:p.max,avg:r1(p.tot/p.n),cp:r1(p.comp/p.n*100)});}
+  pkgs.sort(function(a,z){return z.tot-a.tot});
+  var totBook=0,totReal=0,totLost=0,compCnt=0;for(i=0;i<all.length;i++){r=all[i];totBook+=r._mrp;if(r._st==='Completed'){totReal+=r._mrp;compCnt++;}if(r._st==='Cancelled')totLost+=r._mrp;}
+  /* Per-lab top tests */
+  var labE=[];for(var k in IDX.labsMap){var lm=IDX.labsMap[k];if(lm.b>0||lm.ab>0){if(FL.length===0||FL.indexOf(k)>=0)labE.push([k,lm]);}}
+  labE.sort(function(a,z){return(z[1].b+z[1].ab)-(a[1].b+a[1].ab)});labE=labE.slice(0,12);
+  var labTests={};
+  labE.forEach(function(e){var ln=e[0],lp={};for(i=0;i<all.length;i++){r=all[i];if(r._lab!==ln)continue;if(!lp[r._pkg])lp[r._pkg]={pkg:r._pkg,n:0,tot:0,real:0,comp:0};lp[r._pkg].n++;lp[r._pkg].tot+=r._mrp;if(r._st==='Completed'){lp[r._pkg].real+=r._mrp;lp[r._pkg].comp++;}}
+    var arr=[];for(var k in lp){var p=lp[k];arr.push({pkg:p.pkg,n:p.n,tot:p.tot,real:p.real,comp:p.comp,avg:r1(p.tot/p.n),cp:r1(p.comp/p.n*100)});}
+    arr.sort(function(a,z){return z.n-a.n});labTests[ln]=arr.slice(0,5);
   });
-  const pkgs=Object.values(pm).map(p=>({pkg:p.pkg,count:p.count,total_mrp:p.total_mrp,completed:p.completed,cancelled:p.cancelled,realized:p.realized,lab_count:p.labs.size,avg_mrp:r1(p.total_mrp/p.count),comp_pct:r1(p.completed/p.count*100),canc_pct:r1(p.cancelled/p.count*100)})).sort((a,z)=>z.total_mrp-a.total_mrp);
-  const pkgMinMax={};
-  all.forEach(r=>{if(!pkgMinMax[r._pkg])pkgMinMax[r._pkg]={min:r._mrp,max:r._mrp};if(r._mrp<pkgMinMax[r._pkg].min)pkgMinMax[r._pkg].min=r._mrp;if(r._mrp>pkgMinMax[r._pkg].max)pkgMinMax[r._pkg].max=r._mrp;});
-  pkgs.forEach(p=>{p.min_mrp=pkgMinMax[p.pkg].min;p.max_mrp=pkgMinMax[p.pkg].max;});
-  const totalBookedRev=all.reduce((a,r)=>a+r._mrp,0);
-  const completedAll=all.filter(r=>r._st==='Completed');
-  const totalRealizedRev=completedAll.reduce((a,r)=>a+r._mrp,0);
-  const totalLostRev=all.filter(r=>r._st==='Cancelled').reduce((a,r)=>a+r._mrp,0);
-  const labsEntries=([...new Set(all.map(r=>r._lab))]).map(l=>{
-    const la=all.filter(r=>r._lab===l);
-    return[l,la.reduce((a,r)=>a+r._mrp,0)];
-  }).sort((a,z)=>z[1]-a[1]).slice(0,12).map(([n])=>n);
-  const labTests={};
-  labsEntries.forEach(labName=>{
-    const labRecs=all.filter(r=>r._lab===labName);
-    const lpkg={};
-    labRecs.forEach(r=>{if(!lpkg[r._pkg])lpkg[r._pkg]={pkg:r._pkg,count:0,total_mrp:0,realized:0,completed:0};lpkg[r._pkg].count++;lpkg[r._pkg].total_mrp+=r._mrp;if(r._st==='Completed'){lpkg[r._pkg].realized+=r._mrp;lpkg[r._pkg].completed++;}});
-    labTests[labName]=Object.values(lpkg).map(p=>({...p,avg_mrp:r1(p.total_mrp/p.count),comp_pct:r1(p.completed/p.count*100)})).sort((a,z)=>z.count-a.count).slice(0,5);
-  });
-  const bands=[{l:'Free/0',mn:0,mx:0},{l:'1-300',mn:1,mx:300},{l:'301-550',mn:301,mx:550},{l:'551-1000',mn:551,mx:1000},{l:'1001-2000',mn:1001,mx:2000},{l:'2001-5000',mn:2001,mx:5000},{l:'5000+',mn:5001,mx:9999999}];
-  const bandData=bands.map(b=>{const recs=all.filter(r=>r._mrp>=b.mn&&r._mrp<=b.mx);const cnt=recs.length,co=recs.filter(r=>r._st==='Completed').length;return{l:b.l,count:cnt,completed:co,total_rev:recs.reduce((a,r)=>a+r._mrp,0),realized_rev:recs.filter(r=>r._st==='Completed').reduce((a,r)=>a+r._mrp,0),comp_pct:cnt?r1(co/cnt*100):0,share:r1(cnt/Math.max(1,all.length)*100)};});
-  const R='&#8377;';
-  document.getElementById('main').innerHTML=renderSelBar()+'<div class="kgrid">'+
-    `<div class="kcard cp"><div class="kl">Booked Revenue</div><div class="kv">${R}${fmt(Math.round(totalBookedRev))}</div><div class="ks">${fmt(all.length)} orders</div></div>`+
-    `<div class="kcard cg"><div class="kl">Realized Revenue</div><div class="kv">${R}${fmt(Math.round(totalRealizedRev))}</div><div class="ks">${totalBookedRev?r1(totalRealizedRev/totalBookedRev*100):0}% realization</div></div>`+
-    `<div class="kcard cr"><div class="kl">Lost Revenue</div><div class="kv">${R}${fmt(Math.round(totalLostRev))}</div><div class="ks">From cancellations</div></div>`+
-    `<div class="kcard cb"><div class="kl">Avg MRP</div><div class="kv">${R}${fmt(Math.round(totalBookedRev/Math.max(1,all.length)))}</div><div class="ks">Per order</div></div>`+
-    `<div class="kcard ct"><div class="kl">Unique Tests</div><div class="kv">${fmt(pkgs.length)}</div><div class="ks">Packages / tests</div></div>`+
-    `<div class="kcard ca"><div class="kl">Avg Completed MRP</div><div class="kv">${R}${fmt(Math.round(totalRealizedRev/Math.max(1,completedAll.length)))}</div><div class="ks">Per completion</div></div>`+
-    '</div>'+
-    '<div class="g2">'+
-    `<div class="card"><div class="ct">Top 10 Tests by Revenue</div><div class="leg"><span class="li"><span class="lsq" style="background:${C.purple}"></span>Booked ${R}</span><span class="li"><span class="lsq" style="background:${C.green}"></span>Realized ${R}</span></div><div class="cw" style="height:340px"><canvas id="mrp-top10"></canvas></div></div>`+
-    `<div class="card"><div class="ct">MRP Band Distribution</div><div class="leg"><span class="li"><span class="lsq" style="background:${C.purple}"></span>Orders</span><span class="li"><span class="lsq" style="background:${C.green}"></span>Completion %</span></div><div class="cw" style="height:340px"><canvas id="mrp-band"></canvas></div></div>`+
-    '</div>'+
-    '<div class="sec-title">Test-wise Performance Detail (Top 30)</div><div class="card"><div class="tw"><table id="mrp-tests-tbl"></table></div></div>'+
-    '<div class="sec-title">Top Tests per Lab (Top 12 Labs - Top 5 Tests Each)</div><div class="card"><div class="tw"><table id="mrp-perlab-tbl"></table></div></div>'+
-    '<div class="sec-title">MRP Band Detail</div><div class="card"><div class="tw"><table id="mrp-band-tbl"></table></div></div>';
-  setTimeout(()=>{
-    const top10=pkgs.slice(0,10);
-    mkChart('mrp-top10',{type:'bar',data:{labels:top10.map(p=>p.pkg.length>22?p.pkg.slice(0,22)+'…':p.pkg),datasets:[{label:'Booked',data:top10.map(p=>p.total_mrp),backgroundColor:C.purple+'bb',borderRadius:3},{label:'Realized',data:top10.map(p=>p.realized),backgroundColor:C.green+'bb',borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{ticks:{color:'#8b83b8',font:{size:10},callback:v=>v>=1000?'₹'+(v/1000).toFixed(0)+'k':'₹'+v},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}}}})});
-    mkChart('mrp-band',{type:'bar',data:{labels:bandData.map(b=>b.l),datasets:[{type:'bar',label:'Orders',data:bandData.map(b=>b.count),backgroundColor:C.purple+'bb',borderRadius:3,yAxisID:'y'},{type:'line',label:'Comp %',data:bandData.map(b=>b.comp_pct),borderColor:C.green,backgroundColor:'transparent',pointRadius:5,pointBackgroundColor:C.green,tension:.3,borderWidth:2,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}},y1:{position:'right',min:0,max:100,ticks:{color:'#8b83b8',font:{size:11},callback:v=>v+'%'},grid:{drawOnChartArea:false}}}}});
-    const top30=pkgs.slice(0,30);
-    let h1=`<thead><tr><th>#</th><th>Test / Package</th><th>Orders</th><th>Labs</th><th>Avg MRP</th><th>Min</th><th>Max</th><th>Booked ${R}</th><th>Completed</th><th>Comp %</th><th>Cancelled</th><th>Realized ${R}</th></tr></thead><tbody>`;
-    top30.forEach((p,i)=>{const cls=p.comp_pct>=70?'bg':p.comp_pct>=50?'bb':'br';h1+=`<tr><td style="color:var(--t3)">${i+1}</td><td class="fw" style="max-width:260px;overflow:hidden;text-overflow:ellipsis" title="${escHtml(p.pkg)}">${escHtml(p.pkg)}</td><td>${fmt(p.count)}</td><td>${p.lab_count}</td><td>${R}${fmt(p.avg_mrp)}</td><td>${R}${fmt(p.min_mrp)}</td><td>${R}${fmt(p.max_mrp)}</td><td>${R}${fmt(Math.round(p.total_mrp))}</td><td>${fmt(p.completed)}</td><td><span class="badge ${cls}">${p.comp_pct}%</span></td><td>${fmt(p.cancelled)}</td><td>${R}${fmt(Math.round(p.realized))}</td></tr>`;});
-    document.getElementById('mrp-tests-tbl').innerHTML=h1+'</tbody>';
-    let h2=`<thead><tr><th>Lab</th><th>Rank</th><th>Test / Package</th><th>Orders</th><th>Avg MRP</th><th>Booked ${R}</th><th>Completed</th><th>Comp %</th><th>Realized ${R}</th></tr></thead><tbody>`;
-    labsEntries.forEach(labName=>{
-      const tests=labTests[labName]||[];
-      if(!tests.length){h2+=`<tr><td class="fw">${escHtml(labName)}</td><td colspan="8" style="color:var(--t3);font-style:italic">No MRP data</td></tr>`;return;}
-      tests.forEach((t,j)=>{
-        const cls=t.comp_pct>=70?'bg':t.comp_pct>=50?'bb':'br';
-        h2+=`<tr${j===0?' style="border-top:2px solid var(--b2)"':''}>`;
-        if(j===0)h2+=`<td class="fw" rowspan="${tests.length}" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;vertical-align:top;background:var(--s2)" title="${escHtml(labName)}">${escHtml(labName)}</td>`;
-        h2+=`<td style="color:var(--t3)">${j+1}</td><td>${escHtml(t.pkg)}</td><td>${fmt(t.count)}</td><td>${R}${fmt(t.avg_mrp)}</td><td>${R}${fmt(Math.round(t.total_mrp))}</td><td>${fmt(t.completed)}</td><td><span class="badge ${cls}">${t.comp_pct}%</span></td><td>${R}${fmt(Math.round(t.realized))}</td></tr>`;
-      });
-    });
-    document.getElementById('mrp-perlab-tbl').innerHTML=h2+'</tbody>';
-    let h3=`<thead><tr><th>MRP Band</th><th>Orders</th><th>% Share</th><th>Completed</th><th>Comp %</th><th>Booked ${R}</th><th>Realized ${R}</th><th>Realization %</th></tr></thead><tbody>`;
-    bandData.forEach(b=>{const cls=b.comp_pct>=70?'bg':b.comp_pct>=50?'bb':'br';h3+=`<tr><td class="fw">${b.l}</td><td>${fmt(b.count)}</td><td>${b.share}%</td><td>${fmt(b.completed)}</td><td><span class="badge ${cls}">${b.comp_pct}%</span></td><td>${R}${fmt(Math.round(b.total_rev))}</td><td>${R}${fmt(Math.round(b.realized_rev))}</td><td>${b.total_rev?r1(b.realized_rev/b.total_rev*100):0}%</td></tr>`;});
-    document.getElementById('mrp-band-tbl').innerHTML=h3+`<tr style="background:var(--purple3);font-weight:700"><td class="fw">TOTAL</td><td>${fmt(all.length)}</td><td>100%</td><td>${fmt(completedAll.length)}</td><td><span class="badge bp">${all.length?r1(completedAll.length/all.length*100):0}%</span></td><td>${R}${fmt(Math.round(totalBookedRev))}</td><td>${R}${fmt(Math.round(totalRealizedRev))}</td><td>${totalBookedRev?r1(totalRealizedRev/totalBookedRev*100):0}%</td></tr></tbody>`;
-  },50);
+  /* MRP bands */
+  var bands=[{l:'Free',mn:0,mx:0},{l:'1-300',mn:1,mx:300},{l:'301-550',mn:301,mx:550},{l:'551-1K',mn:551,mx:1000},{l:'1K-2K',mn:1001,mx:2000},{l:'2K-5K',mn:2001,mx:5000},{l:'5K+',mn:5001,mx:9999999}];
+  var bd=bands.map(function(b){var cnt=0,co=0,tot=0,real=0;for(i=0;i<all.length;i++){r=all[i];if(r._mrp>=b.mn&&r._mrp<=b.mx){cnt++;tot+=r._mrp;if(r._st==='Completed'){co++;real+=r._mrp;}}}return{l:b.l,n:cnt,comp:co,tot:tot,real:real,cp:cnt?r1(co/cnt*100):0,share:r1(cnt/Math.max(1,all.length)*100)};});
+  
+  document.getElementById('main').innerHTML=renderSel()+'<div class="kg"><div class="kc cp"><div class="kl">Booked Revenue</div><div class="kv">'+R+fmt(Math.round(totBook))+'</div><div class="ks">'+fmt(all.length)+' orders</div></div><div class="kc cg"><div class="kl">Realized Revenue</div><div class="kv">'+R+fmt(Math.round(totReal))+'</div><div class="ks">'+(totBook?r1(totReal/totBook*100):0)+'%</div></div><div class="kc cr"><div class="kl">Lost Revenue</div><div class="kv">'+R+fmt(Math.round(totLost))+'</div></div><div class="kc cb"><div class="kl">Avg MRP</div><div class="kv">'+R+fmt(Math.round(totBook/Math.max(1,all.length)))+'</div></div><div class="kc ct"><div class="kl">Unique Tests</div><div class="kv">'+fmt(pkgs.length)+'</div></div></div>'+
+  '<div class="g2"><div class="card"><div class="ct">Top 10 Tests by Revenue</div><div class="leg"><span class="li"><span class="lsq" style="background:'+CC.purple+'"></span>Booked</span><span class="li"><span class="lsq" style="background:'+CC.green+'"></span>Realized</span></div><div class="cw" style="height:320px"><canvas id="mrp1"></canvas></div></div><div class="card"><div class="ct">MRP Band Distribution</div><div class="leg"><span class="li"><span class="lsq" style="background:'+CC.purple+'"></span>Orders</span><span class="li"><span class="lsq" style="background:'+CC.green+'"></span>Comp%</span></div><div class="cw" style="height:320px"><canvas id="mrp2"></canvas></div></div></div>'+
+  '<div class="sec-t">Test-wise Performance (Top 30)</div><div class="card"><div class="tw"><table id="mrp-t1"></table></div></div><div class="sec-t">Top Tests per Lab (12 Labs × 5 Tests)</div><div class="card"><div class="tw"><table id="mrp-t2"></table></div></div><div class="sec-t">MRP Band Detail</div><div class="card"><div class="tw"><table id="mrp-t3"></table></div></div>';
+  
+  setTimeout(function(){
+    var top10=pkgs.slice(0,10);
+    mkC('mrp1',{type:'bar',data:{labels:top10.map(function(p){return p.pkg.length>20?p.pkg.substring(0,20)+'…':p.pkg}),datasets:[{label:'Booked',data:top10.map(function(p){return p.tot}),backgroundColor:CC.purple+'bb',borderRadius:3},{label:'Realized',data:top10.map(function(p){return p.real}),backgroundColor:CC.green+'bb',borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{ticks:{callback:function(v){return R+(v>=1000?Math.round(v/1000)+'k':v)}},grid:{color:'#f0eefb'}}}})});
+    mkC('mrp2',{type:'bar',data:{labels:bd.map(function(b){return b.l}),datasets:[{type:'bar',data:bd.map(function(b){return b.n}),backgroundColor:CC.purple+'bb',borderRadius:3,yAxisID:'y'},{type:'line',data:bd.map(function(b){return b.cp}),borderColor:CC.green,backgroundColor:'transparent',pointRadius:5,tension:.3,borderWidth:2,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y1:{position:'right',min:0,max:100,ticks:{color:'#8b83b8',font:{size:10},callback:function(v){return v+'%'}},grid:{drawOnChartArea:false}}}}});
+    var h1='<thead><tr><th>#</th><th>Test/Package</th><th>Orders</th><th>Labs</th><th>Avg</th><th>Min</th><th>Max</th><th>Booked</th><th>Comp</th><th>%</th><th>Canc</th><th>Realized</th></tr></thead><tbody>';
+    pkgs.slice(0,30).forEach(function(p,i){h1+='<tr><td style="color:var(--t3)">'+(i+1)+'</td><td class="fw" style="max-width:220px;overflow:hidden;text-overflow:ellipsis" title="'+p.pkg+'">'+p.pkg+'</td><td>'+fmt(p.n)+'</td><td>'+p.labs+'</td><td>'+R+fmt(p.avg)+'</td><td>'+R+fmt(p.min)+'</td><td>'+R+fmt(p.max)+'</td><td>'+R+fmt(Math.round(p.tot))+'</td><td>'+fmt(p.comp)+'</td><td><span class="badge '+(p.cp>=70?'bg':p.cp>=50?'bb':'br')+'">'+p.cp+'%</span></td><td>'+fmt(p.canc)+'</td><td>'+R+fmt(Math.round(p.real))+'</td></tr>';});
+    h1+='</tbody>';document.getElementById('mrp-t1').innerHTML=h1;
+    var h2='<thead><tr><th>Lab</th><th>#</th><th>Test</th><th>Orders</th><th>Avg</th><th>Booked</th><th>Comp</th><th>%</th><th>Realized</th></tr></thead><tbody>';
+    labE.forEach(function(e){var ln=e[0],tests=labTests[ln]||[];tests.forEach(function(t,j){h2+='<tr'+(j===0?' style="border-top:2px solid var(--b2)"':'')+'>';if(j===0)h2+='<td class="fw" rowspan="'+tests.length+'" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;vertical-align:top;background:var(--s2)" title="'+ln+'">'+ln+'</td>';h2+='<td style="color:var(--t3)">'+(j+1)+'</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis" title="'+t.pkg+'">'+t.pkg+'</td><td>'+fmt(t.n)+'</td><td>'+R+fmt(t.avg)+'</td><td>'+R+fmt(Math.round(t.tot))+'</td><td>'+fmt(t.comp)+'</td><td><span class="badge '+(t.cp>=70?'bg':t.cp>=50?'bb':'br')+'">'+t.cp+'%</span></td><td>'+R+fmt(Math.round(t.real))+'</td></tr>';});});
+    h2+='</tbody>';document.getElementById('mrp-t2').innerHTML=h2;
+    var h3='<thead><tr><th>Band</th><th>Orders</th><th>Share</th><th>Comp</th><th>%</th><th>Booked</th><th>Realized</th><th>Real%</th></tr></thead><tbody>';
+    bd.forEach(function(b){h3+='<tr><td class="fw">'+b.l+'</td><td>'+fmt(b.n)+'</td><td>'+b.share+'%</td><td>'+fmt(b.comp)+'</td><td><span class="badge '+(b.cp>=70?'bg':b.cp>=50?'bb':'br')+'">'+b.cp+'%</span></td><td>'+R+fmt(Math.round(b.tot))+'</td><td>'+R+fmt(Math.round(b.real))+'</td><td>'+(b.tot?r1(b.real/b.tot*100):0)+'%</td></tr>';});
+    h3+='<tr style="background:var(--purple3);font-weight:700"><td class="fw">TOTAL</td><td>'+fmt(all.length)+'</td><td>100%</td><td>'+fmt(compCnt)+'</td><td><span class="badge bp">'+(all.length?r1(compCnt/all.length*100):0)+'%</span></td><td>'+R+fmt(Math.round(totBook))+'</td><td>'+R+fmt(Math.round(totReal))+'</td><td>'+(totBook?r1(totReal/totBook*100):0)+'%</td></tr></tbody>';
+    document.getElementById('mrp-t3').innerHTML=h3;
+  },30);
 }
 
-// ── EXCEL DOWNLOAD ────────────────────────────────────────────────────────
-function dlExcel(type){
-  document.getElementById('dl-menu').classList.remove('on');
-  const wb=XLSX.utils.book_new();
-  const ahc=getAhc(),add=getAdd();
-  const labMap={};
-  if(FL.length===0){
-    const labNames=[...new Set([...ahc,...add].map(r=>r._lab))];
-    labNames.forEach(l=>{
-      const la=ahc.filter(r=>r._lab===l),ld=add.filter(r=>r._lab===l);
-      const b=la.length,c2=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld),acn=canc(ld);
-      labMap[l]={b,c:c2,cn,ab,ac,acn,comp:b?r1(c2/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,conf:la.filter(r=>r._st==='Confirmed').length,pc:la.filter(r=>r._st==='Partial Completed').length,total:b+ab,total_c:c2+ac};
-    });
-  } else {
-    FL.forEach(n=>{
-      const la=ahc.filter(r=>r._lab===n),ld=add.filter(r=>r._lab===n);
-      const b=la.length,c2=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld),acn=canc(ld);
-      labMap[n]={b,c:c2,cn,ab,ac,acn,comp:b?r1(c2/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,conf:la.filter(r=>r._st==='Confirmed').length,pc:la.filter(r=>r._st==='Partial Completed').length,total:b+ab,total_c:c2+ac};
-    });
-  }
-  const dateInfo=DR_FROM||DR_TO?(` | Date range: ${DR_FROM||'start'} → ${DR_TO||'end'}`):'';
-  if(type==='overview'||type==='all'){
-    const b=ahc.length,c2=comp(ahc),cn=canc(ahc),ab=add.length,ac=comp(add),acn=canc(add);
-    const wsData=[['Upsell Performance Dashboard — Summary'],['Generated',new Date().toLocaleString()],['Labs Filter',FL.length===0?'All Labs':FL.join(', ')],['Type',FT.toUpperCase()],['Date by',document.getElementById('gf-date').options[document.getElementById('gf-date').selectedIndex].text+dateInfo],[],
-      ['Metric','Value'],['Total Records',ahc.length+add.length],['AHC Booked',b],['AHC Completed',c2],['AHC Comp %',(b?r1(c2/b*100):0)+'%'],['AHC Cancelled',cn],['AHC Canc %',(b?r1(cn/b*100):0)+'%'],['Add-on Booked',ab],['Add-on Completed',ac],['Add-on Comp %',(ab?r1(ac/ab*100):0)+'%'],['Add-on Cancelled',acn],[],
-      ['Top Labs Performance'],['#','Lab Name','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Add-on Booked','Add-on Completed','Add-on Comp %','Combined Total'],
-      ...Object.entries(labMap).sort((a,z)=>(z[1].b+z[1].ab)-(a[1].b+a[1].ab)).slice(0,20).map(([n,l],i)=>[i+1,n,l.b,l.c,l.comp+'%',l.cn,l.canc+'%',l.ab,l.ac,l.add_comp+'%',l.total])];
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(wsData),'Summary');
-  }
-  if(type==='labs'||type==='all'){
-    const rows=[['#','Lab Name','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Confirmed','Partial','Add-on Booked','Add-on Completed','Add-on Comp %','Combined Total'],
-    ...Object.entries(labMap).filter(([,l])=>l.b>0||l.ab>0).sort((a,z)=>(z[1].b+z[1].ab)-(a[1].b+a[1].ab)).map(([n,l],i)=>[i+1,n,l.b,l.c,l.comp+'%',l.cn,l.canc+'%',l.conf,l.pc,l.ab,l.ac,l.add_comp+'%',l.total])];
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'All Labs');
-  }
-  if(type==='dod'||type==='all'){
-    const dod=getDod();
-    const rows=[['Date','Day','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Add-on Booked','Add-on Completed','Add-on Comp %','Add-on Cancelled'],
-    ...dod.map(d=>[d.dt,d.day,d.b,d.c,(d.b?r1(d.c/d.b*100):0)+'%',d.cn,(d.b?r1(d.cn/d.b*100):0)+'%',d.ab,d.ac,(d.ab?r1(d.ac/d.ab*100):0)+'%',d.acn])];
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'Day on Day');
-  }
-  if(type==='location'||type==='all'){
-    const states=locArr(ahc,add,'_state',50),cities=locArr(ahc,add,'_city',50);
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['#','State','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Add-on Booked','Add-on Completed','Add-on Comp %'],...states.map((d,i)=>[i+1,d.name,d.b,d.c,d.comp+'%',d.cn,d.canc+'%',d.ab,d.ac,d.add_comp+'%'])]),'State Wise');
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['#','City','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Add-on Booked','Add-on Completed','Add-on Comp %'],...cities.map((d,i)=>[i+1,d.name,d.b,d.c,d.comp+'%',d.cn,d.canc+'%',d.ab,d.ac,d.add_comp+'%'])]),'City Wise');
-  }
-  if(type==='age'||type==='all'){
-    const age=ageArr(ahc,add),gen=genArr(ahc,add);
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Age Group','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','Add-on Booked','Add-on Completed','Add-on Comp %','Add-on Cancelled'],...age.map(a=>['Age '+a.l,a.b,a.c,a.comp+'%',a.cn,a.ab,a.ac,a.add_comp+'%',a.acn])]),'Age Group');
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Gender','AHC Booked','AHC Completed','AHC Comp %','Add-on Booked','Add-on Completed'],...gen.map(g=>[g.g,g.b,g.c,g.comp+'%',g.ab,g.ac])]),'Gender');
-  }
-  if(type==='cancel'||type==='all'){
-    const cAll=cancArr(ahc,add);
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Cancellation Reason','AHC Count','Add-on Count','Combined Total'],...cAll.map(d=>[d.r,d.ahc,d.add,d.total])]),'Cancellation Reasons');
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Day','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %'],...dowArr(ahc).map(d=>[d.d,d.b,d.c,d.comp+'%',d.cn,(d.b?r1(d.cn/d.b*100):0)+'%'])]),'Day of Week');
-  }
-  if(type==='mrp'||type==='all'){
-    const showA=FT==='ahc'||FT==='both',showD=FT==='add'||FT==='both';
-    const allRecs=[...(showA?ahc:[]),...(showD?add:[])].filter(r=>r._mrp>0&&r._pkg);
-    const pm={};
-    allRecs.forEach(r=>{const k=r._pkg;if(!pm[k])pm[k]={pkg:k,count:0,total:0,comp:0,canc:0,realized:0,labs:new Set()};pm[k].count++;pm[k].total+=r._mrp;pm[k].labs.add(r._lab);if(r._st==='Completed'){pm[k].comp++;pm[k].realized+=r._mrp;}if(r._st==='Cancelled')pm[k].canc++;});
-    const pkgsList=Object.values(pm).map(p=>({...p,avg:r1(p.total/p.count),comp_pct:r1(p.comp/p.count*100),labs:p.labs.size})).sort((a,z)=>z.total-a.total);
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['#','Test / Package','Orders','Labs Offering','Avg MRP (₹)','Total Booked (₹)','Completed','Comp %','Cancelled','Realized Revenue (₹)'],...pkgsList.map((p,i)=>[i+1,p.pkg,p.count,p.labs,p.avg,Math.round(p.total),p.comp,p.comp_pct+'%',p.canc,Math.round(p.realized)])]),'Tests Analysis');
-  }
-  const fname='Upsell_Performance_'+(type==='all'?'Full_Report':type.charAt(0).toUpperCase()+type.slice(1))+'_'+new Date().toISOString().slice(0,10)+'.xlsx';
-  XLSX.writeFile(wb,fname);
+function pgCharts(){
+  var F=getFiltered(),ahc=F.ahc,add=F.add;
+  var lm={},i,r;for(i=0;i<ahc.length;i++){r=ahc[i];if(!lm[r._lab])lm[r._lab]={b:0,c:0,cn:0,ab:0,ac:0};lm[r._lab].b++;if(r._st==='Completed')lm[r._lab].c++;if(r._st==='Cancelled')lm[r._lab].cn++;}
+  for(i=0;i<add.length;i++){r=add[i];if(!lm[r._lab])lm[r._lab]={b:0,c:0,cn:0,ab:0,ac:0};lm[r._lab].ab++;if(r._st==='Completed')lm[r._lab].ac++;}
+  var entries=[];for(var k in lm){var l=lm[k];l.comp=l.b?r1(l.c/l.b*100):0;entries.push([k,l]);}
+  entries.sort(function(a,z){return z[1].b-a[1].b});
+  var top15=entries.slice(0,15),top10=entries.slice(0,10);
+  document.getElementById('main').innerHTML=renderSel()+'<div class="g2"><div class="card"><div class="ct">Top 15 — Completion %</div><div class="cw" style="height:'+(top15.length*24+80)+'px"><canvas id="vc1"></canvas></div></div><div class="card"><div class="ct">Volume vs Completion</div><div class="cw" style="height:'+(top15.length*24+80)+'px"><canvas id="vc2"></canvas></div></div></div><div class="g3"><div class="card"><div class="ct">Status Distribution</div><div class="cw" style="height:220px"><canvas id="vc3"></canvas></div></div><div class="card"><div class="ct">Top 10 — AHC vs Add-on</div><div class="cw" style="height:220px"><canvas id="vc4"></canvas></div></div><div class="card"><div class="ct">Completion Distribution</div><div class="cw" style="height:220px"><canvas id="vc5"></canvas></div></div></div>';
+  setTimeout(function(){
+    var cd=top15.map(function(e){return e[1].comp});
+    mkC('vc1',{type:'bar',data:{labels:top15.map(function(e){return e[0].length>18?e[0].substring(0,18)+'…':e[0]}),datasets:[{data:cd,backgroundColor:cd.map(function(v){return v>=80?CC.green+'bb':v>=60?CC.purple+'bb':CC.red+'bb'}),borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{min:0,max:100,ticks:{callback:function(v){return v+'%'}}}}})});
+    mkC('vc2',{type:'bubble',data:{datasets:entries.slice(0,20).map(function(e,i){return{label:e[0],data:[{x:e[1].b,y:e[1].comp,r:Math.max(4,Math.sqrt(e[1].ab/2))}],backgroundColor:PAL[i%PAL.length]+'bb'}})},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'AHC Booked',color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y:{title:{display:true,text:'Comp%',color:'#8b83b8',font:{size:10}},ticks:{callback:function(v){return v+'%'}},grid:{color:'#f0eefb'}}}}});
+    var b=ahc.length,c=cmp(ahc),cn=cnc(ahc),conf=0;for(i=0;i<ahc.length;i++)if(ahc[i]._st==='Confirmed')conf++;
+    mkC('vc3',{type:'doughnut',data:{labels:['Completed','Cancelled','Confirmed','Other'],datasets:[{data:[c,cn,conf,b-c-cn-conf],backgroundColor:[CC.green,CC.red,CC.amber,'#e8e5f8'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:true,position:'right',labels:{color:'#4a4270',font:{size:9},boxWidth:9,padding:5}}}}});
+    mkC('vc4',{type:'bar',data:{labels:top10.map(function(e){return e[0].length>12?e[0].substring(0,12)+'…':e[0]}),datasets:[{label:'AHC',data:top10.map(function(e){return e[1].b}),backgroundColor:CC.purple+'bb',borderRadius:3},{label:'Add-on',data:top10.map(function(e){return e[1].ab}),backgroundColor:CC.teal+'bb',borderRadius:3}]},options:co({scales:{x:{ticks:{maxRotation:40}}}})});
+    var labComps=entries.filter(function(e){return e[1].b>=3}).map(function(e){return e[1].comp});
+    var bins=[0,10,20,30,40,50,60,70,80,90,100],counts=Array(10).fill(0);labComps.forEach(function(v){counts[Math.min(Math.floor(v/10),9)]++});
+    mkC('vc5',{type:'bar',data:{labels:bins.slice(0,-1).map(function(v,i){return v+'-'+bins[i+1]+'%'}),datasets:[{data:counts,backgroundColor:counts.map(function(_,i){return i>=8?CC.green+'bb':i>=6?CC.purple+'bb':CC.red+'bb'}),borderRadius:3}]},options:co()});
+  },30);
+}
+
+/* === EXCEL DOWNLOAD === */
+function dlX(type){
+  document.getElementById('dl-m').classList.remove('on');
+  var wb=XLSX.utils.book_new(),F=getFiltered(),ahc=F.ahc,add=F.add;
+  if(type==='overview'||type==='all'){var b=ahc.length,c=cmp(ahc),cn=cnc(ahc),ab=add.length,ac=cmp(add);XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Upsell Performance — Summary'],['Generated',new Date().toLocaleString()],['Labs',FL.length===0?'All':FL.join(', ')],['Date Range',DF+' to '+DT],[],['Metric','Value'],['AHC Booked',b],['AHC Completed',c],['AHC Comp %',(b?r1(c/b*100):0)+'%'],['AHC Cancelled',cn],['Add-on Booked',ab],['Add-on Completed',ac],['Add-on Comp %',(ab?r1(ac/ab*100):0)+'%']]),'Summary');}
+  if(type==='labs'||type==='all'){var lm={},i,r;for(i=0;i<ahc.length;i++){r=ahc[i];if(!lm[r._lab])lm[r._lab]={b:0,c:0,cn:0,ab:0,ac:0};lm[r._lab].b++;if(r._st==='Completed')lm[r._lab].c++;if(r._st==='Cancelled')lm[r._lab].cn++;}for(i=0;i<add.length;i++){r=add[i];if(!lm[r._lab])lm[r._lab]={b:0,c:0,cn:0,ab:0,ac:0};lm[r._lab].ab++;if(r._st==='Completed')lm[r._lab].ac++;}var rows=[['#','Lab','AHC Booked','AHC Comp','Comp%','AHC Canc','Canc%','Add-on Book','Add Comp','Add Comp%','Total']];var e=[];for(var k in lm){var l=lm[k];e.push([k,l]);}e.sort(function(a,z){return(z[1].b+z[1].ab)-(a[1].b+a[1].ab)});e.forEach(function(x,i){var l=x[1];rows.push([i+1,x[0],l.b,l.c,(l.b?r1(l.c/l.b*100):0)+'%',l.cn,(l.b?r1(l.cn/l.b*100):0)+'%',l.ab,l.ac,(l.ab?r1(l.ac/l.ab*100):0)+'%',l.b+l.ab])});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'All Labs');}
+  if(type==='dod'||type==='all'){var dod=dodArr(ahc,add);var rows=[['Date','Day','AHC Book','AHC Comp','Comp%','AHC Canc','Add Book','Add Comp','Add Comp%','Add Canc']];dod.forEach(function(d){rows.push([d.dt,d.day,d.b,d.c,(d.b?r1(d.c/d.b*100):0)+'%',d.cn,d.ab,d.ac,(d.ab?r1(d.ac/d.ab*100):0)+'%',d.acn])});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'Day on Day');}
+  if(type==='location'||type==='all'){var st=locArr(ahc,add,'_state',50),ci=locArr(ahc,add,'_city',50);var sr=[['#','State','AHC Book','Comp','%','Canc','Add Book','Add Comp','%']];st.forEach(function(d,i){sr.push([i+1,d.name,d.b,d.c,d.comp+'%',d.cn,d.ab,d.ac,d.add_comp+'%'])});var cr=[['#','City','AHC Book','Comp','%','Canc','Add Book','Add Comp','%']];ci.forEach(function(d,i){cr.push([i+1,d.name,d.b,d.c,d.comp+'%',d.cn,d.ab,d.ac,d.add_comp+'%'])});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sr),'State');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(cr),'City');}
+  if(type==='age'||type==='all'){var age=ageArr(ahc,add);var ar=[['Age','AHC Book','Comp','%','Canc','Add Book','Add Comp','%']];age.forEach(function(a){ar.push([a.l,a.b,a.c,a.comp+'%',a.cn,a.ab,a.ac,a.add_comp+'%'])});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(ar),'Age');}
+  if(type==='cancel'||type==='all'){var cm={};ahc.concat(add).filter(function(r){return r._st==='Cancelled'}).forEach(function(r){var k=r._canc||'Not specified';cm[k]=(cm[k]||0)+1;});var rows=[['Reason','Count']];for(var k in cm)rows.push([k,cm[k]]);rows.sort(function(a,b){return(b[1]||0)-(a[1]||0)});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'Cancellations');}
+  if(type==='mrp'||type==='all'){var all=[];if(sA())all=all.concat(ahc);if(sD())all=all.concat(add);all=all.filter(function(r){return r._mrp>0});var pm={};all.forEach(function(r){var k=r._pkg;if(!pm[k])pm[k]={pkg:k,n:0,tot:0,comp:0,canc:0,real:0,labs:{}};pm[k].n++;pm[k].tot+=r._mrp;pm[k].labs[r._lab]=1;if(r._st==='Completed'){pm[k].comp++;pm[k].real+=r._mrp;}if(r._st==='Cancelled')pm[k].canc++;});var rows=[['#','Test','Orders','Labs','Avg MRP','Total','Comp','%','Canc','Realized']];var arr=[];for(var k in pm)arr.push(pm[k]);arr.sort(function(a,z){return z.tot-a.tot});arr.forEach(function(p,i){rows.push([i+1,p.pkg,p.n,Object.keys(p.labs).length,r1(p.tot/p.n),Math.round(p.tot),p.comp,r1(p.comp/p.n*100)+'%',p.canc,Math.round(p.real)])});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'MRP Tests');}
+  XLSX.writeFile(wb,'Upsell_'+(type==='all'?'Full_Report':type)+'_'+new Date().toISOString().slice(0,10)+'.xlsx');
 }
 </script>
 </body>
