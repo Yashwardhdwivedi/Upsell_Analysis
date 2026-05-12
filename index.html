@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Upsell Performance</title>
+<title>Upsell Performance Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -28,7 +28,7 @@ html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(
 #up{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#f5f4fb 0%,#ede9ff 100%);z-index:9999;padding:2rem}
 .up-logo{display:flex;align-items:center;gap:10px;margin-bottom:2rem}
 .logo-mark{width:36px;height:36px;background:var(--purple);border-radius:8px;display:flex;align-items:center;justify-content:center}
-.logo-mark svg{width:20px;height:20px;fill:#fff}
+.logo-mark svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
 .logo-text{font-size:18px;font-weight:700;color:var(--t1)}
 .logo-text span{color:var(--purple)}
 .up-h{font-size:clamp(28px,4.5vw,46px);font-weight:700;text-align:center;line-height:1.2;margin-bottom:.6rem}
@@ -46,24 +46,37 @@ html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(
 
 /* SHELL */
 #app{display:none;height:100vh;flex-direction:column}
-.topbar{height:56px;background:#fff;border-bottom:1px solid var(--b1);display:flex;align-items:center;padding:0 1.25rem;gap:1rem;flex-shrink:0;box-shadow:0 1px 4px rgba(108,92,231,.07);z-index:200}
+.topbar{height:56px;background:#fff;border-bottom:1px solid var(--b1);display:flex;align-items:center;padding:0 1rem;gap:8px;flex-shrink:0;box-shadow:0 1px 4px rgba(108,92,231,.07);z-index:200;overflow:visible}
 .brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
 .brand-mark{width:30px;height:30px;background:var(--purple);border-radius:7px;display:flex;align-items:center;justify-content:center}
-.brand-mark svg{width:16px;height:16px;fill:#fff}
-.brand-name{font-size:15px;font-weight:700}
+.brand-mark svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
+.brand-name{font-size:14px;font-weight:700;white-space:nowrap}
 .brand-name span{color:var(--purple)}
 .top-meta{flex:1;font-size:11px;color:var(--t3);font-family:'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.gf{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.gfl{font-size:11px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
-.gf select{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:5px 10px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;outline:none}
+.gf{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.gfl{font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.gf select{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:5px 8px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;outline:none}
 .gf select:focus{border-color:var(--purple)}
+.gf input[type=date]{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:5px 8px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;cursor:pointer}
+.gf input[type=date]:focus{border-color:var(--purple)}
+
+/* Date range filter */
+.date-range-bar{display:flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);padding:3px 8px;flex-shrink:0}
+.date-range-bar span{font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.date-range-bar input[type=date]{background:transparent;border:none;color:var(--t1);font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;cursor:pointer;padding:2px 4px}
+.date-range-bar input[type=date]::-webkit-calendar-picker-indicator{opacity:.5;cursor:pointer}
+.date-sep{color:var(--t4);font-size:12px}
+.btn-apply-date{padding:3px 10px;background:var(--purple);color:#fff;border:none;border-radius:4px;font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;white-space:nowrap}
+.btn-apply-date:hover{background:var(--purple4)}
+.btn-clear-date{padding:3px 8px;background:transparent;color:var(--t3);border:1px solid var(--b1);border-radius:4px;font-size:10px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.btn-clear-date:hover{color:var(--red);border-color:var(--red)}
 
 /* Multi-lab selector */
 .lab-picker{position:relative}
-.lab-trigger{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:5px 10px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px;min-width:150px;justify-content:space-between}
+.lab-trigger{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:5px 8px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px;min-width:120px;justify-content:space-between}
 .lab-trigger:hover{border-color:var(--purple)}
-.lab-trigger svg{width:11px;height:11px;fill:var(--t3)}
-.lab-dd{position:absolute;top:calc(100% + 4px);right:0;background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:300px;max-width:380px;max-height:420px;display:none;flex-direction:column;z-index:300}
+.lab-trigger svg{width:10px;height:10px;fill:var(--t3);flex-shrink:0}
+.lab-dd{position:absolute;top:calc(100% + 4px);right:0;background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:300px;max-width:380px;max-height:420px;display:none;flex-direction:column;z-index:500}
 .lab-dd.on{display:flex}
 .lab-dd-head{padding:10px 12px;border-bottom:1px solid var(--b1);display:flex;gap:6px;align-items:center}
 .lab-dd-head input{flex:1;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);padding:5px 8px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;outline:none}
@@ -71,9 +84,9 @@ html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(
 .lab-dd-btn{padding:4px 9px;font-size:11px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);cursor:pointer;color:var(--t2);font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap}
 .lab-dd-btn:hover{background:var(--purple3);color:var(--purple);border-color:var(--purple)}
 .lab-dd-list{flex:1;overflow-y:auto;padding:6px 0}
-.lab-row{display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;font-size:12px;color:var(--t1)}
+.lab-row{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;font-size:12px;color:var(--t1)}
 .lab-row:hover{background:var(--s3)}
-.lab-row input{accent-color:var(--purple);cursor:pointer;width:14px;height:14px;flex-shrink:0}
+.lab-row input[type=checkbox]{accent-color:var(--purple);cursor:pointer;width:14px;height:14px;flex-shrink:0;pointer-events:none}
 .lab-row label{flex:1;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lab-row .cnt{font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;flex-shrink:0}
 .lab-dd-foot{padding:8px 12px;border-top:1px solid var(--b1);display:flex;gap:6px}
@@ -83,25 +96,25 @@ html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(
 
 /* Type toggle */
 .type-pick{display:flex;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);padding:2px}
-.tp-btn{padding:4px 10px;font-size:11px;border:none;background:transparent;color:var(--t2);border-radius:4px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;letter-spacing:.03em}
+.tp-btn{padding:4px 9px;font-size:11px;border:none;background:transparent;color:var(--t2);border-radius:4px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;letter-spacing:.03em}
 .tp-btn.on{background:var(--purple);color:#fff}
 
-.btn-dl{padding:6px 14px;background:var(--purple);color:#fff;border:none;border-radius:var(--r2);font-size:12px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;display:flex;align-items:center;gap:5px;flex-shrink:0;position:relative}
+.btn-dl{padding:6px 12px;background:var(--purple);color:#fff;border:none;border-radius:var(--r2);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;display:flex;align-items:center;gap:5px;flex-shrink:0;position:relative}
 .btn-dl:hover{background:var(--purple4)}
-.dl-menu{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:240px;z-index:300;display:none;overflow:hidden}
+.dl-menu{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:240px;z-index:500;display:none;overflow:hidden}
 .dl-menu.on{display:block}
 .dl-menu-h{padding:8px 12px;font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--b1)}
 .dl-opt{padding:9px 12px;font-size:13px;color:var(--t1);cursor:pointer;border-bottom:1px solid var(--b1);text-align:left;font-weight:500}
 .dl-opt:last-child{border-bottom:none}
 .dl-opt:hover{background:var(--s3);color:var(--purple)}
 
-.btn-new{padding:5px 12px;background:transparent;border:1px solid var(--b1);color:var(--t2);border-radius:var(--r2);font-size:12px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;flex-shrink:0}
+.btn-new{padding:5px 10px;background:transparent;border:1px solid var(--b1);color:var(--t2);border-radius:var(--r2);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;flex-shrink:0}
 .btn-new:hover{border-color:var(--purple);color:var(--purple)}
 
 .body{display:flex;flex:1;overflow:hidden}
 
 /* SIDEBAR */
-.sb{width:200px;flex-shrink:0;background:#fff;border-right:1px solid var(--b1);overflow-y:auto;padding:.75rem 0}
+.sb{width:190px;flex-shrink:0;background:#fff;border-right:1px solid var(--b1);overflow-y:auto;padding:.75rem 0}
 .sb-sect{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t4);padding:.6rem 1.1rem .25rem}
 .sb-item{display:flex;align-items:center;gap:9px;padding:9px 1.1rem;cursor:pointer;font-size:13px;color:var(--t2);border-left:2px solid transparent;font-weight:500}
 .sb-item:hover{background:var(--s3);color:var(--t1)}
@@ -110,6 +123,14 @@ html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(
 
 /* MAIN */
 .main{flex:1;overflow-y:auto;padding:1.25rem;background:var(--bg)}
+
+/* Active date filter banner */
+.date-filter-banner{background:linear-gradient(90deg,var(--purple3),#e8e5f8);border:1px solid var(--b2);border-radius:var(--r);padding:8px 14px;margin-bottom:.75rem;display:flex;align-items:center;gap:10px;font-size:12px}
+.date-filter-banner .dfb-icon{font-size:16px}
+.date-filter-banner strong{color:var(--purple);font-weight:700}
+.date-filter-banner span{color:var(--t2)}
+.dfb-clear{margin-left:auto;font-size:11px;color:var(--red);cursor:pointer;font-weight:600;border:1px solid #f0b0a0;background:#fff5f3;border-radius:4px;padding:2px 8px}
+.dfb-clear:hover{background:#ffe8e3}
 
 /* Selection bar */
 .sel-bar{background:#fff;border:1px solid var(--b1);border-radius:var(--r);padding:10px 14px;margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px}
@@ -184,15 +205,15 @@ td.fw{color:var(--t1);font-weight:600}
 <!-- UPLOAD -->
 <div id="up">
   <div class="up-logo">
-    <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-    <div class="logo-text">Health<span>Ain</span> Analytics</div>
+    <div class="logo-mark"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+    <div class="logo-text">Upsell <span>Performance</span></div>
   </div>
-  <h1 class="up-h">Lab Performance<br><em>Intelligence Dashboard</em></h1>
+  <h1 class="up-h">Upsell Performance<br><em>Dashboard</em></h1>
   <p class="up-sub">Upload your AHC CSV — analyse any lab(s) across all metrics with downloadable Excel reports.</p>
   <div class="drop" id="drop">
     <div class="drop-ico"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div>
     <p>Drop CSV file here, or click to browse</p>
-    <small>Supports export format</small>
+    <small>Supports AHC export format · CSV</small>
     <input type="file" id="fin" accept=".csv">
   </div>
   <p class="up-note">Expected columns: Order Date · Appointment Date · Order Picked Up Date · Partner Name · Booking Type · Status · City · State · Patient Age · Gender · Cancellation Reason</p>
@@ -203,15 +224,26 @@ td.fw{color:var(--t1);font-weight:600}
 <div id="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-      <div class="brand-name">Health<span>Ain</span></div>
+      <div class="brand-mark"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      <div class="brand-name">Upsell <span>Performance</span></div>
     </div>
     <div class="top-meta" id="tmeta">—</div>
-    
+
+    <!-- DATE RANGE FILTER -->
+    <div class="date-range-bar">
+      <span>From</span>
+      <input type="date" id="dr-from" onchange="checkDateChange()">
+      <span class="date-sep">→</span>
+      <span>To</span>
+      <input type="date" id="dr-to" onchange="checkDateChange()">
+      <button class="btn-apply-date" onclick="applyDateRange()">Apply</button>
+      <button class="btn-clear-date" onclick="clearDateRange()">✕</button>
+    </div>
+
     <div class="gf">
       <span class="gfl">Labs</span>
       <div class="lab-picker">
-        <button class="lab-trigger" onclick="toggleLabDD(event)">
+        <button class="lab-trigger" id="lab-trigger-btn" onclick="toggleLabDD(event)">
           <span id="lab-trigger-label">All Labs</span>
           <svg viewBox="0 0 12 12"><path d="M6 9L1 3h10z"/></svg>
         </button>
@@ -229,7 +261,7 @@ td.fw{color:var(--t1);font-weight:600}
         </div>
       </div>
     </div>
-    
+
     <div class="gf">
       <span class="gfl">Type</span>
       <div class="type-pick">
@@ -238,18 +270,18 @@ td.fw{color:var(--t1);font-weight:600}
         <button class="tp-btn" id="tp-both" onclick="setType('both')">Both</button>
       </div>
     </div>
-    
+
     <div class="gf">
       <span class="gfl">Date</span>
       <select id="gf-date" onchange="applyF()">
         <option value="od">Order Date</option>
-        <option value="pu">Order Picked Up Date</option>
+        <option value="pu">Picked Up Date</option>
         <option value="ap">Appointment Date</option>
       </select>
     </div>
-    
+
     <button class="btn-dl" onclick="toggleDl(event)">
-      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       Excel
       <div class="dl-menu" id="dl-menu" onclick="event.stopPropagation()">
         <div class="dl-menu-h">Download Excel Report</div>
@@ -257,16 +289,16 @@ td.fw{color:var(--t1);font-weight:600}
         <div class="dl-opt" onclick="dlExcel('labs')">🏥 All Labs Data</div>
         <div class="dl-opt" onclick="dlExcel('dod')">📅 Day on Day</div>
         <div class="dl-opt" onclick="dlExcel('location')">📍 Location (State + City)</div>
-        <div class="dl-opt" onclick="dlExcel('age')">👥 Age & Gender</div>
+        <div class="dl-opt" onclick="dlExcel('age')">👥 Age &amp; Gender</div>
         <div class="dl-opt" onclick="dlExcel('cancel')">❌ Cancellations</div>
-        <div class="dl-opt" onclick="dlExcel('mrp')">💰 MRP & Tests Analysis</div>
+        <div class="dl-opt" onclick="dlExcel('mrp')">💰 MRP &amp; Tests Analysis</div>
         <div class="dl-opt" onclick="dlExcel('all')" style="background:var(--purple3);color:var(--purple);font-weight:700">⬇ Full Report — All Sheets</div>
       </div>
     </button>
-    
+
     <button class="btn-new" onclick="resetApp()">↩ New file</button>
   </header>
-  
+
   <div class="body">
     <nav class="sb">
       <div class="sb-sect">Overview</div>
@@ -276,9 +308,9 @@ td.fw{color:var(--t1);font-weight:600}
       <div class="sb-item" id="nav-labs" onclick="nav('labs',this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>All Labs</div>
       <div class="sb-sect">Analysis</div>
       <div class="sb-item" id="nav-location" onclick="nav('location',this)"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Location</div>
-      <div class="sb-item" id="nav-age" onclick="nav('age',this)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Age & Gender</div>
+      <div class="sb-item" id="nav-age" onclick="nav('age',this)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Age &amp; Gender</div>
       <div class="sb-item" id="nav-cancel" onclick="nav('cancel',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Cancellations</div>
-      <div class="sb-item" id="nav-mrp" onclick="nav('mrp',this)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>MRP & Tests</div>
+      <div class="sb-item" id="nav-mrp" onclick="nav('mrp',this)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>MRP &amp; Tests</div>
       <div class="sb-sect">Visuals</div>
       <div class="sb-item" id="nav-charts" onclick="nav('charts',this)"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Visual Charts</div>
     </nav>
@@ -289,10 +321,15 @@ td.fw{color:var(--t1);font-weight:600}
 <script>
 // ── STATE ─────────────────────────────────────────────────────────────────
 let RAW=[],D={},charts={},PAGE='overview';
-let FL=[];   // selected labs (empty = ALL)
-let FT='ahc';// type: ahc / add / both
-let FD='od'; // date field
-let pendingSel=[]; // for lab dropdown
+let FL=[];      // selected labs (empty = ALL)
+let FT='ahc';   // type: ahc / add / both
+let FD='od';    // date field key
+let pendingSel=[];   // staging for lab dropdown
+let DR_FROM='';      // active date range from (YYYY-MM-DD)
+let DR_TO='';        // active date range to (YYYY-MM-DD)
+let DR_FROM_STAGE='';// input staging
+let DR_TO_STAGE='';
+
 const C={purple:'#6c5ce7',purple2:'#a29bfe',green:'#00b894',red:'#e17055',amber:'#fdcb6e',blue:'#0984e3',teal:'#00cec9',pink:'#fd79a8'};
 const PAL=[C.purple,C.green,C.red,C.amber,C.blue,C.teal,C.pink,'#a29bfe','#55efc4','#fab1a0'];
 
@@ -302,38 +339,64 @@ drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('on')
 drop.addEventListener('dragleave',()=>drop.classList.remove('on'));
 drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('on');const f=e.dataTransfer.files[0];if(f)load(f)});
 fin.addEventListener('change',e=>{if(e.target.files[0])load(e.target.files[0])});
+
 document.addEventListener('click',e=>{
   if(!e.target.closest('.lab-picker'))closeLabDD();
   if(!e.target.closest('.btn-dl'))document.getElementById('dl-menu')?.classList.remove('on');
 });
 
 function load(f){
-  drop.querySelector('p').textContent='Processing...';
+  drop.querySelector('p').textContent='Processing…';
   Papa.parse(f,{header:true,skipEmptyLines:true,complete:r=>{
     RAW=r.data;
     try{process();launch();}catch(e){showErr('Error: '+e.message);}
   },error:e=>showErr(e.message)});
 }
 function showErr(m){const el=document.getElementById('up-err');el.textContent=m;el.style.display='block';drop.querySelector('p').textContent='Drop CSV file here, or click to browse';}
-function resetApp(){RAW=[];D={};killCharts();document.getElementById('up').style.display='flex';document.getElementById('app').style.display='none';fin.value='';FL=[];FT='ahc';FD='od';}
+function resetApp(){RAW=[];D={};killCharts();document.getElementById('up').style.display='flex';document.getElementById('app').style.display='none';fin.value='';FL=[];FT='ahc';FD='od';DR_FROM='';DR_TO='';document.getElementById('dr-from').value='';document.getElementById('dr-to').value='';}
 
 // ── FIELD HELPERS ─────────────────────────────────────────────────────────
 function f(row,...ns){for(let n of ns){const v=row[n];if(v!==undefined&&v!==null&&v!=='')return String(v).trim();}return'';}
 
+// Extract just YYYY-MM-DD from a datetime string
+function parseDate(s){
+  if(!s||!s.trim())return'';
+  const t=s.trim();
+  // Handles "YYYY-MM-DD HH:MM:SS" or "YYYY-MM-DD" or "DD/MM/YYYY" etc.
+  const m=t.match(/^(\d{4}-\d{2}-\d{2})/);
+  if(m)return m[1];
+  const m2=t.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if(m2)return m2[3]+'-'+m2[2]+'-'+m2[1];
+  return t.slice(0,10);
+}
+
 function process(){
   RAW.forEach(r=>{
-    r._od=f(r,'Order Date','order_date');r._pu=f(r,'Order Picked Up Date');r._ap=f(r,'Appointment Date');
-    r._lab=f(r,'Partner Name','partner_name')||'Unknown';r._type=f(r,'Booking Type','booking_type');
-    r._st=f(r,'Status','status');r._city=(f(r,'City','city')||'').replace(/\s+/g,' ');
-    r._state=(f(r,'State','state')||'').replace(/\s+/g,' ');
-    r._age=parseFloat(f(r,'Patient Age','patient_age'))||0;r._gender=(f(r,'Gender','gender')||'').toLowerCase();
-    r._canc=f(r,'Cancellation Reason','cancellation_reason');
-    r._src=f(r,'Source Buckets Mis');r._ins=f(r,'Insurer Name');
-    r._mrp=parseFloat(f(r,'Order MRP'))||0;r._resched=f(r,'Reschedule');r._pkg=f(r,'Package / Test','package_test')||'Unknown';
+    r._od=parseDate(f(r,'Order Date','order_date'));
+    r._pu=parseDate(f(r,'Order Picked Up Date'));
+    r._ap=parseDate(f(r,'Appointment Date'));
+    r._lab=f(r,'Partner Name','partner_name')||'Unknown';
+    r._type=f(r,'Booking Type','booking_type');
+    r._st=f(r,'Status','status');
+    r._city=(f(r,'City','city')||'').replace(/\s+/g,' ').trim();
+    r._state=(f(r,'State','state')||'').replace(/\s+/g,' ').trim();
+    r._age=parseFloat(f(r,'Patient Age','patient_age'))||0;
+    r._gender=(f(r,'Gender','gender')||'').toLowerCase();
+    r._canc=f(r,'Cancellation Reason','Cancellation Reason','Cancel Reson','cancellation_reason');
+    r._src=f(r,'Source Buckets Mis');
+    r._ins=f(r,'Insurer Name');
+    r._mrp=parseFloat(f(r,'Order MRP'))||0;
+    r._resched=f(r,'Reschedule');
+    r._pkg=f(r,'Package / Test','package_test')||'Unknown';
   });
-  const ahc=RAW.filter(r=>r._type==='AHC'),add=RAW.filter(r=>r._type==='Diagnostic Funnel');
-  const allLabs=[...new Set(RAW.map(r=>r._lab))].sort();
+
+  const ahc=RAW.filter(r=>r._type==='AHC');
+  const add=RAW.filter(r=>r._type==='Diagnostic Funnel');
+
+  // All unique SORTED dates across the dataset
   const allDates=[...new Set(RAW.map(r=>r._od).filter(Boolean))].sort();
+  const allLabs=[...new Set(RAW.map(r=>r._lab))].sort();
+
   const labsMap={};
   allLabs.forEach(l=>{
     const la=ahc.filter(r=>r._lab===l),ld=add.filter(r=>r._lab===l);
@@ -343,24 +406,71 @@ function process(){
       conf:la.filter(r=>r._st==='Confirmed').length,pc:la.filter(r=>r._st==='Partial Completed').length,
       total:b+ab,total_c:c+ac,total_cn:cn+acn};
   });
+
   D={ahc,add,allLabs,allDates,labsMap,
-    overall:calcOverall(ahc,add,labsMap),
-    statesAll:locArr(ahc,add,'_state',30),citiesAll:locArr(ahc,add,'_city',35),
-    ageAll:ageArr(ahc,add),genderAll:genArr(ahc,add),cancAll:cancArr(ahc,add),
-    dowAll:dowArr(ahc),srcAll:srcArr(ahc),insAll:insArr(ahc),
-    dodAll:{od:dodArr(ahc,add,'_od'),pu:dodArr(ahc,add,'_pu'),ap:dodArr(ahc,add,'_ap')}
-  };
+    overall:calcOverall(ahc,add,labsMap)};
 }
+
 function comp(a){return a.filter(r=>r._st==='Completed').length;}
 function canc(a){return a.filter(r=>r._st==='Cancelled').length;}
 function r1(v){return Math.round(v*10)/10;}
 function fmt(n){return(n||0).toLocaleString();}
+
 function calcOverall(ahc,add,lm){
   const b=ahc.length,c=comp(ahc),cn=canc(ahc),ab=add.length,ac=comp(add),acn=canc(add);
-  return{b,c,cn,ab,ac,acn,conf:ahc.filter(r=>r._st==='Confirmed').length,
+  return{b,c,cn,ab,ac,acn,
+    conf:ahc.filter(r=>r._st==='Confirmed').length,
     comp:b?r1(c/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,
     total_labs:Object.values(lm).filter(l=>l.b>0).length,total:RAW.length};
 }
+
+// ── DATE RANGE FILTER LOGIC ───────────────────────────────────────────────
+function checkDateChange(){
+  // just store staging values; Apply button commits them
+  DR_FROM_STAGE=document.getElementById('dr-from').value;
+  DR_TO_STAGE=document.getElementById('dr-to').value;
+}
+
+function applyDateRange(){
+  DR_FROM=document.getElementById('dr-from').value;
+  DR_TO=document.getElementById('dr-to').value;
+  nav(PAGE,document.getElementById('nav-'+PAGE));
+}
+
+function clearDateRange(){
+  DR_FROM='';DR_TO='';
+  document.getElementById('dr-from').value='';
+  document.getElementById('dr-to').value='';
+  nav(PAGE,document.getElementById('nav-'+PAGE));
+}
+
+// Filter row by currently active date range using the selected date field key
+function inDateRange(r){
+  if(!DR_FROM&&!DR_TO)return true;
+  const dk={od:'_od',pu:'_pu',ap:'_ap'}[FD];
+  const d=r[dk];
+  if(!d)return false;
+  if(DR_FROM&&d<DR_FROM)return false;
+  if(DR_TO&&d>DR_TO)return false;
+  return true;
+}
+
+function renderDateBanner(){
+  if(!DR_FROM&&!DR_TO)return'';
+  const from=DR_FROM||'—',to=DR_TO||'—';
+  return`<div class="date-filter-banner"><span class="dfb-icon">📅</span><span>Filtered: <strong>${from}</strong> → <strong>${to}</strong></span><span class="dfb-clear" onclick="clearDateRange()">✕ Clear</span></div>`;
+}
+
+// ── FILTERED DATA ─────────────────────────────────────────────────────────
+function getAhc(){
+  let a=FL.length===0?D.ahc:D.ahc.filter(r=>FL.includes(r._lab));
+  return a.filter(r=>inDateRange(r));
+}
+function getAdd(){
+  let a=FL.length===0?D.add:D.add.filter(r=>FL.includes(r._lab));
+  return a.filter(r=>inDateRange(r));
+}
+
 function locArr(ahc,add,k,top){
   const names=[...new Set([...ahc,...add].map(r=>r[k]).filter(Boolean))];
   return names.map(n=>{
@@ -369,6 +479,7 @@ function locArr(ahc,add,k,top){
     return{name:n,b,c,cn,ab,ac,acn,comp:b?r1(c/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0};
   }).sort((a,z)=>(z.b+z.ab)-(a.b+a.ab)).slice(0,top);
 }
+
 function ageArr(ahc,add){
   return[{l:'0-18',mn:0,mx:18},{l:'19-30',mn:19,mx:30},{l:'31-45',mn:31,mx:45},{l:'46-60',mn:46,mx:60},{l:'60+',mn:61,mx:200}].map(({l,mn,mx})=>{
     const la=ahc.filter(r=>r._age>=mn&&r._age<=mx),ld=add.filter(r=>r._age>=mn&&r._age<=mx);
@@ -376,6 +487,7 @@ function ageArr(ahc,add){
     return{l,b,c,cn,ab,ac,acn,comp:b?r1(c/b*100):0,add_comp:ab?r1(ac/ab*100):0};
   });
 }
+
 function genArr(ahc,add){
   return['male','female'].map(g=>{
     const la=ahc.filter(r=>r._gender===g),ld=add.filter(r=>r._gender===g);
@@ -383,85 +495,196 @@ function genArr(ahc,add){
     return{g:g.charAt(0).toUpperCase()+g.slice(1),b,c,cn:canc(la),ab:ld.length,ac:comp(ld),comp:b?r1(c/b*100):0};
   });
 }
+
 function cancArr(ahc,add){
   const m={};
   ahc.filter(r=>r._st==='Cancelled').forEach(r=>{const k=r._canc||'Not specified';m[k]=m[k]||{ahc:0,add:0};m[k].ahc++;});
   add.filter(r=>r._st==='Cancelled').forEach(r=>{const k=r._canc||'Not specified';m[k]=m[k]||{ahc:0,add:0};m[k].add++;});
   return Object.entries(m).sort((a,b)=>(b[1].ahc+b[1].add)-(a[1].ahc+a[1].add)).slice(0,15).map(([r,o])=>({r,ahc:o.ahc,add:o.add,total:o.ahc+o.add}));
 }
+
 function dowArr(ahc){
   const ord=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],m={};
-  ahc.forEach(r=>{const d=new Date(r._od);if(isNaN(d))return;const k=d.toLocaleDateString('en-US',{weekday:'short'});if(!m[k])m[k]={b:0,c:0,cn:0};m[k].b++;if(r._st==='Completed')m[k].c++;if(r._st==='Cancelled')m[k].cn++;});
+  ahc.forEach(r=>{
+    if(!r._od)return;
+    const d=new Date(r._od+'T00:00:00');
+    if(isNaN(d))return;
+    const k=d.toLocaleDateString('en-US',{weekday:'short'});
+    if(!m[k])m[k]={b:0,c:0,cn:0};
+    m[k].b++;if(r._st==='Completed')m[k].c++;if(r._st==='Cancelled')m[k].cn++;
+  });
   return ord.filter(d=>m[d]).map(d=>({d,b:m[d].b,c:m[d].c,cn:m[d].cn,comp:m[d].b?r1(m[d].c/m[d].b*100):0}));
 }
+
 function srcArr(ahc){const m={};ahc.forEach(r=>{const k=r._src||'Unknown';m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([s,c])=>({s,c}));}
 function insArr(ahc){const m={};ahc.forEach(r=>{const k=r._ins||'Unknown';m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([i,c])=>({i,c}));}
+
+// dodArr now uses the filtered ahc/add (which already have date range applied)
+// and sorts dates correctly as YYYY-MM-DD strings
 function dodArr(ahc,add,dk){
-  const dates=[...new Set([...ahc,...add].map(r=>r[dk]).filter(Boolean))].sort();
+  const dates=[...new Set([...ahc,...add].map(r=>r[dk]).filter(Boolean))].sort(); // lexicographic = chronological for YYYY-MM-DD
   return dates.map(dt=>{
     const la=ahc.filter(r=>r[dk]===dt),ld=add.filter(r=>r[dk]===dt);
-    const day=new Date(dt);
+    const day=new Date(dt+'T00:00:00');
     return{dt,day:isNaN(day)?'':day.toLocaleDateString('en-US',{weekday:'short'}),
       b:la.length,c:comp(la),cn:canc(la),ab:ld.length,ac:comp(ld),acn:canc(ld)};
   });
 }
 
-// ── FILTERED DATA ─────────────────────────────────────────────────────────
-function getAhc(){return FL.length===0?D.ahc:D.ahc.filter(r=>FL.includes(r._lab));}
-function getAdd(){return FL.length===0?D.add:D.add.filter(r=>FL.includes(r._lab));}
 function getDod(){
-  if(FL.length===0)return D.dodAll[FD]||[];
-  return dodArr(getAhc(),getAdd(),{od:'_od',pu:'_pu',ap:'_ap'}[FD]);
+  const ahc=getAhc(),add=getAdd();
+  const dk={od:'_od',pu:'_pu',ap:'_ap'}[FD];
+  return dodArr(ahc,add,dk);
 }
 
 // ── LAUNCH ────────────────────────────────────────────────────────────────
 function launch(){
-  pendingSel=[];renderLabList();
+  pendingSel=[];
+  buildLabMap(); // rebuild labsMap from full RAW
+  renderLabList();
+
   const O=D.overall;
-  document.getElementById('tmeta').textContent=`${fmt(O.total)} records · ${D.allDates[0]||'—'} → ${D.allDates[D.allDates.length-1]||'—'} · ${O.total_labs} labs`;
-  document.getElementById('up').style.display='none';document.getElementById('app').style.display='flex';
+  const d0=D.allDates[0]||'—',dN=D.allDates[D.allDates.length-1]||'—';
+  document.getElementById('tmeta').textContent=`${fmt(O.total)} records · ${d0} → ${dN} · ${O.total_labs} labs`;
+
+  // Set default date range inputs from data
+  if(D.allDates.length){
+    document.getElementById('dr-from').value=D.allDates[0];
+    document.getElementById('dr-to').value=D.allDates[D.allDates.length-1];
+    // Don't set DR_FROM/DR_TO yet — leave as empty so it shows ALL initially
+  }
+
+  document.getElementById('up').style.display='none';
+  document.getElementById('app').style.display='flex';
   nav('overview',document.getElementById('nav-overview'));
 }
 
-// ── LAB PICKER ────────────────────────────────────────────────────────────
-function toggleLabDD(e){e.stopPropagation();const dd=document.getElementById('lab-dd');dd.classList.toggle('on');if(dd.classList.contains('on')){pendingSel=[...FL];renderLabList();document.getElementById('lab-search').value='';document.getElementById('lab-search').focus();}}
+function buildLabMap(){
+  const {ahc,add}=D;
+  const allLabs=[...new Set(RAW.map(r=>r._lab))].sort();
+  const labsMap={};
+  allLabs.forEach(l=>{
+    const la=ahc.filter(r=>r._lab===l),ld=add.filter(r=>r._lab===l);
+    const b=la.length,c=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld),acn=canc(ld);
+    labsMap[l]={b,c,cn,ab,ac,acn,
+      comp:b?r1(c/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,
+      conf:la.filter(r=>r._st==='Confirmed').length,pc:la.filter(r=>r._st==='Partial Completed').length,
+      total:b+ab,total_c:c+ac,total_cn:cn+acn};
+  });
+  D.labsMap=labsMap;
+  D.overall=calcOverall(ahc,add,labsMap);
+}
+
+// ── LAB PICKER (FIXED CHECKBOXES) ────────────────────────────────────────
+function toggleLabDD(e){
+  e.stopPropagation();
+  const dd=document.getElementById('lab-dd');
+  const isOpen=dd.classList.contains('on');
+  dd.classList.toggle('on');
+  if(!isOpen){
+    // Opening: copy current FL to pending
+    pendingSel=[...FL];
+    document.getElementById('lab-search').value='';
+    renderLabList();
+    document.getElementById('lab-search').focus();
+  }
+}
+
 function closeLabDD(){document.getElementById('lab-dd')?.classList.remove('on');}
+
 function renderLabList(){
   const q=(document.getElementById('lab-search')?.value||'').toLowerCase();
   const list=document.getElementById('lab-list');
-  const entries=Object.entries(D.labsMap).filter(([,l])=>l.b>0||l.ab>0).sort((a,z)=>(z[1].b+z[1].ab)-(a[1].b+a[1].ab));
+  const entries=Object.entries(D.labsMap)
+    .filter(([,l])=>l.b>0||l.ab>0)
+    .sort((a,z)=>(z[1].b+z[1].ab)-(a[1].b+a[1].ab));
   const filt=entries.filter(([n])=>!q||n.toLowerCase().includes(q));
-  list.innerHTML=filt.map(([n,l])=>`<div class="lab-row" onclick="toggleLab('${n.replace(/'/g,"\\'")}')"><input type="checkbox" id="cb-${n.replace(/[^a-zA-Z0-9]/g,'_')}" ${pendingSel.includes(n)?'checked':''}><label>${n}</label><span class="cnt">${fmt(l.b+l.ab)}</span></div>`).join('')||'<div style="padding:1rem;text-align:center;color:var(--t3);font-size:12px">No labs found</div>';
+
+  if(!filt.length){
+    list.innerHTML='<div style="padding:1rem;text-align:center;color:var(--t3);font-size:12px">No labs found</div>';
+    return;
+  }
+
+  list.innerHTML=filt.map(([n,l])=>{
+    const safeId='cb_'+n.replace(/[^a-zA-Z0-9]/g,'_');
+    const checked=pendingSel.includes(n)?'checked':'';
+    // Use data-lab attribute and onclick on the row div
+    return `<div class="lab-row" data-lab="${escHtml(n)}" onclick="toggleLabRow(this)">
+      <input type="checkbox" id="${safeId}" ${checked} tabindex="-1">
+      <label for="${safeId}" onclick="event.preventDefault()">${escHtml(n)}</label>
+      <span class="cnt">${fmt(l.b+l.ab)}</span>
+    </div>`;
+  }).join('');
 }
-function filterLabList(){renderLabList();}
-function toggleLab(n){
-  if(pendingSel.includes(n))pendingSel=pendingSel.filter(x=>x!==n);
+
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function toggleLabRow(div){
+  const n=div.getAttribute('data-lab');
+  const idx=pendingSel.indexOf(n);
+  if(idx>=0)pendingSel.splice(idx,1);
   else pendingSel.push(n);
-  renderLabList();
+  // Update checkbox visual without full re-render
+  const cb=div.querySelector('input[type=checkbox]');
+  if(cb)cb.checked=pendingSel.includes(n);
 }
+
+function filterLabList(){renderLabList();}
+
 function selAll(){
   const q=(document.getElementById('lab-search')?.value||'').toLowerCase();
   const entries=Object.entries(D.labsMap).filter(([n,l])=>(l.b>0||l.ab>0)&&(!q||n.toLowerCase().includes(q)));
-  pendingSel=entries.map(([n])=>n);renderLabList();
+  pendingSel=entries.map(([n])=>n);
+  renderLabList();
 }
-function selNone(){pendingSel=[];renderLabList();}
+
+function selNone(){
+  pendingSel=[];
+  renderLabList();
+}
+
 function applyLabSel(){
-  FL=[...pendingSel];closeLabDD();
-  const lbl=document.getElementById('lab-trigger-label');
-  lbl.textContent=FL.length===0?'All Labs':FL.length===1?(FL[0].length>18?FL[0].slice(0,18)+'…':FL[0]):FL.length+' labs selected';
+  FL=[...pendingSel];
+  closeLabDD();
+  updateLabTriggerLabel();
   nav(PAGE,document.getElementById('nav-'+PAGE));
 }
-function removeChip(n){FL=FL.filter(x=>x!==n);pendingSel=[...FL];const lbl=document.getElementById('lab-trigger-label');lbl.textContent=FL.length===0?'All Labs':FL.length===1?FL[0]:FL.length+' labs selected';nav(PAGE,document.getElementById('nav-'+PAGE));}
 
-function setType(t){FT=t;document.querySelectorAll('.tp-btn').forEach(b=>b.classList.remove('on'));document.getElementById('tp-'+t).classList.add('on');nav(PAGE,document.getElementById('nav-'+PAGE));}
-function applyF(){FD=document.getElementById('gf-date').value;nav(PAGE,document.getElementById('nav-'+PAGE));}
+function updateLabTriggerLabel(){
+  const lbl=document.getElementById('lab-trigger-label');
+  if(FL.length===0)lbl.textContent='All Labs';
+  else if(FL.length===1)lbl.textContent=FL[0].length>18?FL[0].slice(0,18)+'…':FL[0];
+  else lbl.textContent=FL.length+' labs selected';
+}
+
+function removeChip(n){
+  FL=FL.filter(x=>x!==n);
+  pendingSel=[...FL];
+  updateLabTriggerLabel();
+  nav(PAGE,document.getElementById('nav-'+PAGE));
+}
+
+function setType(t){
+  FT=t;
+  document.querySelectorAll('.tp-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tp-'+t).classList.add('on');
+  nav(PAGE,document.getElementById('nav-'+PAGE));
+}
+
+function applyF(){
+  FD=document.getElementById('gf-date').value;
+  nav(PAGE,document.getElementById('nav-'+PAGE));
+}
+
 function toggleDl(e){e.stopPropagation();document.getElementById('dl-menu').classList.toggle('on');}
 
 function renderSelBar(){
-  if(FL.length===0)return '';
-  const chips=FL.slice(0,8).map(n=>`<span class="chip"><span>${n}</span><span class="x" onclick="removeChip('${n.replace(/'/g,"\\'")}')">×</span></span>`).join('');
+  let out=renderDateBanner();
+  if(FL.length===0)return out;
+  const chips=FL.slice(0,8).map(n=>`<span class="chip"><span>${escHtml(n)}</span><span class="x" onclick="removeChip('${n.replace(/'/g,"\\'")}')">×</span></span>`).join('');
   const more=FL.length>8?`<span class="chip" style="background:var(--s3);color:var(--t3)">+${FL.length-8} more</span>`:'';
-  return `<div class="sel-bar"><span class="lbl">Filtered to:</span>${chips}${more}<span style="margin-left:auto;font-size:11px;color:var(--t3);font-family:'JetBrains Mono',monospace">${FL.length} of ${D.overall.total_labs} labs</span></div>`;
+  out+=`<div class="sel-bar"><span class="lbl">Filtered to:</span>${chips}${more}<span style="margin-left:auto;font-size:11px;color:var(--t3);font-family:'JetBrains Mono',monospace">${FL.length} of ${D.overall.total_labs} labs</span></div>`;
+  return out;
 }
 
 // ── NAV ───────────────────────────────────────────────────────────────────
@@ -473,6 +696,7 @@ function nav(page,el){
   document.getElementById('main').innerHTML='';
   if(r[page])r[page]();
 }
+
 function killCharts(){Object.values(charts).forEach(c=>{try{c.destroy()}catch(e){}});charts={};}
 function mkChart(id,cfg){const el=document.getElementById(id);if(!el)return;if(charts[id])try{charts[id].destroy()}catch(e){}charts[id]=new Chart(el,cfg);}
 const co=(ex={})=>Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b83b8',font:{size:11,family:"'JetBrains Mono'"}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:11,family:"'JetBrains Mono'"}},grid:{color:'#f0eefb'}}}},ex);
@@ -482,7 +706,7 @@ function pgOverview(){
   const ahc=getAhc(),add=getAdd();
   const b=ahc.length,c=comp(ahc),cn=canc(ahc),ab=add.length,ac=comp(add),acn=canc(add);
   const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  
+
   let kpis='';
   if(showAhc){
     kpis+=`<div class="kcard cp"><div class="kl">AHC Booked</div><div class="kv">${fmt(b)}</div><div class="ks">Annual Health Check</div></div>
@@ -497,7 +721,10 @@ function pgOverview(){
   if(FT==='both'){
     kpis+=`<div class="kcard cb"><div class="kl">Combined Total</div><div class="kv">${fmt(b+ab)}</div><div class="ks">AHC + Add-on</div></div>`;
   }
-  
+
+  const dod=getDod();
+  const d0=dod[0]?.dt||'—',dN=dod[dod.length-1]?.dt||'—';
+
   document.getElementById('main').innerHTML=renderSelBar()+`
   <div class="kgrid">${kpis}</div>
   <div class="sum-box">
@@ -507,7 +734,7 @@ function pgOverview(){
       ${showAhc?`<div class="sum-item"><div class="sl">AHC Canc %</div><div class="sv">${b?r1(cn/b*100):0}%</div></div>`:''}
       ${showAdd?`<div class="sum-item"><div class="sl">Add-on Comp %</div><div class="sv">${ab?r1(ac/ab*100):0}%</div></div>`:''}
       <div class="sum-item"><div class="sl">Labs (filtered)</div><div class="sv">${FL.length===0?fmt(D.overall.total_labs):FL.length}</div></div>
-      <div class="sum-item"><div class="sl">Date Range</div><div class="sv" style="font-size:13px">${D.allDates[0]?.slice(5)}→${D.allDates[D.allDates.length-1]?.slice(5)}</div></div>
+      <div class="sum-item"><div class="sl">Date Range</div><div class="sv" style="font-size:11px">${d0} → ${dN}</div></div>
       <div class="sum-item"><div class="sl">Total Records</div><div class="sv">${fmt((showAhc?b:0)+(showAdd?ab:0))}</div></div>
     </div>
   </div>
@@ -524,9 +751,9 @@ function pgOverview(){
   </div>
   <div class="sec-title">Top 15 Labs — Combined AHC + Add-on Performance</div>
   <div class="card"><div class="tw"><table id="ov-tbl" class="dual-tbl"></table></div></div>`;
-  
+
   setTimeout(()=>{
-    const dod=getDod(),dl=dod.map(d=>(d.day||'')+' '+(d.dt||'').slice(5));
+    const dl=dod.map(d=>(d.day||'')+' '+(d.dt||'').slice(5));
     const ds=[];
     if(showAhc){
       ds.push({label:'AHC Booked',data:dod.map(d=>d.b),backgroundColor:C.purple+'bb',borderRadius:3});
@@ -539,23 +766,29 @@ function pgOverview(){
     }
     document.getElementById('ov-leg').innerHTML=ds.map(d=>`<span class="li"><span class="lsq" style="background:${d.backgroundColor}"></span>${d.label}</span>`).join('');
     mkChart('ov-dod',{type:'bar',data:{labels:dl,datasets:ds},options:co()});
-    
-    const mixData=[];const mixLabel=[];const mixCol=[];
+
+    const mixData=[],mixLabel=[],mixCol=[];
     if(showAhc){mixLabel.push('AHC Completed','AHC Cancelled','AHC Pending');mixData.push(c,cn,b-c-cn);mixCol.push(C.green,C.red,'#e8e5f8');}
     if(showAdd){mixLabel.push('Add-on Completed','Add-on Cancelled');mixData.push(ac,acn);mixCol.push(C.teal,C.amber);}
     mkChart('ov-mix',{type:'doughnut',data:{labels:mixLabel,datasets:[{data:mixData,backgroundColor:mixCol,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:true,position:'right',labels:{color:'#4a4270',font:{size:11,family:"'Plus Jakarta Sans'"},boxWidth:11,padding:8}}}}});
-    
-    let entries=Object.entries(D.labsMap).filter(([,l])=>l.b>0||l.ab>0);
-    if(FL.length>0)entries=entries.filter(([n])=>FL.includes(n));
-    entries.sort((a,z)=>(z[1].b+z[1].ab)-(a[1].b+a[1].ab));
-    entries=entries.slice(0,15);
-    
+
+    // Build filtered lab metrics from getAhc/getAdd
+    const filtAhc=getAhc(),filtAdd=getAdd();
+    const labNames=FL.length>0?FL:[...new Set([...filtAhc,...filtAdd].map(r=>r._lab))];
+    const entries=labNames.map(l=>{
+      const la=filtAhc.filter(r=>r._lab===l),ld=filtAdd.filter(r=>r._lab===l);
+      const b2=la.length,c2=comp(la),cn2=canc(la),ab2=ld.length,ac2=comp(ld),acn2=canc(ld);
+      return[l,{b:b2,c:c2,cn:cn2,ab:ab2,ac:ac2,acn:acn2,
+        comp:b2?r1(c2/b2*100):0,canc:b2?r1(cn2/b2*100):0,add_comp:ab2?r1(ac2/ab2*100):0,
+        total:b2+ab2,total_c:c2+ac2}];
+    }).filter(([,l])=>l.b>0||l.ab>0).sort((a,z)=>(z[1].total)-(a[1].total)).slice(0,15);
+
     document.getElementById('ov-tbl').innerHTML=`
     <thead>
       <tr class="grp"><th colspan="2"></th>${showAhc?'<th colspan="3" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="3" class="gr-add">Add-on</th>':''}${FT==='both'?'<th colspan="2" class="gr-tot">Combined</th>':''}</tr>
       <tr><th>#</th><th>Lab Name</th>${showAhc?'<th>Booked</th><th>Completed</th><th>Comp %</th>':''}${showAdd?'<th class="sep-l">Booked</th><th>Completed</th><th>Comp %</th>':''}${FT==='both'?'<th class="sep-l">Total</th><th>Total Comp</th>':''}</tr>
     </thead><tbody>
-    ${entries.map(([n,l],i)=>`<tr><td style="color:var(--t3)">${i+1}</td><td class="fw" style="max-width:220px;overflow:hidden;text-overflow:ellipsis" title="${n}">${n}</td>${showAhc?`<td>${fmt(l.b)}</td><td>${fmt(l.c)}</td><td><span class="badge ${l.comp>=80?'bg':l.comp>=60?'bb':'br'}">${l.comp}%</span></td>`:''}${showAdd?`<td class="sep-l">${fmt(l.ab)}</td><td>${fmt(l.ac)}</td><td><span class="badge ${l.add_comp>=80?'bg':l.add_comp>=60?'bb':'br'}">${l.add_comp}%</span></td>`:''}${FT==='both'?`<td class="sep-l">${fmt(l.total)}</td><td>${fmt(l.total_c)}</td>`:''}</tr>`).join('')}
+    ${entries.map(([n,l],i)=>`<tr><td style="color:var(--t3)">${i+1}</td><td class="fw" style="max-width:220px;overflow:hidden;text-overflow:ellipsis" title="${escHtml(n)}">${escHtml(n)}</td>${showAhc?`<td>${fmt(l.b)}</td><td>${fmt(l.c)}</td><td><span class="badge ${l.comp>=80?'bg':l.comp>=60?'bb':'br'}">${l.comp}%</span></td>`:''}${showAdd?`<td class="sep-l">${fmt(l.ab)}</td><td>${fmt(l.ac)}</td><td><span class="badge ${l.add_comp>=80?'bg':l.add_comp>=60?'bb':'br'}">${l.add_comp}%</span></td>`:''}${FT==='both'?`<td class="sep-l">${fmt(l.total)}</td><td>${fmt(l.total_c)}</td>`:''}</tr>`).join('')}
     </tbody>`;
   },50);
 }
@@ -581,12 +814,14 @@ function pgDod(){
   <div class="card"><div class="tw"><table id="dod-tbl" class="dual-tbl"></table></div></div>`;
   setTimeout(renderDodC,50);
 }
+
 function renderDodC(){
   const dod=getDod();
   const dl=dod.map(d=>(d.day||'')+' '+(d.dt||'').slice(5));
   const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
   const totB=dod.reduce((a,d)=>a+d.b,0),totC=dod.reduce((a,d)=>a+d.c,0),totCn=dod.reduce((a,d)=>a+d.cn,0);
   const totAB=dod.reduce((a,d)=>a+d.ab,0),totAC=dod.reduce((a,d)=>a+d.ac,0),totACn=dod.reduce((a,d)=>a+d.acn,0);
+
   let kpis='';
   if(showAhc){
     kpis+=`<div class="kcard cp"><div class="kl">AHC Booked</div><div class="kv">${fmt(totB)}</div></div>
@@ -599,7 +834,7 @@ function renderDodC(){
     <div class="kcard ca"><div class="kl">Add-on Cancelled</div><div class="kv">${fmt(totACn)}</div><div class="ks">${totAB?r1(totACn/totAB*100):0}%</div></div>`;
   }
   document.getElementById('dod-kpis').innerHTML=kpis;
-  
+
   const ds=[],pctDs=[],cancDs=[];
   if(showAhc){
     ds.push({label:'AHC Booked',data:dod.map(d=>d.b),backgroundColor:C.purple+'bb',borderRadius:3});
@@ -620,7 +855,7 @@ function renderDodC(){
   mkChart('dod-m',{type:'bar',data:{labels:dl,datasets:ds},options:co({scales:{x:xo,y:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}}}})});
   mkChart('dod-pct',{type:'line',data:{labels:dl,datasets:pctDs},options:co({scales:{x:xo,y:{min:0,max:100,ticks:{color:'#8b83b8',font:{size:11},callback:v=>v+'%'},grid:{color:'#f0eefb'}}}})});
   mkChart('dod-canc',{type:'line',data:{labels:dl,datasets:cancDs},options:co({scales:{x:xo,y:{min:0,ticks:{color:'#8b83b8',font:{size:11},callback:v=>v+'%'},grid:{color:'#f0eefb'}}}})});
-  
+
   document.getElementById('dod-tbl').innerHTML=`
   <thead>
     <tr class="grp"><th colspan="2"></th>${showAhc?'<th colspan="4" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="4" class="gr-add">Add-on</th>':''}</tr>
@@ -647,22 +882,33 @@ function pgLabs(){
   <div class="card"><div class="tw"><table id="labs-tbl" class="dual-tbl"></table></div></div>`;
   setTimeout(renderLT,50);
 }
+
 function renderLT(){
   const s=document.getElementById('ls-s')?.value||'b';
   const n=parseInt(document.getElementById('ls-n')?.value)||20;
   const q=(document.getElementById('ls-q')?.value||'').toLowerCase();
   const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  
-  let e=Object.entries(D.labsMap).filter(([nm,l])=>(l.b>0||l.ab>0)&&(!q||nm.toLowerCase().includes(q)));
+  const filtAhc=getAhc(),filtAdd=getAdd();
+
+  // Build live filtered labsMap
+  const labNames=[...new Set([...filtAhc,...filtAdd].map(r=>r._lab))];
+  let e=labNames.map(l=>{
+    const la=filtAhc.filter(r=>r._lab===l),ld=filtAdd.filter(r=>r._lab===l);
+    const b=la.length,c2=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld);
+    return[l,{b,c:c2,cn,ab,ac,
+      comp:b?r1(c2/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,
+      total:b+ab,total_c:c2+ac}];
+  }).filter(([nm,[,l]])=>(!q||nm.toLowerCase().includes(q)));
+
   if(FL.length>0)e=e.filter(([nm])=>FL.includes(nm));
   e.sort((a,z)=>z[1][s]-a[1][s]);
   if(n>0)e=e.slice(0,n);
-  
+
   document.getElementById('ls-cnt').textContent=e.length+' labs shown';
-  
+
   const totB=e.reduce((a,[,l])=>a+l.b,0),totC=e.reduce((a,[,l])=>a+l.c,0),totCn=e.reduce((a,[,l])=>a+l.cn,0);
   const totAB=e.reduce((a,[,l])=>a+l.ab,0),totAC=e.reduce((a,[,l])=>a+l.ac,0);
-  
+
   let sum='';
   if(showAhc){
     sum+=`<div class="sum-item"><div class="sl">Total AHC Booked</div><div class="sv">${fmt(totB)}</div></div>
@@ -676,14 +922,14 @@ function renderLT(){
     <div class="sum-item"><div class="sl">Add-on Comp %</div><div class="sv">${totAB?r1(totAC/totAB*100):0}%</div></div>`;
   }
   document.getElementById('labs-summary').innerHTML=sum;
-  
+
   const tbl=document.getElementById('labs-tbl');
   tbl.innerHTML=`
   <thead>
     <tr class="grp"><th colspan="2"></th>${showAhc?'<th colspan="5" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="3" class="gr-add">Add-on</th>':''}${FT==='both'?'<th colspan="2" class="gr-tot">Combined</th>':''}</tr>
     <tr><th>#</th><th>Lab Name</th>${showAhc?'<th>Booked</th><th>Completed</th><th>Comp %</th><th>Cancelled</th><th>Canc %</th>':''}${showAdd?'<th class="sep-l">Booked</th><th>Completed</th><th>Comp %</th>':''}${FT==='both'?'<th class="sep-l">Total</th><th>Total Comp</th>':''}</tr>
   </thead><tbody>
-  ${e.map(([nm,l],i)=>`<tr><td style="color:var(--t3)">${i+1}</td><td class="fw" style="max-width:220px;overflow:hidden;text-overflow:ellipsis" title="${nm}">${nm}</td>${showAhc?`<td>${fmt(l.b)}</td><td>${fmt(l.c)}</td><td><span class="badge ${l.comp>=80?'bg':l.comp>=60?'bb':'br'}">${l.comp}%</span></td><td>${fmt(l.cn)}</td><td><span class="badge ${l.canc>10?'br':l.canc>5?'ba':'bg'}">${l.canc}%</span></td>`:''}${showAdd?`<td class="sep-l">${fmt(l.ab)}</td><td>${fmt(l.ac)}</td><td><span class="badge ${l.add_comp>=80?'bg':l.add_comp>=60?'bb':'br'}">${l.add_comp}%</span></td>`:''}${FT==='both'?`<td class="sep-l">${fmt(l.total)}</td><td>${fmt(l.total_c)}</td>`:''}</tr>`).join('')}
+  ${e.map(([nm,l],i)=>`<tr><td style="color:var(--t3)">${i+1}</td><td class="fw" style="max-width:220px;overflow:hidden;text-overflow:ellipsis" title="${escHtml(nm)}">${escHtml(nm)}</td>${showAhc?`<td>${fmt(l.b)}</td><td>${fmt(l.c)}</td><td><span class="badge ${l.comp>=80?'bg':l.comp>=60?'bb':'br'}">${l.comp}%</span></td><td>${fmt(l.cn)}</td><td><span class="badge ${l.canc>10?'br':l.canc>5?'ba':'bg'}">${l.canc}%</span></td>`:''}${showAdd?`<td class="sep-l">${fmt(l.ab)}</td><td>${fmt(l.ac)}</td><td><span class="badge ${l.add_comp>=80?'bg':l.add_comp>=60?'bb':'br'}">${l.add_comp}%</span></td>`:''}${FT==='both'?`<td class="sep-l">${fmt(l.total)}</td><td>${fmt(l.total_c)}</td>`:''}</tr>`).join('')}
   <tr style="background:var(--purple3);font-weight:700"><td class="fw" colspan="2">TOTAL (${e.length} labs)</td>${showAhc?`<td>${fmt(totB)}</td><td>${fmt(totC)}</td><td><span class="badge bp">${totB?r1(totC/totB*100):0}%</span></td><td>${fmt(totCn)}</td><td>${totB?r1(totCn/totB*100):0}%</td>`:''}${showAdd?`<td class="sep-l">${fmt(totAB)}</td><td>${fmt(totAC)}</td><td><span class="badge bp">${totAB?r1(totAC/totAB*100):0}%</span></td>`:''}${FT==='both'?`<td class="sep-l">${fmt(totB+totAB)}</td><td>${fmt(totC+totAC)}</td>`:''}</tr>
   </tbody>`;
 }
@@ -705,6 +951,7 @@ function pgLoc(){
   <div class="card"><div class="tw"><table id="lc-tbl" class="dual-tbl"></table></div></div>`;
   setTimeout(()=>renderLocC('state'),50);
 }
+
 let locTab='state';
 function setLT(t,el){locTab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));el.classList.add('on');renderLocC(t);}
 function renderLocC(t){
@@ -712,32 +959,20 @@ function renderLocC(t){
   const data=locArr(ahc,add,t==='state'?'_state':'_city',30);
   const w=t==='state'?'State':'City';
   const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  
   document.getElementById('lc1').textContent=w+' — Booked vs Completed';
   document.getElementById('lc2').textContent=w+' — '+(showAhc?'AHC':'Add-on')+' Completion Rate %';
   document.getElementById('lc3').textContent=w+'-wise Detail';
-  
   const h=Math.max(380,data.length*22+80);
   ['lc-bar','lc-comp'].forEach(id=>{const e=document.getElementById(id);if(e)e.parentElement.style.height=h+'px';});
-  
   const labels=data.map(d=>d.name);
   const ds=[];
-  if(showAhc){
-    ds.push({label:'AHC Booked',data:data.map(d=>d.b),backgroundColor:C.purple+'bb',borderRadius:2});
-    ds.push({label:'AHC Completed',data:data.map(d=>d.c),backgroundColor:C.green+'bb',borderRadius:2});
-  }
-  if(showAdd){
-    ds.push({label:'Add-on Booked',data:data.map(d=>d.ab),backgroundColor:C.teal+'bb',borderRadius:2});
-    ds.push({label:'Add-on Completed',data:data.map(d=>d.ac),backgroundColor:'#00805cbb',borderRadius:2});
-  }
+  if(showAhc){ds.push({label:'AHC Booked',data:data.map(d=>d.b),backgroundColor:C.purple+'bb',borderRadius:2});ds.push({label:'AHC Completed',data:data.map(d=>d.c),backgroundColor:C.green+'bb',borderRadius:2});}
+  if(showAdd){ds.push({label:'Add-on Booked',data:data.map(d=>d.ab),backgroundColor:C.teal+'bb',borderRadius:2});ds.push({label:'Add-on Completed',data:data.map(d=>d.ac),backgroundColor:'#00805cbb',borderRadius:2});}
   document.getElementById('lc-leg').innerHTML=ds.map(d=>`<span class="li"><span class="lsq" style="background:${d.backgroundColor}"></span>${d.label}</span>`).join('');
   mkChart('lc-bar',{type:'bar',data:{labels,datasets:ds},options:co({indexAxis:'y',scales:{x:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}})});
-  
   const compData=showAhc?data.map(d=>d.comp):data.map(d=>d.add_comp);
   mkChart('lc-comp',{type:'bar',data:{labels,datasets:[{data:compData,backgroundColor:compData.map(v=>v>=80?C.green+'bb':v>=60?C.purple+'bb':C.red+'bb'),borderRadius:2}]},options:co({indexAxis:'y',scales:{x:{min:0,max:100,ticks:{color:'#8b83b8',font:{size:10},callback:v=>v+'%'},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}})});
-  
   const sumB=data.reduce((a,d)=>a+d.b,0),sumC=data.reduce((a,d)=>a+d.c,0),sumCn=data.reduce((a,d)=>a+d.cn,0),sumAB=data.reduce((a,d)=>a+d.ab,0),sumAC=data.reduce((a,d)=>a+d.ac,0);
-  
   document.getElementById('lc-tbl').innerHTML=`
   <thead>
     <tr class="grp"><th colspan="2"></th>${showAhc?'<th colspan="4" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="3" class="gr-add">Add-on</th>':''}</tr>
@@ -753,17 +988,14 @@ function pgAge(){
   const ahc=getAhc(),add=getAdd();
   const age=ageArr(ahc,add),gen=genArr(ahc,add);
   const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  
   document.getElementById('main').innerHTML=renderSelBar()+`
   <div class="kgrid">${age.map(a=>`<div class="kcard cp"><div class="kl">Age ${a.l}</div><div class="kv">${fmt(showAhc&&showAdd?a.b+a.ab:showAhc?a.b:a.ab)}</div><div class="ks">${showAhc?a.comp+'% AHC':''}${showAhc&&showAdd?' · ':''}${showAdd?a.add_comp+'% Add-on':''}</div></div>`).join('')}</div>
   <div class="g2">
     <div class="card"><div class="ct">${showAhc&&showAdd?'AHC vs Add-on by Age Group':showAhc?'AHC by Age Group':'Add-on by Age Group'}</div>
-      <div class="leg" id="ag-leg"></div>
-      <div class="cw" style="height:240px"><canvas id="ag-a"></canvas></div>
+      <div class="leg" id="ag-leg"></div><div class="cw" style="height:240px"><canvas id="ag-a"></canvas></div>
     </div>
     <div class="card"><div class="ct">Completion Rate % by Age</div>
-      <div class="leg" id="agp-leg"></div>
-      <div class="cw" style="height:240px"><canvas id="ag-p"></canvas></div>
+      <div class="leg" id="agp-leg"></div><div class="cw" style="height:240px"><canvas id="ag-p"></canvas></div>
     </div>
   </div>
   <div class="g2">
@@ -774,15 +1006,14 @@ function pgAge(){
       </div>
     </div>
     <div class="card"><div class="ct">Cancellation Volume by Age</div>
-      <div class="leg" id="agc-leg"></div>
-      <div class="cw" style="height:200px"><canvas id="ag-c"></canvas></div>
+      <div class="leg" id="agc-leg"></div><div class="cw" style="height:200px"><canvas id="ag-c"></canvas></div>
     </div>
   </div>
   <div class="sec-title">Age Group Detail Table</div>
   <div class="card"><div class="tw"><table id="age-tbl" class="dual-tbl"></table></div></div>
   <div class="sec-title" style="margin-top:1rem">Gender Detail Table</div>
   <div class="card"><div class="tw"><table id="gen-tbl" class="dual-tbl"></table></div></div>`;
-  
+
   const gl=age.map(a=>a.l);
   setTimeout(()=>{
     const ds=[],pctDs=[],cancDs=[];
@@ -801,14 +1032,11 @@ function pgAge(){
     document.getElementById('ag-leg').innerHTML=ds.map(d=>`<span class="li"><span class="lsq" style="background:${d.backgroundColor}"></span>${d.label}</span>`).join('');
     document.getElementById('agp-leg').innerHTML=pctDs.map(d=>`<span class="li"><span class="lsq" style="background:${d.borderColor}"></span>${d.label}</span>`).join('');
     document.getElementById('agc-leg').innerHTML=cancDs.map(d=>`<span class="li"><span class="lsq" style="background:${d.backgroundColor}"></span>${d.label}</span>`).join('');
-    
     mkChart('ag-a',{type:'bar',data:{labels:gl,datasets:ds},options:co()});
     mkChart('ag-p',{type:'line',data:{labels:gl,datasets:pctDs},options:co({scales:{x:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:11},callback:v=>v+'%'},grid:{color:'#f0eefb'}}}})});
     mkChart('ag-c',{type:'bar',data:{labels:gl,datasets:cancDs},options:co()});
-    
     const genData=showAhc?gen.map(g=>g.b):gen.map(g=>g.ab);
     mkChart('ag-g',{type:'doughnut',data:{labels:gen.map(g=>g.g),datasets:[{data:genData,backgroundColor:[C.purple,C.teal],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'66%',plugins:{legend:{display:true,position:'bottom',labels:{color:'#4a4270',font:{size:11,family:"'Plus Jakarta Sans'"},boxWidth:10,padding:10}}}}});
-    
     document.getElementById('age-tbl').innerHTML=`
     <thead>
       <tr class="grp"><th></th>${showAhc?'<th colspan="4" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="3" class="gr-add">Add-on</th>':''}</tr>
@@ -817,7 +1045,6 @@ function pgAge(){
     ${age.map(a=>`<tr><td class="fw">Age ${a.l}</td>${showAhc?`<td>${fmt(a.b)}</td><td>${fmt(a.c)}</td><td><span class="badge ${a.comp>=80?'bg':a.comp>=60?'bb':'br'}">${a.comp}%</span></td><td>${fmt(a.cn)}</td>`:''}${showAdd?`<td class="sep-l">${fmt(a.ab)}</td><td>${fmt(a.ac)}</td><td><span class="badge ${a.add_comp>=80?'bg':'bb'}">${a.add_comp}%</span></td>`:''}</tr>`).join('')}
     <tr style="background:var(--purple3);font-weight:700"><td class="fw">TOTAL</td>${showAhc?`<td>${fmt(age.reduce((a,d)=>a+d.b,0))}</td><td>${fmt(age.reduce((a,d)=>a+d.c,0))}</td><td><span class="badge bp">${r1(age.reduce((a,d)=>a+d.c,0)/Math.max(1,age.reduce((a,d)=>a+d.b,0))*100)}%</span></td><td>${fmt(age.reduce((a,d)=>a+d.cn,0))}</td>`:''}${showAdd?`<td class="sep-l">${fmt(age.reduce((a,d)=>a+d.ab,0))}</td><td>${fmt(age.reduce((a,d)=>a+d.ac,0))}</td><td><span class="badge bp">${r1(age.reduce((a,d)=>a+d.ac,0)/Math.max(1,age.reduce((a,d)=>a+d.ab,0))*100)}%</span></td>`:''}</tr>
     </tbody>`;
-    
     document.getElementById('gen-tbl').innerHTML=`
     <thead>
       <tr class="grp"><th></th>${showAhc?'<th colspan="3" class="gr-tot">AHC</th>':''}${showAdd?'<th colspan="2" class="gr-add">Add-on</th>':''}</tr>
@@ -835,7 +1062,6 @@ function pgCancel(){
   const dowD=dowArr(ahc);
   const O={cn:canc(ahc),acn:canc(add),b:ahc.length,ab:add.length,c:comp(ahc)};
   const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  
   document.getElementById('main').innerHTML=renderSelBar()+`
   <div class="kgrid">
     ${showAhc?`<div class="kcard cr"><div class="kl">AHC Cancelled</div><div class="kv">${fmt(O.cn)}</div><div class="ks">${O.b?r1(O.cn/O.b*100):0}% rate</div></div>`:''}
@@ -844,7 +1070,7 @@ function pgCancel(){
     <div class="kcard cg"><div class="kl">AHC Completion</div><div class="kv">${O.b?r1(O.c/O.b*100):0}%</div></div>
   </div>
   <div class="g2">
-    <div class="card"><div class="ct">Cancellation Reasons — ${FT==='ahc'?'AHC':FT==='add'?'Add-on':'AHC + Add-on'}</div>
+    <div class="card"><div class="ct">Cancellation Reasons</div>
       <div class="leg" id="cc-leg"></div>
       <div class="cw" style="height:${Math.max(280,cAll.length*30+60)}px"><canvas id="cc-r"></canvas></div>
     </div>
@@ -853,11 +1079,10 @@ function pgCancel(){
       <div class="cw" style="height:280px"><canvas id="cc-d"></canvas></div>
     </div>
   </div>
-  <div class="sec-title">Cancellation Reasons Detail (AHC vs Add-on)</div>
+  <div class="sec-title">Cancellation Reasons Detail</div>
   <div class="card"><div class="tw"><table id="cc-tbl" class="dual-tbl"></table></div></div>
   <div class="sec-title" style="margin-top:.75rem">Day of Week Detail</div>
   <div class="card"><div class="tw"><table id="dow-tbl"></table></div></div>`;
-  
   setTimeout(()=>{
     const cl=cAll.map(d=>d.r.length>35?d.r.slice(0,35)+'…':d.r);
     const ds=[];
@@ -866,14 +1091,12 @@ function pgCancel(){
     document.getElementById('cc-leg').innerHTML=ds.map(d=>`<span class="li"><span class="lsq" style="background:${d.backgroundColor}"></span>${d.label}</span>`).join('');
     mkChart('cc-r',{type:'bar',data:{labels:cl,datasets:ds},options:co({indexAxis:'y',scales:{x:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}}}})});
     mkChart('cc-d',{type:'bar',data:{labels:dowD.map(d=>d.d),datasets:[{type:'bar',label:'Booked',data:dowD.map(d=>d.b),backgroundColor:C.purple+'bb',borderRadius:3,yAxisID:'y'},{type:'line',label:'Canc %',data:dowD.map(d=>d.b?r1(d.cn/d.b*100):0),borderColor:C.red,backgroundColor:'transparent',pointRadius:4,pointBackgroundColor:C.red,tension:.3,borderWidth:2,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}},y1:{position:'right',min:0,ticks:{color:'#8b83b8',font:{size:11},callback:v=>v+'%'},grid:{drawOnChartArea:false}}}}});
-    
     const totAhcCn=cAll.reduce((a,d)=>a+d.ahc,0),totAddCn=cAll.reduce((a,d)=>a+d.add,0);
     document.getElementById('cc-tbl').innerHTML=`
     <thead><tr><th>Cancellation Reason</th>${showAhc?'<th>AHC Count</th><th>% of AHC Canc</th>':''}${showAdd?'<th class="sep-l">Add-on Count</th><th>% of Add-on Canc</th>':''}<th class="sep-l">Combined</th></tr></thead><tbody>
     ${cAll.map(d=>`<tr><td class="fw">${d.r}</td>${showAhc?`<td>${fmt(d.ahc)}</td><td>${r1(d.ahc/Math.max(1,totAhcCn)*100)}%</td>`:''}${showAdd?`<td class="sep-l">${fmt(d.add)}</td><td>${r1(d.add/Math.max(1,totAddCn)*100)}%</td>`:''}<td class="sep-l fw">${fmt(d.total)}</td></tr>`).join('')}
     <tr style="background:var(--purple3);font-weight:700"><td class="fw">TOTAL</td>${showAhc?`<td>${fmt(totAhcCn)}</td><td>100%</td>`:''}${showAdd?`<td class="sep-l">${fmt(totAddCn)}</td><td>100%</td>`:''}<td class="sep-l">${fmt(totAhcCn+totAddCn)}</td></tr>
     </tbody>`;
-    
     document.getElementById('dow-tbl').innerHTML='<thead><tr><th>Day</th><th>AHC Booked</th><th>% of Week</th><th>Completed</th><th>Comp %</th><th>Cancelled</th><th>Canc %</th></tr></thead><tbody>'+
     dowD.map(d=>`<tr><td class="fw">${d.d}</td><td>${fmt(d.b)}</td><td>${r1(d.b/Math.max(1,dowD.reduce((a,x)=>a+x.b,0))*100)}%</td><td>${fmt(d.c)}</td><td><span class="badge ${d.comp>=80?'bg':'bb'}">${d.comp}%</span></td><td>${fmt(d.cn)}</td><td>${d.b?r1(d.cn/d.b*100):0}%</td></tr>`).join('')+'</tbody>';
   },50);
@@ -881,13 +1104,17 @@ function pgCancel(){
 
 // ── VISUAL CHARTS ─────────────────────────────────────────────────────────
 function pgCharts(){
-  let entries=Object.entries(D.labsMap).filter(([,l])=>l.b>0||l.ab>0);
+  const filtAhc=getAhc(),filtAdd=getAdd();
+  const labNames=[...new Set([...filtAhc,...filtAdd].map(r=>r._lab))];
+  let entries=labNames.map(l=>{
+    const la=filtAhc.filter(r=>r._lab===l),ld=filtAdd.filter(r=>r._lab===l);
+    const b=la.length,c2=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld);
+    return[l,{b,c:c2,cn,ab,ac,comp:b?r1(c2/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,total:b+ab}];
+  }).filter(([,l])=>l.b>0||l.ab>0);
   if(FL.length>0)entries=entries.filter(([n])=>FL.includes(n));
   entries.sort((a,z)=>z[1].b-a[1].b);
   const top15=entries.slice(0,15),top20=entries.slice(0,20),top10=entries.slice(0,10);
-  const ahc=getAhc(),add=getAdd();
   const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
-  
   document.getElementById('main').innerHTML=renderSelBar()+`
   <div class="g2">
     <div class="card"><div class="ct">Top 15 — Completion Rate % <em>${showAhc?'AHC':'Add-on'}</em></div>
@@ -906,163 +1133,101 @@ function pgCharts(){
     <div class="card"><div class="ct">Top 20 — Cancellation Rate %</div><div class="cw" style="height:${Math.max(260,top20.length*18+60)}px"><canvas id="vc-cr"></canvas></div></div>
     <div class="card"><div class="ct">Top 15 — Add-on Completion %</div><div class="cw" style="height:${Math.max(260,top15.length*18+60)}px"><canvas id="vc-ac"></canvas></div></div>
   </div>`;
-  
   setTimeout(()=>{
     const compData=showAhc?top15.map(([,l])=>l.comp):top15.map(([,l])=>l.add_comp);
     mkChart('vc-c',{type:'bar',data:{labels:top15.map(([n])=>n.length>22?n.slice(0,22)+'…':n),datasets:[{data:compData,backgroundColor:compData.map(v=>v>=80?C.green+'bb':v>=60?C.purple+'bb':C.red+'bb'),borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{min:0,max:100,ticks:{color:'#8b83b8',font:{size:10},callback:v=>v+'%'},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}})});
-    
     mkChart('vc-b',{type:'bubble',data:{datasets:top20.map(([n,l],i)=>({label:n,data:[{x:l.b,y:l.comp,r:Math.max(4,Math.sqrt(l.ab/2))}],backgroundColor:PAL[i%PAL.length]+'bb'}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'AHC Booked',color:'#8b83b8',font:{size:11}},ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y:{title:{display:true,text:'Completion %',color:'#8b83b8',font:{size:11}},ticks:{color:'#8b83b8',font:{size:10},callback:v=>v+'%'},grid:{color:'#f0eefb'}}}}});
-    
-    const b=ahc.length,c=comp(ahc),cn=canc(ahc),conf=ahc.filter(r=>r._st==='Confirmed').length,pc=ahc.filter(r=>r._st==='Partial Completed').length;
-    mkChart('vc-s',{type:'doughnut',data:{labels:['Completed','Cancelled','Confirmed','Placed','Partial'],datasets:[{data:[c,cn,conf,b-c-cn-conf-pc,pc],backgroundColor:[C.green,C.red,C.amber,C.purple+'66','#e8e5f8'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:true,position:'right',labels:{color:'#4a4270',font:{size:10,family:"'Plus Jakarta Sans'"},boxWidth:10,padding:7}}}}});
-    
+    const b=filtAhc.length,c2=comp(filtAhc),cn=canc(filtAhc),conf=filtAhc.filter(r=>r._st==='Confirmed').length,pc=filtAhc.filter(r=>r._st==='Partial Completed').length;
+    mkChart('vc-s',{type:'doughnut',data:{labels:['Completed','Cancelled','Confirmed','Placed','Partial'],datasets:[{data:[c2,cn,conf,b-c2-cn-conf-pc,pc],backgroundColor:[C.green,C.red,C.amber,C.purple+'66','#e8e5f8'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:true,position:'right',labels:{color:'#4a4270',font:{size:10,family:"'Plus Jakarta Sans'"},boxWidth:10,padding:7}}}}});
     mkChart('vc-aa',{type:'bar',data:{labels:top10.map(([n])=>n.length>16?n.slice(0,16)+'…':n),datasets:[{label:'AHC',data:top10.map(([,l])=>l.b),backgroundColor:C.purple+'bb',borderRadius:3},{label:'Add-on',data:top10.map(([,l])=>l.ab),backgroundColor:C.teal+'bb',borderRadius:3}]},options:co({scales:{x:{ticks:{color:'#8b83b8',font:{size:9},maxRotation:40},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}}}})});
-    
     const labComps=entries.filter(([,l])=>l.b>=3).map(([,l])=>l.comp);
     const bins=[0,10,20,30,40,50,60,70,80,90,100],counts=Array(10).fill(0);
     labComps.forEach(v=>{counts[Math.min(Math.floor(v/10),9)]++;});
     mkChart('vc-h',{type:'bar',data:{labels:bins.slice(0,-1).map((v,i)=>v+'-'+bins[i+1]+'%'),datasets:[{data:counts,backgroundColor:counts.map((_,i)=>i>=8?C.green+'bb':i>=6?C.purple+'bb':C.red+'bb'),borderRadius:3}]},options:co({scales:{x:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}}}})});
-    
     const cancRanked=[...entries].sort((a,z)=>z[1].canc-a[1].canc).slice(0,20);
     mkChart('vc-cr',{type:'bar',data:{labels:cancRanked.map(([n])=>n.length>20?n.slice(0,20)+'…':n),datasets:[{data:cancRanked.map(([,l])=>l.canc),backgroundColor:cancRanked.map(([,l])=>l.canc>10?C.red+'bb':l.canc>5?C.amber+'bb':C.green+'bb'),borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{min:0,ticks:{color:'#8b83b8',font:{size:10},callback:v=>v+'%'},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}})});
-    
     const addRanked=entries.filter(([,l])=>l.ab>0).sort((a,z)=>z[1].add_comp-a[1].add_comp).slice(0,15);
     mkChart('vc-ac',{type:'bar',data:{labels:addRanked.map(([n])=>n.length>20?n.slice(0,20)+'…':n),datasets:[{data:addRanked.map(([,l])=>l.add_comp),backgroundColor:addRanked.map(([,l])=>l.add_comp>=80?C.green+'bb':l.add_comp>=60?C.purple+'bb':C.red+'bb'),borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{min:0,max:100,ticks:{color:'#8b83b8',font:{size:10},callback:v=>v+'%'},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}})});
   },50);
 }
 
-
-// MRP & TESTS PAGE
+// ── MRP & TESTS ───────────────────────────────────────────────────────────
 function pgMrp(){
   const ahc=getAhc(),add=getAdd();
   const showAhc=FT==='ahc'||FT==='both',showAdd=FT==='add'||FT==='both';
   const all=[...(showAhc?ahc:[]),...(showAdd?add:[])].filter(r=>r._mrp>0&&r._pkg);
-  
   if(all.length===0){
-    document.getElementById('main').innerHTML=renderSelBar()+'<div class="card" style="text-align:center;padding:3rem;color:var(--t3)"><div style="font-size:42px;margin-bottom:1rem">💰</div><div style="font-size:14px">No MRP/Package data available for current filter</div><div style="font-size:12px;margin-top:8px">Try a different lab selection or type</div></div>';
+    document.getElementById('main').innerHTML=renderSelBar()+'<div class="card" style="text-align:center;padding:3rem;color:var(--t3)"><div style="font-size:42px;margin-bottom:1rem">💰</div><div style="font-size:14px">No MRP/Package data available for current filter</div></div>';
     return;
   }
-  
-  // Aggregate by package
   const pm={};
   all.forEach(r=>{
     const k=r._pkg;
     if(!pm[k])pm[k]={pkg:k,count:0,total_mrp:0,completed:0,cancelled:0,realized:0,labs:new Set()};
-    pm[k].count++;
-    pm[k].total_mrp+=r._mrp;
-    pm[k].labs.add(r._lab);
+    pm[k].count++;pm[k].total_mrp+=r._mrp;pm[k].labs.add(r._lab);
     if(r._st==='Completed'){pm[k].completed++;pm[k].realized+=r._mrp;}
     if(r._st==='Cancelled')pm[k].cancelled++;
   });
   const pkgs=Object.values(pm).map(p=>({pkg:p.pkg,count:p.count,total_mrp:p.total_mrp,completed:p.completed,cancelled:p.cancelled,realized:p.realized,lab_count:p.labs.size,avg_mrp:r1(p.total_mrp/p.count),comp_pct:r1(p.completed/p.count*100),canc_pct:r1(p.cancelled/p.count*100)})).sort((a,z)=>z.total_mrp-a.total_mrp);
-  
-  // Compute min/max per package
   const pkgMinMax={};
-  all.forEach(r=>{
-    if(!pkgMinMax[r._pkg])pkgMinMax[r._pkg]={min:r._mrp,max:r._mrp};
-    if(r._mrp<pkgMinMax[r._pkg].min)pkgMinMax[r._pkg].min=r._mrp;
-    if(r._mrp>pkgMinMax[r._pkg].max)pkgMinMax[r._pkg].max=r._mrp;
-  });
+  all.forEach(r=>{if(!pkgMinMax[r._pkg])pkgMinMax[r._pkg]={min:r._mrp,max:r._mrp};if(r._mrp<pkgMinMax[r._pkg].min)pkgMinMax[r._pkg].min=r._mrp;if(r._mrp>pkgMinMax[r._pkg].max)pkgMinMax[r._pkg].max=r._mrp;});
   pkgs.forEach(p=>{p.min_mrp=pkgMinMax[p.pkg].min;p.max_mrp=pkgMinMax[p.pkg].max;});
-  
   const totalBookedRev=all.reduce((a,r)=>a+r._mrp,0);
   const completedAll=all.filter(r=>r._st==='Completed');
   const totalRealizedRev=completedAll.reduce((a,r)=>a+r._mrp,0);
   const totalLostRev=all.filter(r=>r._st==='Cancelled').reduce((a,r)=>a+r._mrp,0);
-  
-  // Per-lab top tests
-  const labsEntries=Object.entries(D.labsMap).filter(([n,l])=>(l.b>0||l.ab>0)&&(FL.length===0||FL.includes(n))).sort((a,z)=>(z[1].b+z[1].ab)-(a[1].b+a[1].ab));
-  const topLabs=labsEntries.slice(0,12);
-  
+  const labsEntries=([...new Set(all.map(r=>r._lab))]).map(l=>{
+    const la=all.filter(r=>r._lab===l);
+    return[l,la.reduce((a,r)=>a+r._mrp,0)];
+  }).sort((a,z)=>z[1]-a[1]).slice(0,12).map(([n])=>n);
   const labTests={};
-  topLabs.forEach(([labName])=>{
+  labsEntries.forEach(labName=>{
     const labRecs=all.filter(r=>r._lab===labName);
     const lpkg={};
-    labRecs.forEach(r=>{
-      if(!lpkg[r._pkg])lpkg[r._pkg]={pkg:r._pkg,count:0,total_mrp:0,realized:0,completed:0};
-      lpkg[r._pkg].count++;
-      lpkg[r._pkg].total_mrp+=r._mrp;
-      if(r._st==='Completed'){lpkg[r._pkg].realized+=r._mrp;lpkg[r._pkg].completed++;}
-    });
+    labRecs.forEach(r=>{if(!lpkg[r._pkg])lpkg[r._pkg]={pkg:r._pkg,count:0,total_mrp:0,realized:0,completed:0};lpkg[r._pkg].count++;lpkg[r._pkg].total_mrp+=r._mrp;if(r._st==='Completed'){lpkg[r._pkg].realized+=r._mrp;lpkg[r._pkg].completed++;}});
     labTests[labName]=Object.values(lpkg).map(p=>({...p,avg_mrp:r1(p.total_mrp/p.count),comp_pct:r1(p.completed/p.count*100)})).sort((a,z)=>z.count-a.count).slice(0,5);
   });
-  
-  // MRP bands
-  const bands=[{l:'Free / 0',mn:0,mx:0},{l:'1-300',mn:1,mx:300},{l:'301-550',mn:301,mx:550},{l:'551-1000',mn:551,mx:1000},{l:'1001-2000',mn:1001,mx:2000},{l:'2001-5000',mn:2001,mx:5000},{l:'5000+',mn:5001,mx:9999999}];
-  const bandData=bands.map(b=>{
-    const recs=all.filter(r=>r._mrp>=b.mn&&r._mrp<=b.mx);
-    const cnt=recs.length,comp_n=recs.filter(r=>r._st==='Completed').length;
-    return{l:b.l,count:cnt,completed:comp_n,total_rev:recs.reduce((a,r)=>a+r._mrp,0),realized_rev:recs.filter(r=>r._st==='Completed').reduce((a,r)=>a+r._mrp,0),comp_pct:cnt?r1(comp_n/cnt*100):0,share:r1(cnt/Math.max(1,all.length)*100)};
-  });
-  
+  const bands=[{l:'Free/0',mn:0,mx:0},{l:'1-300',mn:1,mx:300},{l:'301-550',mn:301,mx:550},{l:'551-1000',mn:551,mx:1000},{l:'1001-2000',mn:1001,mx:2000},{l:'2001-5000',mn:2001,mx:5000},{l:'5000+',mn:5001,mx:9999999}];
+  const bandData=bands.map(b=>{const recs=all.filter(r=>r._mrp>=b.mn&&r._mrp<=b.mx);const cnt=recs.length,co=recs.filter(r=>r._st==='Completed').length;return{l:b.l,count:cnt,completed:co,total_rev:recs.reduce((a,r)=>a+r._mrp,0),realized_rev:recs.filter(r=>r._st==='Completed').reduce((a,r)=>a+r._mrp,0),comp_pct:cnt?r1(co/cnt*100):0,share:r1(cnt/Math.max(1,all.length)*100)};});
+  const R='&#8377;';
   document.getElementById('main').innerHTML=renderSelBar()+'<div class="kgrid">'+
-    '<div class="kcard cp"><div class="kl">Booked Revenue</div><div class="kv">'+String.fromCharCode(8377)+fmt(Math.round(totalBookedRev))+'</div><div class="ks">'+fmt(all.length)+' orders</div></div>'+
-    '<div class="kcard cg"><div class="kl">Realized Revenue</div><div class="kv">'+String.fromCharCode(8377)+fmt(Math.round(totalRealizedRev))+'</div><div class="ks">'+(totalBookedRev?r1(totalRealizedRev/totalBookedRev*100):0)+'% realization</div></div>'+
-    '<div class="kcard cr"><div class="kl">Lost Revenue</div><div class="kv">'+String.fromCharCode(8377)+fmt(Math.round(totalLostRev))+'</div><div class="ks">From cancellations</div></div>'+
-    '<div class="kcard cb"><div class="kl">Avg MRP</div><div class="kv">'+String.fromCharCode(8377)+fmt(Math.round(totalBookedRev/Math.max(1,all.length)))+'</div><div class="ks">Per order</div></div>'+
-    '<div class="kcard ct"><div class="kl">Unique Tests</div><div class="kv">'+fmt(pkgs.length)+'</div><div class="ks">Packages / tests</div></div>'+
-    '<div class="kcard ca"><div class="kl">Avg Completed MRP</div><div class="kv">'+String.fromCharCode(8377)+fmt(Math.round(totalRealizedRev/Math.max(1,completedAll.length)))+'</div><div class="ks">Per completion</div></div>'+
+    `<div class="kcard cp"><div class="kl">Booked Revenue</div><div class="kv">${R}${fmt(Math.round(totalBookedRev))}</div><div class="ks">${fmt(all.length)} orders</div></div>`+
+    `<div class="kcard cg"><div class="kl">Realized Revenue</div><div class="kv">${R}${fmt(Math.round(totalRealizedRev))}</div><div class="ks">${totalBookedRev?r1(totalRealizedRev/totalBookedRev*100):0}% realization</div></div>`+
+    `<div class="kcard cr"><div class="kl">Lost Revenue</div><div class="kv">${R}${fmt(Math.round(totalLostRev))}</div><div class="ks">From cancellations</div></div>`+
+    `<div class="kcard cb"><div class="kl">Avg MRP</div><div class="kv">${R}${fmt(Math.round(totalBookedRev/Math.max(1,all.length)))}</div><div class="ks">Per order</div></div>`+
+    `<div class="kcard ct"><div class="kl">Unique Tests</div><div class="kv">${fmt(pkgs.length)}</div><div class="ks">Packages / tests</div></div>`+
+    `<div class="kcard ca"><div class="kl">Avg Completed MRP</div><div class="kv">${R}${fmt(Math.round(totalRealizedRev/Math.max(1,completedAll.length)))}</div><div class="ks">Per completion</div></div>`+
     '</div>'+
     '<div class="g2">'+
-      '<div class="card"><div class="ct">Top 10 Tests by Revenue</div>'+
-        '<div class="leg"><span class="li"><span class="lsq" style="background:'+C.purple+'"></span>Booked '+String.fromCharCode(8377)+'</span><span class="li"><span class="lsq" style="background:'+C.green+'"></span>Realized '+String.fromCharCode(8377)+'</span></div>'+
-        '<div class="cw" style="height:340px"><canvas id="mrp-top10"></canvas></div>'+
-      '</div>'+
-      '<div class="card"><div class="ct">MRP Band Distribution</div>'+
-        '<div class="leg"><span class="li"><span class="lsq" style="background:'+C.purple+'"></span>Orders</span><span class="li"><span class="lsq" style="background:'+C.green+'"></span>Completion %</span></div>'+
-        '<div class="cw" style="height:340px"><canvas id="mrp-band"></canvas></div>'+
-      '</div>'+
+    `<div class="card"><div class="ct">Top 10 Tests by Revenue</div><div class="leg"><span class="li"><span class="lsq" style="background:${C.purple}"></span>Booked ${R}</span><span class="li"><span class="lsq" style="background:${C.green}"></span>Realized ${R}</span></div><div class="cw" style="height:340px"><canvas id="mrp-top10"></canvas></div></div>`+
+    `<div class="card"><div class="ct">MRP Band Distribution</div><div class="leg"><span class="li"><span class="lsq" style="background:${C.purple}"></span>Orders</span><span class="li"><span class="lsq" style="background:${C.green}"></span>Completion %</span></div><div class="cw" style="height:340px"><canvas id="mrp-band"></canvas></div></div>`+
     '</div>'+
-    '<div class="sec-title">Test-wise Performance Detail (Top 30)</div>'+
-    '<div class="card"><div class="tw"><table id="mrp-tests-tbl"></table></div></div>'+
-    '<div class="sec-title">Top Tests per Lab (Top 12 Labs - Top 5 Tests Each)</div>'+
-    '<div class="card"><div class="tw"><table id="mrp-perlab-tbl"></table></div></div>'+
-    '<div class="sec-title">MRP Band Detail</div>'+
-    '<div class="card"><div class="tw"><table id="mrp-band-tbl"></table></div></div>';
-  
-  setTimeout(function(){
+    '<div class="sec-title">Test-wise Performance Detail (Top 30)</div><div class="card"><div class="tw"><table id="mrp-tests-tbl"></table></div></div>'+
+    '<div class="sec-title">Top Tests per Lab (Top 12 Labs - Top 5 Tests Each)</div><div class="card"><div class="tw"><table id="mrp-perlab-tbl"></table></div></div>'+
+    '<div class="sec-title">MRP Band Detail</div><div class="card"><div class="tw"><table id="mrp-band-tbl"></table></div></div>';
+  setTimeout(()=>{
     const top10=pkgs.slice(0,10);
-    mkChart('mrp-top10',{type:'bar',data:{labels:top10.map(p=>p.pkg.length>22?p.pkg.slice(0,22)+'...':p.pkg),datasets:[{label:'Booked',data:top10.map(p=>p.total_mrp),backgroundColor:C.purple+'bb',borderRadius:3},{label:'Realized',data:top10.map(p=>p.realized),backgroundColor:C.green+'bb',borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{ticks:{color:'#8b83b8',font:{size:10},callback:function(v){return String.fromCharCode(8377)+(v>=1000?Math.round(v/1000)+'k':v)}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}}}})});
-    
-    mkChart('mrp-band',{type:'bar',data:{labels:bandData.map(b=>b.l),datasets:[{type:'bar',label:'Orders',data:bandData.map(b=>b.count),backgroundColor:C.purple+'bb',borderRadius:3,yAxisID:'y'},{type:'line',label:'Comp %',data:bandData.map(b=>b.comp_pct),borderColor:C.green,backgroundColor:'transparent',pointRadius:5,pointBackgroundColor:C.green,tension:.3,borderWidth:2,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}},y1:{position:'right',min:0,max:100,ticks:{color:'#8b83b8',font:{size:11},callback:function(v){return v+'%'}},grid:{drawOnChartArea:false}}}}});
-    
-    // Tests table
+    mkChart('mrp-top10',{type:'bar',data:{labels:top10.map(p=>p.pkg.length>22?p.pkg.slice(0,22)+'…':p.pkg),datasets:[{label:'Booked',data:top10.map(p=>p.total_mrp),backgroundColor:C.purple+'bb',borderRadius:3},{label:'Realized',data:top10.map(p=>p.realized),backgroundColor:C.green+'bb',borderRadius:3}]},options:co({indexAxis:'y',scales:{x:{ticks:{color:'#8b83b8',font:{size:10},callback:v=>v>=1000?'₹'+(v/1000).toFixed(0)+'k':'₹'+v},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}}}})});
+    mkChart('mrp-band',{type:'bar',data:{labels:bandData.map(b=>b.l),datasets:[{type:'bar',label:'Orders',data:bandData.map(b=>b.count),backgroundColor:C.purple+'bb',borderRadius:3,yAxisID:'y'},{type:'line',label:'Comp %',data:bandData.map(b=>b.comp_pct),borderColor:C.green,backgroundColor:'transparent',pointRadius:5,pointBackgroundColor:C.green,tension:.3,borderWidth:2,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b83b8',font:{size:10}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:11}},grid:{color:'#f0eefb'}},y1:{position:'right',min:0,max:100,ticks:{color:'#8b83b8',font:{size:11},callback:v=>v+'%'},grid:{drawOnChartArea:false}}}}});
     const top30=pkgs.slice(0,30);
-    let h1='<thead><tr><th>#</th><th>Test / Package</th><th>Orders</th><th>Labs</th><th>Avg MRP</th><th>Min</th><th>Max</th><th>Booked '+String.fromCharCode(8377)+'</th><th>Completed</th><th>Comp %</th><th>Cancelled</th><th>Realized '+String.fromCharCode(8377)+'</th></tr></thead><tbody>';
-    top30.forEach(function(p,i){
-      const cls=p.comp_pct>=70?'bg':p.comp_pct>=50?'bb':'br';
-      h1+='<tr><td style="color:var(--t3)">'+(i+1)+'</td><td class="fw" style="max-width:260px;overflow:hidden;text-overflow:ellipsis" title="'+p.pkg+'">'+p.pkg+'</td><td>'+fmt(p.count)+'</td><td>'+p.lab_count+'</td><td>'+String.fromCharCode(8377)+fmt(p.avg_mrp)+'</td><td>'+String.fromCharCode(8377)+fmt(p.min_mrp)+'</td><td>'+String.fromCharCode(8377)+fmt(p.max_mrp)+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(p.total_mrp))+'</td><td>'+fmt(p.completed)+'</td><td><span class="badge '+cls+'">'+p.comp_pct+'%</span></td><td>'+fmt(p.cancelled)+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(p.realized))+'</td></tr>';
-    });
-    const sumCnt=top30.reduce((a,p)=>a+p.count,0),sumBook=top30.reduce((a,p)=>a+p.total_mrp,0),sumComp=top30.reduce((a,p)=>a+p.completed,0),sumCanc=top30.reduce((a,p)=>a+p.cancelled,0),sumReal=top30.reduce((a,p)=>a+p.realized,0);
-    h1+='<tr style="background:var(--purple3);font-weight:700"><td class="fw" colspan="2">TOTAL (top 30)</td><td>'+fmt(sumCnt)+'</td><td>-</td><td>-</td><td>-</td><td>-</td><td>'+String.fromCharCode(8377)+fmt(Math.round(sumBook))+'</td><td>'+fmt(sumComp)+'</td><td>-</td><td>'+fmt(sumCanc)+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(sumReal))+'</td></tr></tbody>';
-    document.getElementById('mrp-tests-tbl').innerHTML=h1;
-    
-    // Per-lab table
-    let h2='<thead><tr><th>Lab</th><th>Rank</th><th>Test / Package</th><th>Orders</th><th>Avg MRP</th><th>Booked '+String.fromCharCode(8377)+'</th><th>Completed</th><th>Comp %</th><th>Realized '+String.fromCharCode(8377)+'</th></tr></thead><tbody>';
-    topLabs.forEach(function(entry){
-      const labName=entry[0];
+    let h1=`<thead><tr><th>#</th><th>Test / Package</th><th>Orders</th><th>Labs</th><th>Avg MRP</th><th>Min</th><th>Max</th><th>Booked ${R}</th><th>Completed</th><th>Comp %</th><th>Cancelled</th><th>Realized ${R}</th></tr></thead><tbody>`;
+    top30.forEach((p,i)=>{const cls=p.comp_pct>=70?'bg':p.comp_pct>=50?'bb':'br';h1+=`<tr><td style="color:var(--t3)">${i+1}</td><td class="fw" style="max-width:260px;overflow:hidden;text-overflow:ellipsis" title="${escHtml(p.pkg)}">${escHtml(p.pkg)}</td><td>${fmt(p.count)}</td><td>${p.lab_count}</td><td>${R}${fmt(p.avg_mrp)}</td><td>${R}${fmt(p.min_mrp)}</td><td>${R}${fmt(p.max_mrp)}</td><td>${R}${fmt(Math.round(p.total_mrp))}</td><td>${fmt(p.completed)}</td><td><span class="badge ${cls}">${p.comp_pct}%</span></td><td>${fmt(p.cancelled)}</td><td>${R}${fmt(Math.round(p.realized))}</td></tr>`;});
+    document.getElementById('mrp-tests-tbl').innerHTML=h1+'</tbody>';
+    let h2=`<thead><tr><th>Lab</th><th>Rank</th><th>Test / Package</th><th>Orders</th><th>Avg MRP</th><th>Booked ${R}</th><th>Completed</th><th>Comp %</th><th>Realized ${R}</th></tr></thead><tbody>`;
+    labsEntries.forEach(labName=>{
       const tests=labTests[labName]||[];
-      const labTotal=tests.reduce((a,t)=>a+t.total_mrp,0);
-      const labReal=tests.reduce((a,t)=>a+t.realized,0);
-      if(tests.length===0){h2+='<tr><td class="fw">'+labName+'</td><td colspan="8" style="color:var(--t3);font-style:italic">No MRP data</td></tr>';return;}
-      tests.forEach(function(t,j){
+      if(!tests.length){h2+=`<tr><td class="fw">${escHtml(labName)}</td><td colspan="8" style="color:var(--t3);font-style:italic">No MRP data</td></tr>`;return;}
+      tests.forEach((t,j)=>{
         const cls=t.comp_pct>=70?'bg':t.comp_pct>=50?'bb':'br';
-        h2+='<tr'+(j===0?' style="border-top:2px solid var(--b2)"':'')+'>';
-        if(j===0){h2+='<td class="fw" rowspan="'+tests.length+'" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;vertical-align:top;background:var(--s2)" title="'+labName+'">'+labName+'<div style="font-size:10px;color:var(--t3);font-family:JetBrains Mono;margin-top:2px;font-weight:400">'+String.fromCharCode(8377)+fmt(Math.round(labReal))+' / '+String.fromCharCode(8377)+fmt(Math.round(labTotal))+'</div></td>';}
-        h2+='<td style="color:var(--t3)">'+(j+1)+'</td><td style="max-width:240px;overflow:hidden;text-overflow:ellipsis" title="'+t.pkg+'">'+t.pkg+'</td><td>'+fmt(t.count)+'</td><td>'+String.fromCharCode(8377)+fmt(t.avg_mrp)+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(t.total_mrp))+'</td><td>'+fmt(t.completed)+'</td><td><span class="badge '+cls+'">'+t.comp_pct+'%</span></td><td>'+String.fromCharCode(8377)+fmt(Math.round(t.realized))+'</td></tr>';
+        h2+=`<tr${j===0?' style="border-top:2px solid var(--b2)"':''}>`;
+        if(j===0)h2+=`<td class="fw" rowspan="${tests.length}" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;vertical-align:top;background:var(--s2)" title="${escHtml(labName)}">${escHtml(labName)}</td>`;
+        h2+=`<td style="color:var(--t3)">${j+1}</td><td>${escHtml(t.pkg)}</td><td>${fmt(t.count)}</td><td>${R}${fmt(t.avg_mrp)}</td><td>${R}${fmt(Math.round(t.total_mrp))}</td><td>${fmt(t.completed)}</td><td><span class="badge ${cls}">${t.comp_pct}%</span></td><td>${R}${fmt(Math.round(t.realized))}</td></tr>`;
       });
     });
-    h2+='</tbody>';
-    document.getElementById('mrp-perlab-tbl').innerHTML=h2;
-    
-    // Band table
-    let h3='<thead><tr><th>MRP Band</th><th>Orders</th><th>% Share</th><th>Completed</th><th>Comp %</th><th>Booked '+String.fromCharCode(8377)+'</th><th>Realized '+String.fromCharCode(8377)+'</th><th>Realization %</th></tr></thead><tbody>';
-    bandData.forEach(function(b){
-      const cls=b.comp_pct>=70?'bg':b.comp_pct>=50?'bb':'br';
-      h3+='<tr><td class="fw">'+b.l+'</td><td>'+fmt(b.count)+'</td><td>'+b.share+'%</td><td>'+fmt(b.completed)+'</td><td><span class="badge '+cls+'">'+b.comp_pct+'%</span></td><td>'+String.fromCharCode(8377)+fmt(Math.round(b.total_rev))+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(b.realized_rev))+'</td><td>'+(b.total_rev?r1(b.realized_rev/b.total_rev*100):0)+'%</td></tr>';
-    });
-    h3+='<tr style="background:var(--purple3);font-weight:700"><td class="fw">TOTAL</td><td>'+fmt(all.length)+'</td><td>100%</td><td>'+fmt(completedAll.length)+'</td><td><span class="badge bp">'+(all.length?r1(completedAll.length/all.length*100):0)+'%</span></td><td>'+String.fromCharCode(8377)+fmt(Math.round(totalBookedRev))+'</td><td>'+String.fromCharCode(8377)+fmt(Math.round(totalRealizedRev))+'</td><td>'+(totalBookedRev?r1(totalRealizedRev/totalBookedRev*100):0)+'%</td></tr></tbody>';
-    document.getElementById('mrp-band-tbl').innerHTML=h3;
+    document.getElementById('mrp-perlab-tbl').innerHTML=h2+'</tbody>';
+    let h3=`<thead><tr><th>MRP Band</th><th>Orders</th><th>% Share</th><th>Completed</th><th>Comp %</th><th>Booked ${R}</th><th>Realized ${R}</th><th>Realization %</th></tr></thead><tbody>`;
+    bandData.forEach(b=>{const cls=b.comp_pct>=70?'bg':b.comp_pct>=50?'bb':'br';h3+=`<tr><td class="fw">${b.l}</td><td>${fmt(b.count)}</td><td>${b.share}%</td><td>${fmt(b.completed)}</td><td><span class="badge ${cls}">${b.comp_pct}%</span></td><td>${R}${fmt(Math.round(b.total_rev))}</td><td>${R}${fmt(Math.round(b.realized_rev))}</td><td>${b.total_rev?r1(b.realized_rev/b.total_rev*100):0}%</td></tr>`;});
+    document.getElementById('mrp-band-tbl').innerHTML=h3+`<tr style="background:var(--purple3);font-weight:700"><td class="fw">TOTAL</td><td>${fmt(all.length)}</td><td>100%</td><td>${fmt(completedAll.length)}</td><td><span class="badge bp">${all.length?r1(completedAll.length/all.length*100):0}%</span></td><td>${R}${fmt(Math.round(totalBookedRev))}</td><td>${R}${fmt(Math.round(totalRealizedRev))}</td><td>${totalBookedRev?r1(totalRealizedRev/totalBookedRev*100):0}%</td></tr></tbody>`;
   },50);
 }
 
@@ -1072,15 +1237,26 @@ function dlExcel(type){
   const wb=XLSX.utils.book_new();
   const ahc=getAhc(),add=getAdd();
   const labMap={};
-  if(FL.length===0)Object.assign(labMap,D.labsMap);
-  else FL.forEach(n=>{if(D.labsMap[n])labMap[n]=D.labsMap[n];});
-  
+  if(FL.length===0){
+    const labNames=[...new Set([...ahc,...add].map(r=>r._lab))];
+    labNames.forEach(l=>{
+      const la=ahc.filter(r=>r._lab===l),ld=add.filter(r=>r._lab===l);
+      const b=la.length,c2=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld),acn=canc(ld);
+      labMap[l]={b,c:c2,cn,ab,ac,acn,comp:b?r1(c2/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,conf:la.filter(r=>r._st==='Confirmed').length,pc:la.filter(r=>r._st==='Partial Completed').length,total:b+ab,total_c:c2+ac};
+    });
+  } else {
+    FL.forEach(n=>{
+      const la=ahc.filter(r=>r._lab===n),ld=add.filter(r=>r._lab===n);
+      const b=la.length,c2=comp(la),cn=canc(la),ab=ld.length,ac=comp(ld),acn=canc(ld);
+      labMap[n]={b,c:c2,cn,ab,ac,acn,comp:b?r1(c2/b*100):0,canc:b?r1(cn/b*100):0,add_comp:ab?r1(ac/ab*100):0,conf:la.filter(r=>r._st==='Confirmed').length,pc:la.filter(r=>r._st==='Partial Completed').length,total:b+ab,total_c:c2+ac};
+    });
+  }
+  const dateInfo=DR_FROM||DR_TO?(` | Date range: ${DR_FROM||'start'} → ${DR_TO||'end'}`):'';
   if(type==='overview'||type==='all'){
-    const b=ahc.length,c=comp(ahc),cn=canc(ahc),ab=add.length,ac=comp(add),acn=canc(add);
-    const wsData=[['Lab Analytics — Summary'],['Generated',new Date().toLocaleString()],['Labs Filter',FL.length===0?'All Labs':FL.join(', ')],['Type',FT.toUpperCase()],['Date by',document.getElementById('gf-date').options[document.getElementById('gf-date').selectedIndex].text],[],
-      ['Metric','Value'],['Total Records',ahc.length+add.length],['AHC Booked',b],['AHC Completed',c],['AHC Comp %',(b?r1(c/b*100):0)+'%'],['AHC Cancelled',cn],['AHC Canc %',(b?r1(cn/b*100):0)+'%'],['Add-on Booked',ab],['Add-on Completed',ac],['Add-on Comp %',(ab?r1(ac/ab*100):0)+'%'],['Add-on Cancelled',acn],[],
-      ['Top Labs Performance'],
-      ['#','Lab Name','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Add-on Booked','Add-on Completed','Add-on Comp %','Combined Total'],
+    const b=ahc.length,c2=comp(ahc),cn=canc(ahc),ab=add.length,ac=comp(add),acn=canc(add);
+    const wsData=[['Upsell Performance Dashboard — Summary'],['Generated',new Date().toLocaleString()],['Labs Filter',FL.length===0?'All Labs':FL.join(', ')],['Type',FT.toUpperCase()],['Date by',document.getElementById('gf-date').options[document.getElementById('gf-date').selectedIndex].text+dateInfo],[],
+      ['Metric','Value'],['Total Records',ahc.length+add.length],['AHC Booked',b],['AHC Completed',c2],['AHC Comp %',(b?r1(c2/b*100):0)+'%'],['AHC Cancelled',cn],['AHC Canc %',(b?r1(cn/b*100):0)+'%'],['Add-on Booked',ab],['Add-on Completed',ac],['Add-on Comp %',(ab?r1(ac/ab*100):0)+'%'],['Add-on Cancelled',acn],[],
+      ['Top Labs Performance'],['#','Lab Name','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Add-on Booked','Add-on Completed','Add-on Comp %','Combined Total'],
       ...Object.entries(labMap).sort((a,z)=>(z[1].b+z[1].ab)-(a[1].b+a[1].ab)).slice(0,20).map(([n,l],i)=>[i+1,n,l.b,l.c,l.comp+'%',l.cn,l.canc+'%',l.ab,l.ac,l.add_comp+'%',l.total])];
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(wsData),'Summary');
   }
@@ -1097,28 +1273,18 @@ function dlExcel(type){
   }
   if(type==='location'||type==='all'){
     const states=locArr(ahc,add,'_state',50),cities=locArr(ahc,add,'_city',50);
-    const sRows=[['#','State','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Add-on Booked','Add-on Completed','Add-on Comp %'],...states.map((d,i)=>[i+1,d.name,d.b,d.c,d.comp+'%',d.cn,d.canc+'%',d.ab,d.ac,d.add_comp+'%'])];
-    const cRows=[['#','City','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Add-on Booked','Add-on Completed','Add-on Comp %'],...cities.map((d,i)=>[i+1,d.name,d.b,d.c,d.comp+'%',d.cn,d.canc+'%',d.ab,d.ac,d.add_comp+'%'])];
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sRows),'State Wise');
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(cRows),'City Wise');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['#','State','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Add-on Booked','Add-on Completed','Add-on Comp %'],...states.map((d,i)=>[i+1,d.name,d.b,d.c,d.comp+'%',d.cn,d.canc+'%',d.ab,d.ac,d.add_comp+'%'])]),'State Wise');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['#','City','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Add-on Booked','Add-on Completed','Add-on Comp %'],...cities.map((d,i)=>[i+1,d.name,d.b,d.c,d.comp+'%',d.cn,d.canc+'%',d.ab,d.ac,d.add_comp+'%'])]),'City Wise');
   }
   if(type==='age'||type==='all'){
     const age=ageArr(ahc,add),gen=genArr(ahc,add);
-    const aRows=[['Age Group','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','Add-on Booked','Add-on Completed','Add-on Comp %','Add-on Cancelled'],
-    ...age.map(a=>['Age '+a.l,a.b,a.c,a.comp+'%',a.cn,a.ab,a.ac,a.add_comp+'%',a.acn])];
-    const gRows=[['Gender','AHC Booked','AHC Completed','AHC Comp %','Add-on Booked','Add-on Completed'],
-    ...gen.map(g=>[g.g,g.b,g.c,g.comp+'%',g.ab,g.ac])];
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aRows),'Age Group');
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(gRows),'Gender');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Age Group','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','Add-on Booked','Add-on Completed','Add-on Comp %','Add-on Cancelled'],...age.map(a=>['Age '+a.l,a.b,a.c,a.comp+'%',a.cn,a.ab,a.ac,a.add_comp+'%',a.acn])]),'Age Group');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Gender','AHC Booked','AHC Completed','AHC Comp %','Add-on Booked','Add-on Completed'],...gen.map(g=>[g.g,g.b,g.c,g.comp+'%',g.ab,g.ac])]),'Gender');
   }
   if(type==='cancel'||type==='all'){
     const cAll=cancArr(ahc,add);
-    const cRows=[['Cancellation Reason','AHC Count','Add-on Count','Combined Total'],
-    ...cAll.map(d=>[d.r,d.ahc,d.add,d.total])];
-    const dRows=[['Day','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %'],
-    ...dowArr(ahc).map(d=>[d.d,d.b,d.c,d.comp+'%',d.cn,(d.b?r1(d.cn/d.b*100):0)+'%'])];
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(cRows),'Cancellation Reasons');
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(dRows),'Day of Week');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Cancellation Reason','AHC Count','Add-on Count','Combined Total'],...cAll.map(d=>[d.r,d.ahc,d.add,d.total])]),'Cancellation Reasons');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Day','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %'],...dowArr(ahc).map(d=>[d.d,d.b,d.c,d.comp+'%',d.cn,(d.b?r1(d.cn/d.b*100):0)+'%'])]),'Day of Week');
   }
   if(type==='mrp'||type==='all'){
     const showA=FT==='ahc'||FT==='both',showD=FT==='add'||FT==='both';
@@ -1126,34 +1292,9 @@ function dlExcel(type){
     const pm={};
     allRecs.forEach(r=>{const k=r._pkg;if(!pm[k])pm[k]={pkg:k,count:0,total:0,comp:0,canc:0,realized:0,labs:new Set()};pm[k].count++;pm[k].total+=r._mrp;pm[k].labs.add(r._lab);if(r._st==='Completed'){pm[k].comp++;pm[k].realized+=r._mrp;}if(r._st==='Cancelled')pm[k].canc++;});
     const pkgsList=Object.values(pm).map(p=>({...p,avg:r1(p.total/p.count),comp_pct:r1(p.comp/p.count*100),labs:p.labs.size})).sort((a,z)=>z.total-a.total);
-    const tRows=[['#','Test / Package','Orders','Labs Offering','Avg MRP (₹)','Total Booked (₹)','Completed','Comp %','Cancelled','Realized Revenue (₹)'],
-    ...pkgsList.map((p,i)=>[i+1,p.pkg,p.count,p.labs,p.avg,Math.round(p.total),p.comp,p.comp_pct+'%',p.canc,Math.round(p.realized)])];
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(tRows),'Tests Analysis');
-    
-    // Per-lab top tests
-    const labsE=Object.entries(D.labsMap).filter(([n,l])=>(l.b>0||l.ab>0)&&(FL.length===0||FL.includes(n))).sort((a,z)=>(z[1].b+z[1].ab)-(a[1].b+a[1].ab)).slice(0,30);
-    const plRows=[['Lab','Rank','Test / Package','Orders','Avg MRP (₹)','Total Booked (₹)','Completed','Comp %','Realized (₹)']];
-    labsE.forEach(([labName])=>{
-      const labR=allRecs.filter(r=>r._lab===labName);
-      const lp={};
-      labR.forEach(r=>{if(!lp[r._pkg])lp[r._pkg]={pkg:r._pkg,count:0,total:0,comp:0,realized:0};lp[r._pkg].count++;lp[r._pkg].total+=r._mrp;if(r._st==='Completed'){lp[r._pkg].comp++;lp[r._pkg].realized+=r._mrp;}});
-      const tests=Object.values(lp).sort((a,z)=>z.count-a.count).slice(0,5);
-      tests.forEach((t,j)=>{plRows.push([labName,j+1,t.pkg,t.count,r1(t.total/t.count),Math.round(t.total),t.comp,r1(t.comp/t.count*100)+'%',Math.round(t.realized)]);});
-    });
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(plRows),'Top Tests Per Lab');
-    
-    // MRP band
-    const bds=[[0,0,'Free / ₹0'],[1,300,'₹1-300'],[301,550,'₹301-550'],[551,1000,'₹551-1000'],[1001,2000,'₹1001-2000'],[2001,5000,'₹2001-5000'],[5001,99999,'₹5000+']];
-    const bRows=[['MRP Band','Orders','% Share','Completed','Comp %','Total Booked (₹)','Realized (₹)','Realization %']];
-    bds.forEach(([mn,mx,l])=>{
-      const recs=allRecs.filter(r=>r._mrp>=mn&&r._mrp<=mx);
-      const cnt=recs.length,co=recs.filter(r=>r._st==='Completed').length;
-      const tot=recs.reduce((a,r)=>a+r._mrp,0),rea=recs.filter(r=>r._st==='Completed').reduce((a,r)=>a+r._mrp,0);
-      bRows.push([l,cnt,r1(cnt/Math.max(1,allRecs.length)*100)+'%',co,cnt?r1(co/cnt*100)+'%':'0%',Math.round(tot),Math.round(rea),tot?r1(rea/tot*100)+'%':'0%']);
-    });
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(bRows),'MRP Bands');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['#','Test / Package','Orders','Labs Offering','Avg MRP (₹)','Total Booked (₹)','Completed','Comp %','Cancelled','Realized Revenue (₹)'],...pkgsList.map((p,i)=>[i+1,p.pkg,p.count,p.labs,p.avg,Math.round(p.total),p.comp,p.comp_pct+'%',p.canc,Math.round(p.realized)])]),'Tests Analysis');
   }
-  const fname='HealthAin_'+(type==='all'?'Full_Report':type.charAt(0).toUpperCase()+type.slice(1))+'_'+new Date().toISOString().slice(0,10)+'.xlsx';
+  const fname='Upsell_Performance_'+(type==='all'?'Full_Report':type.charAt(0).toUpperCase()+type.slice(1))+'_'+new Date().toISOString().slice(0,10)+'.xlsx';
   XLSX.writeFile(wb,fname);
 }
 </script>
