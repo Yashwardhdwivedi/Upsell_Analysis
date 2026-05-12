@@ -73,7 +73,7 @@
     <div class="gf"><span class="gfl">Date</span><select id="gf-dt" onchange="apply()"><option value="od">Order Date</option><option value="pu">Pickup Date</option><option value="ap">Appt Date</option></select></div>
     <div class="gf"><span class="gfl">From</span><input type="date" id="gf-from" onchange="apply()"></div>
     <div class="gf"><span class="gfl">To</span><input type="date" id="gf-to" onchange="apply()"></div>
-    <button class="btn-dl" onclick="toggleDl(event)">⬇ Excel<div class="dl-m" id="dl-m" onclick="event.stopPropagation()"><div class="dl-m-h">Download</div><div class="dl-o" onclick="dlX('overview')">📊 Summary</div><div class="dl-o" onclick="dlX('labs')">🏥 All Labs</div><div class="dl-o" onclick="dlX('dod')">📅 Day on Day</div><div class="dl-o" onclick="dlX('location')">📍 Location</div><div class="dl-o" onclick="dlX('age')">👥 Age & Gender</div><div class="dl-o" onclick="dlX('cancel')">❌ Cancellations</div><div class="dl-o" onclick="dlX('mrp')">💰 MRP & Tests</div><div class="dl-o" onclick="dlX('all')" style="background:var(--purple3);color:var(--purple);font-weight:700">⬇ Full Report</div></div></button>
+    <button class="btn-dl" onclick="toggleDl(event)">⬇ Excel<div class="dl-m" id="dl-m" onclick="event.stopPropagation()"><div class="dl-m-h">Download</div><div class="dl-o" onclick="dlX('overview')">📊 Summary</div><div class="dl-o" onclick="dlX('labs')">🏥 All Labs</div><div class="dl-o" onclick="dlX('dod')">📅 Day on Day</div><div class="dl-o" onclick="dlX('location')">📍 Location</div><div class="dl-o" onclick="dlX('age')">👥 Age & Gender</div><div class="dl-o" onclick="dlX('cancel')">❌ Cancellations</div><div class="dl-o" onclick="dlX('mrp')">💰 MRP & Tests</div><div class="dl-o" onclick="dlX('pricing')">📊 Pricing Tiers</div><div class="dl-o" onclick="dlX('all')" style="background:var(--purple3);color:var(--purple);font-weight:700">⬇ Full Report</div></div></button>
     <button class="btn-n" onclick="resetApp()">↩ New</button>
   </header>
   <div class="body">
@@ -88,6 +88,7 @@
       <div class="sb-i" id="nav-age" onclick="nav('age',this)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Age & Gender</div>
       <div class="sb-i" id="nav-cancel" onclick="nav('cancel',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Cancellations</div>
       <div class="sb-i" id="nav-mrp" onclick="nav('mrp',this)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>MRP & Tests</div>
+      <div class="sb-i" id="nav-pricing" onclick="nav('pricing',this)"><svg viewBox="0 0 24 24"><path d="M2 20h20M6 20V10M10 20V4M14 20V8M18 20V14"/></svg>Pricing Tiers</div>
       <div class="sb-s">Visuals</div>
       <div class="sb-i" id="nav-charts" onclick="nav('charts',this)"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Visual Charts</div>
     </nav>
@@ -240,7 +241,7 @@ function launch(){
 }
 
 /* === NAV === */
-function nav(page,el){document.querySelectorAll('.sb-i').forEach(function(n){n.classList.remove('on')});if(el)el.classList.add('on');PAGE=page;killC();document.getElementById('main').innerHTML='';var P={overview:pgOv,dod:pgDod,labs:pgLabs,location:pgLoc,age:pgAge,cancel:pgCancel,mrp:pgMrp,charts:pgCharts};if(P[page])P[page]();}
+function nav(page,el){document.querySelectorAll('.sb-i').forEach(function(n){n.classList.remove('on')});if(el)el.classList.add('on');PAGE=page;killC();document.getElementById('main').innerHTML='';var P={overview:pgOv,dod:pgDod,labs:pgLabs,location:pgLoc,age:pgAge,cancel:pgCancel,mrp:pgMrp,pricing:pgPricing,charts:pgCharts};if(P[page])P[page]();}
 function killC(){for(var k in charts){try{charts[k].destroy()}catch(e){}}charts={};}
 function mkC(id,cfg){var el=document.getElementById(id);if(!el)return;if(charts[id])try{charts[id].destroy()}catch(e){}charts[id]=new Chart(el,cfg);}
 var co=function(ex){return Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b83b8',font:{size:10,family:'JetBrains Mono'}},grid:{color:'#f0eefb'}},y:{ticks:{color:'#8b83b8',font:{size:10,family:'JetBrains Mono'}},grid:{color:'#f0eefb'}}}},ex||{});};
@@ -442,6 +443,116 @@ function pgMrp(){
     bd.forEach(function(b){h3+='<tr><td class="fw">'+b.l+'</td><td>'+fmt(b.n)+'</td><td>'+b.share+'%</td><td>'+fmt(b.comp)+'</td><td><span class="badge '+(b.cp>=70?'bg':b.cp>=50?'bb':'br')+'">'+b.cp+'%</span></td><td>'+R+fmt(Math.round(b.tot))+'</td><td>'+R+fmt(Math.round(b.real))+'</td><td>'+(b.tot?r1(b.real/b.tot*100):0)+'%</td></tr>';});
     h3+='<tr style="background:var(--purple3);font-weight:700"><td class="fw">TOTAL</td><td>'+fmt(all.length)+'</td><td>100%</td><td>'+fmt(compCnt)+'</td><td><span class="badge bp">'+(all.length?r1(compCnt/all.length*100):0)+'%</span></td><td>'+R+fmt(Math.round(totBook))+'</td><td>'+R+fmt(Math.round(totReal))+'</td><td>'+(totBook?r1(totReal/totBook*100):0)+'%</td></tr></tbody>';
     document.getElementById('mrp-t3').innerHTML=h3;
+  },30);
+}
+
+/* === PRICING TIERS PAGE === */
+function pgPricing(){
+  var F=getFiltered(),all=F.add.slice();
+  if(all.length===0){all=F.ahc.concat(F.add);}
+  all=all.filter(function(r){return r._mrp>0&&r._pkg!=='Unknown'});
+  if(all.length===0){document.getElementById('main').innerHTML=renderSel()+'<div class="card" style="text-align:center;padding:3rem;color:var(--t3)"><div style="font-size:42px;margin-bottom:1rem">📊</div><div>No pricing data for current selection</div></div>';return;}
+  
+  /* Build Healthians benchmark: median MRP per test */
+  var hTests={},allTests={},i,r;
+  for(i=0;i<all.length;i++){
+    r=all[i];var pkg=r._pkg,lab=r._lab;
+    if(!allTests[pkg])allTests[pkg]={};
+    if(!allTests[pkg][lab])allTests[pkg][lab]=[];
+    allTests[pkg][lab].push(r._mrp);
+    if(lab==='Healthians'){
+      if(!hTests[pkg])hTests[pkg]=[];
+      hTests[pkg].push(r._mrp);
+    }
+  }
+  /* Healthians medians for tests with enough volume */
+  var hMedians={},hSorted=[];
+  for(var pkg in hTests){
+    var arr=hTests[pkg].slice().sort(function(a,b){return a-b});
+    var mid=Math.floor(arr.length/2);
+    var med=arr.length%2?arr[mid]:(arr[mid-1]+arr[mid])/2;
+    hMedians[pkg]={med:Math.round(med),vol:arr.length,avg:Math.round(arr.reduce(function(a,v){return a+v},0)/arr.length),min:arr[0],max:arr[arr.length-1]};
+    hSorted.push({pkg:pkg,med:Math.round(med),vol:arr.length});
+  }
+  hSorted.sort(function(a,b){return b.vol-a.vol});
+  var topTests=hSorted.slice(0,20);
+  
+  /* Get all non-Healthians labs that have these tests */
+  var labData={};
+  for(i=0;i<topTests.length;i++){
+    var pkg=topTests[i].pkg,hMed=topTests[i].med;
+    var labsForTest=allTests[pkg]||{};
+    for(var lab in labsForTest){
+      if(lab==='Healthians')continue;
+      if(!labData[lab])labData[lab]={tests:{},budget:0,match:0,premium:0,totalTests:0};
+      var labArr=labsForTest[lab].slice().sort(function(a,b){return a-b});
+      var lMid=Math.floor(labArr.length/2);
+      var lMed=labArr.length%2?labArr[lMid]:(labArr[lMid-1]+labArr[lMid])/2;
+      var ratio=hMed>0?Math.round(lMed/hMed*100):0;
+      var tier=ratio<80?'Budget':ratio<=120?'Match':'Premium';
+      labData[lab].tests[pkg]={med:Math.round(lMed),vol:labArr.length,ratio:ratio,tier:tier,min:labArr[0],max:labArr[labArr.length-1]};
+      labData[lab][tier.toLowerCase()]++;
+      labData[lab].totalTests++;
+    }
+  }
+  /* Sort labs by total add-on volume */
+  var labEntries=[];for(var lab in labData){var ld=labData[lab];var tv=0;for(var t in ld.tests)tv+=ld.tests[t].vol;ld.vol=tv;if(ld.totalTests>=2)labEntries.push([lab,ld]);}
+  labEntries.sort(function(a,b){return b[1].vol-a[1].vol});
+  var topLabs=labEntries.slice(0,15);
+  
+  /* KPIs */
+  var totalBenchTests=topTests.length;
+  var avgPrem=0,avgBudg=0,avgMatch=0,cnt=0;
+  topLabs.forEach(function(e){avgPrem+=e[1].premium;avgBudg+=e[1].budget;avgMatch+=e[1].match;cnt++;});
+  if(cnt){avgPrem=r1(avgPrem/cnt);avgBudg=r1(avgBudg/cnt);avgMatch=r1(avgMatch/cnt);}
+  
+  document.getElementById('main').innerHTML=renderSel()+
+  '<div class="kg"><div class="kc cp"><div class="kl">Benchmark Tests</div><div class="kv">'+totalBenchTests+'</div><div class="ks">Healthians median MRP</div></div><div class="kc cg"><div class="kl">Labs Compared</div><div class="kv">'+topLabs.length+'</div><div class="ks">≥2 matching tests</div></div><div class="kc cb"><div class="kl">Avg Budget Tier</div><div class="kv">'+avgBudg+'</div><div class="ks">&lt;80% of benchmark</div></div><div class="kc ca"><div class="kl">Avg Match Tier</div><div class="kv">'+avgMatch+'</div><div class="ks">80-120%</div></div><div class="kc cr"><div class="kl">Avg Premium Tier</div><div class="kv">'+avgPrem+'</div><div class="ks">&gt;120% of benchmark</div></div></div>'+
+  '<div class="sec-t">Healthians Benchmark Pricing (Top '+topTests.length+' Add-on Tests)</div>'+
+  '<div class="card" style="margin-bottom:.75rem"><div class="tw"><table id="pt-bench"></table></div></div>'+
+  '<div class="sec-t">Lab Pricing Tier Summary</div>'+
+  '<div class="g2"><div class="card"><div class="ct">Tier Distribution by Lab</div><div class="leg"><span class="li"><span class="lsq" style="background:#00b894"></span>Budget (&lt;80%)</span><span class="li"><span class="lsq" style="background:#0984e3"></span>Match (80-120%)</span><span class="li"><span class="lsq" style="background:#e17055"></span>Premium (&gt;120%)</span></div><div class="cw" style="height:'+Math.max(320,topLabs.length*28+60)+'px"><canvas id="pt-ch1"></canvas></div></div>'+
+  '<div class="card"><div class="ct">Lab Tier Summary</div><div class="tw" style="max-height:'+Math.max(320,topLabs.length*28+60)+'px"><table id="pt-sum"></table></div></div></div>'+
+  '<div class="sec-t">Detailed Lab vs Healthians Comparison</div>'+
+  '<div class="card"><div class="tw" style="max-height:600px"><table id="pt-det"></table></div></div>';
+  
+  setTimeout(function(){
+    /* Benchmark table */
+    var h='<thead><tr><th>#</th><th>Test / Package</th><th>Volume</th><th>Median MRP</th><th>Avg MRP</th><th>Min</th><th>Max</th><th>Labs Offering</th></tr></thead><tbody>';
+    topTests.forEach(function(t,i){
+      var info=hMedians[t.pkg],labCount=Object.keys(allTests[t.pkg]||{}).length-1;
+      h+='<tr><td style="color:var(--t3)">'+(i+1)+'</td><td class="fw" style="max-width:250px;overflow:hidden;text-overflow:ellipsis" title="'+t.pkg+'">'+t.pkg+'</td><td>'+fmt(info.vol)+'</td><td style="font-weight:700;color:var(--purple)">'+R+fmt(info.med)+'</td><td>'+R+fmt(info.avg)+'</td><td>'+R+fmt(info.min)+'</td><td>'+R+fmt(info.max)+'</td><td>'+labCount+'</td></tr>';
+    });
+    h+='</tbody>';document.getElementById('pt-bench').innerHTML=h;
+    
+    /* Stacked bar chart */
+    mkC('pt-ch1',{type:'bar',data:{labels:topLabs.map(function(e){return e[0].length>20?e[0].substring(0,20)+'…':e[0]}),datasets:[{label:'Budget',data:topLabs.map(function(e){return e[1].budget}),backgroundColor:'#00b894bb',borderRadius:2},{label:'Match',data:topLabs.map(function(e){return e[1].match}),backgroundColor:'#0984e3bb',borderRadius:2},{label:'Premium',data:topLabs.map(function(e){return e[1].premium}),backgroundColor:'#e17055bb',borderRadius:2}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{stacked:true,ticks:{color:'#8b83b8',font:{size:10},stepSize:1},grid:{color:'#f0eefb'}},y:{stacked:true,ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}}});
+    
+    /* Summary table */
+    var h2='<thead><tr><th>#</th><th>Lab</th><th>Vol</th><th>Tests</th><th style="color:#00b894">Budget</th><th style="color:#0984e3">Match</th><th style="color:#e17055">Premium</th><th>Profile</th></tr></thead><tbody>';
+    topLabs.forEach(function(e,i){
+      var ld=e[1],profile=ld.premium>ld.budget&&ld.premium>ld.match?'Premium':ld.budget>ld.match?'Budget':'Competitive';
+      var pBadge=profile==='Premium'?'br':profile==='Budget'?'bg':'bb';
+      h2+='<tr><td style="color:var(--t3)">'+(i+1)+'</td><td class="fw" style="max-width:180px;overflow:hidden;text-overflow:ellipsis" title="'+e[0]+'">'+e[0]+'</td><td>'+fmt(ld.vol)+'</td><td>'+ld.totalTests+'</td><td style="color:#00b894;font-weight:700">'+ld.budget+'</td><td style="color:#0984e3;font-weight:700">'+ld.match+'</td><td style="color:#e17055;font-weight:700">'+ld.premium+'</td><td><span class="badge '+pBadge+'">'+profile+'</span></td></tr>';
+    });
+    h2+='</tbody>';document.getElementById('pt-sum').innerHTML=h2;
+    
+    /* Detailed comparison table */
+    var h3='<thead><tr><th>Lab</th><th>Test</th><th>Lab Vol</th><th>Lab Median</th><th>Healthians Med</th><th>Ratio</th><th>Tier</th></tr></thead><tbody>';
+    topLabs.forEach(function(e){
+      var lab=e[0],ld=e[1],first=true;
+      var testArr=[];for(var t in ld.tests)testArr.push([t,ld.tests[t]]);
+      testArr.sort(function(a,b){return b[1].vol-a[1].vol});
+      testArr.forEach(function(ta){
+        var t=ta[1],hm=hMedians[ta[0]];
+        var tierColor=t.tier==='Budget'?'bg':t.tier==='Match'?'bb':'br';
+        var ratioColor=t.ratio<80?'color:#00b894':t.ratio<=120?'color:#0984e3':'color:#e17055';
+        h3+='<tr'+(first?' style="border-top:2px solid var(--b2)"':'')+'>';
+        if(first){h3+='<td class="fw" rowspan="'+testArr.length+'" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;vertical-align:top;background:var(--s2)" title="'+lab+'">'+lab+'</td>';first=false;}
+        h3+='<td style="max-width:200px;overflow:hidden;text-overflow:ellipsis" title="'+ta[0]+'">'+ta[0]+'</td><td>'+fmt(t.vol)+'</td><td style="font-weight:600">'+R+fmt(t.med)+'</td><td style="color:var(--purple)">'+R+fmt(hm.med)+'</td><td style="font-weight:700;'+ratioColor+'">'+t.ratio+'%</td><td><span class="badge '+tierColor+'">'+t.tier+'</span></td></tr>';
+      });
+    });
+    h3+='</tbody>';document.getElementById('pt-det').innerHTML=h3;
   },30);
 }
 
