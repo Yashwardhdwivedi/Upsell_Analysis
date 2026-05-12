@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>HealthAin Lab Analytics</title>
+<title>Upsell Performance</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -192,7 +192,7 @@ td.fw{color:var(--t1);font-weight:600}
   <div class="drop" id="drop">
     <div class="drop-ico"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div>
     <p>Drop CSV file here, or click to browse</p>
-    <small>Supports HealthAin export format</small>
+    <small>Supports export format</small>
     <input type="file" id="fin" accept=".csv">
   </div>
   <p class="up-note">Expected columns: Order Date · Appointment Date · Order Picked Up Date · Partner Name · Booking Type · Status · City · State · Patient Age · Gender · Cancellation Reason</p>
@@ -1077,7 +1077,7 @@ function dlExcel(type){
   
   if(type==='overview'||type==='all'){
     const b=ahc.length,c=comp(ahc),cn=canc(ahc),ab=add.length,ac=comp(add),acn=canc(add);
-    const wsData=[['HealthAin Lab Analytics — Summary'],['Generated',new Date().toLocaleString()],['Labs Filter',FL.length===0?'All Labs':FL.join(', ')],['Type',FT.toUpperCase()],['Date by',document.getElementById('gf-date').options[document.getElementById('gf-date').selectedIndex].text],[],
+    const wsData=[['Lab Analytics — Summary'],['Generated',new Date().toLocaleString()],['Labs Filter',FL.length===0?'All Labs':FL.join(', ')],['Type',FT.toUpperCase()],['Date by',document.getElementById('gf-date').options[document.getElementById('gf-date').selectedIndex].text],[],
       ['Metric','Value'],['Total Records',ahc.length+add.length],['AHC Booked',b],['AHC Completed',c],['AHC Comp %',(b?r1(c/b*100):0)+'%'],['AHC Cancelled',cn],['AHC Canc %',(b?r1(cn/b*100):0)+'%'],['Add-on Booked',ab],['Add-on Completed',ac],['Add-on Comp %',(ab?r1(ac/ab*100):0)+'%'],['Add-on Cancelled',acn],[],
       ['Top Labs Performance'],
       ['#','Lab Name','AHC Booked','AHC Completed','AHC Comp %','AHC Cancelled','AHC Canc %','Add-on Booked','Add-on Completed','Add-on Comp %','Combined Total'],
