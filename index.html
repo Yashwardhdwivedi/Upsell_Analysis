@@ -17,22 +17,22 @@
 .drop{width:100%;max-width:520px;border:2px dashed var(--b2);border-radius:16px;padding:2.5rem 2rem;text-align:center;cursor:pointer;transition:.2s;background:#fff;position:relative;box-shadow:0 4px 24px rgba(108,92,231,.06)}.drop:hover,.drop.on{border-color:var(--purple);background:#faf9ff}.drop-ico{width:52px;height:52px;background:var(--purple3);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}.drop-ico svg{width:26px;height:26px;fill:none;stroke:var(--purple);stroke-width:2}.drop p{color:var(--t2);font-size:14px;margin-bottom:.3rem;font-weight:500}.drop small{font-size:12px;color:var(--t3)}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .up-note{margin-top:1.25rem;font-size:11px;color:var(--t4);max-width:480px;text-align:center;line-height:1.7}#up-err{color:var(--red);font-size:13px;margin-top:1rem;display:none}
 #app{display:none;height:100vh;flex-direction:column}
-.topbar{height:54px;background:#fff;border-bottom:1px solid var(--b1);display:flex;align-items:center;padding:0 1rem;gap:8px;flex-shrink:0;box-shadow:0 1px 4px rgba(108,92,231,.07);z-index:200;overflow-x:auto}
+.topbar{height:54px;background:#fff;border-bottom:1px solid var(--b1);display:flex;align-items:center;padding:0 1rem;gap:8px;flex-shrink:0;box-shadow:0 1px 4px rgba(108,92,231,.07);z-index:200;overflow:visible}
 .brand{display:flex;align-items:center;gap:8px;flex-shrink:0}.brand-m{width:28px;height:28px;background:var(--purple);border-radius:6px;display:flex;align-items:center;justify-content:center}.brand-m svg{width:14px;height:14px;fill:#fff}.brand-n{font-size:13px;font-weight:700;white-space:nowrap}.brand-n span{color:var(--purple)}
 .top-meta{flex:1;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:40px}
 .gf{display:flex;align-items:center;gap:4px;flex-shrink:0}.gfl{font-size:9px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
 .gf select,.gf input[type=date]{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:4px 6px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;outline:none}.gf select:focus,.gf input[type=date]:focus{border-color:var(--purple)}
 .lab-pk{position:relative}.lab-trig{background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:var(--r2);padding:4px 8px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px;min-width:120px;justify-content:space-between;white-space:nowrap}.lab-trig:hover{border-color:var(--purple)}.lab-trig svg{width:10px;height:10px;fill:var(--t3)}
-.lab-dd{position:absolute;top:calc(100% + 4px);right:0;background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:320px;max-width:400px;max-height:450px;display:none;flex-direction:column;z-index:300}.lab-dd.on{display:flex}
+.lab-dd{position:fixed;background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:320px;max-width:400px;max-height:450px;display:none;flex-direction:column;z-index:9999}.lab-dd.on{display:flex}
 .lab-dd-h{padding:8px 10px;border-bottom:1px solid var(--b1);display:flex;gap:4px;align-items:center}
 .lab-dd-h input{flex:1;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);padding:4px 8px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;outline:none}.lab-dd-h input:focus{border-color:var(--purple)}
 .lab-dd-b{padding:3px 8px;font-size:10px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);cursor:pointer;color:var(--t2);font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap}.lab-dd-b:hover{background:var(--purple3);color:var(--purple)}
 .lab-dd-l{flex:1;overflow-y:auto;padding:4px 0}
-.lab-r{display:flex;align-items:center;gap:7px;padding:5px 10px;cursor:pointer;font-size:12px;color:var(--t1)}.lab-r:hover{background:var(--s3)}.lab-r input[type=checkbox]{accent-color:var(--purple);cursor:pointer;width:14px;height:14px;flex-shrink:0;pointer-events:none}.lab-r span.ln{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lab-r .lc{font-size:10px;color:var(--t3);flex-shrink:0}
+.lab-r{display:flex;align-items:center;gap:7px;padding:5px 10px;cursor:pointer;font-size:12px;color:var(--t1);user-select:none;-webkit-user-select:none}.lab-r:hover{background:var(--s3)}.lab-r input[type=checkbox]{accent-color:var(--purple);width:14px;height:14px;flex-shrink:0;pointer-events:none}.lab-r span.ln{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}.lab-r .lc{font-size:10px;color:var(--t3);flex-shrink:0;pointer-events:none}
 .lab-dd-f{padding:6px 10px;border-top:1px solid var(--b1);display:flex;gap:6px}.lab-dd-f button{flex:1;padding:5px;font-size:12px;border-radius:var(--r2);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;border:1px solid var(--b1);background:#fff;color:var(--t2)}.lab-dd-f button.pr{background:var(--purple);color:#fff;border-color:var(--purple)}
 .tp{display:flex;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);padding:2px}.tp-b{padding:3px 9px;font-size:10px;border:none;background:transparent;color:var(--t2);border-radius:3px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600}.tp-b.on{background:var(--purple);color:#fff}
 .btn-dl{padding:5px 10px;background:var(--purple);color:#fff;border:none;border-radius:var(--r2);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;display:flex;align-items:center;gap:4px;flex-shrink:0;position:relative;white-space:nowrap}.btn-dl:hover{background:var(--purple4)}
-.dl-m{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:210px;z-index:300;display:none;overflow:hidden}.dl-m.on{display:block}.dl-m-h{padding:7px 12px;font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--b1)}.dl-o{padding:8px 12px;font-size:12px;color:var(--t1);cursor:pointer;border-bottom:1px solid var(--b1);font-weight:500}.dl-o:last-child{border-bottom:none}.dl-o:hover{background:var(--s3);color:var(--purple)}
+.dl-m{position:fixed;background:#fff;border:1px solid var(--b1);border-radius:var(--r);box-shadow:0 8px 32px rgba(108,92,231,.18);min-width:210px;z-index:9999;display:none;overflow:hidden}.dl-m.on{display:block}.dl-m-h{padding:7px 12px;font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--b1)}.dl-o{padding:8px 12px;font-size:12px;color:var(--t1);cursor:pointer;border-bottom:1px solid var(--b1);font-weight:500}.dl-o:last-child{border-bottom:none}.dl-o:hover{background:var(--s3);color:var(--purple)}
 .btn-n{padding:4px 10px;background:transparent;border:1px solid var(--b1);color:var(--t2);border-radius:var(--r2);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;flex-shrink:0;white-space:nowrap}.btn-n:hover{border-color:var(--purple);color:var(--purple)}
 .body{display:flex;flex:1;overflow:hidden}
 .sb{width:180px;flex-shrink:0;background:#fff;border-right:1px solid var(--b1);overflow-y:auto;padding:.5rem 0}
@@ -68,7 +68,7 @@
   <header class="topbar">
     <div class="brand"><div class="brand-m"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div class="brand-n">Upsell <span>Performance</span></div></div>
     <div class="top-meta" id="tmeta">—</div>
-    <div class="gf"><span class="gfl">Labs</span><div class="lab-pk"><button class="lab-trig" onclick="toggleLabDD(event)"><span id="lab-tl">All Labs</span><svg viewBox="0 0 12 12"><path d="M6 9L1 3h10z"/></svg></button><div class="lab-dd" id="lab-dd"><div class="lab-dd-h"><input type="text" id="lab-q" placeholder="Search labs..." oninput="renderLL()"><button class="lab-dd-b" onclick="labAll()">All</button><button class="lab-dd-b" onclick="labNone()">None</button></div><div class="lab-dd-l" id="lab-list"></div><div class="lab-dd-f"><button onclick="closeLabDD()">Cancel</button><button class="pr" onclick="applyLabs()">Apply</button></div></div></div></div>
+    <div class="gf"><span class="gfl">Labs</span><div class="lab-pk"><button class="lab-trig" onclick="toggleLabDD(event)"><span id="lab-tl">All Labs</span><svg viewBox="0 0 12 12"><path d="M6 9L1 3h10z"/></svg></button><div class="lab-dd" id="lab-dd" onclick="event.stopPropagation()"><div class="lab-dd-h"><input type="text" id="lab-q" placeholder="Search labs..." oninput="renderLL()"><button class="lab-dd-b" onclick="event.stopPropagation();labAll()">All</button><button class="lab-dd-b" onclick="event.stopPropagation();labNone()">None</button></div><div class="lab-dd-l" id="lab-list"></div><div class="lab-dd-f"><button onclick="event.stopPropagation();closeLabDD()">Cancel</button><button class="pr" onclick="event.stopPropagation();applyLabs()">Apply</button></div></div></div></div>
     <div class="gf"><span class="gfl">Type</span><div class="tp"><button class="tp-b on" id="tp-ahc" onclick="setTp('ahc')">AHC</button><button class="tp-b" id="tp-add" onclick="setTp('add')">Add-on</button><button class="tp-b" id="tp-both" onclick="setTp('both')">Both</button></div></div>
     <div class="gf"><span class="gfl">Date</span><select id="gf-dt" onchange="apply()"><option value="od">Order Date</option><option value="pu">Pickup Date</option><option value="ap">Appt Date</option></select></div>
     <div class="gf"><span class="gfl">From</span><input type="date" id="gf-from" onchange="apply()"></div>
@@ -110,12 +110,17 @@ drop.addEventListener('dragover',function(e){e.preventDefault();drop.classList.a
 drop.addEventListener('dragleave',function(){drop.classList.remove('on')});
 drop.addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('on');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
 fin.addEventListener('change',function(e){if(e.target.files[0])load(e.target.files[0])});
-document.addEventListener('click',function(e){if(!e.target.closest('.lab-pk'))closeLabDD();if(!e.target.closest('.btn-dl'))document.getElementById('dl-m').classList.remove('on');});
+document.addEventListener('click',function(e){
+  var labPk=e.target.closest('.lab-pk');
+  var labDD=document.getElementById('lab-dd');
+  if(!labPk&&labDD)labDD.classList.remove('on');
+  if(!e.target.closest('.btn-dl'))document.getElementById('dl-m').classList.remove('on');
+});
 
 function load(f){drop.querySelector('p').textContent='Processing '+f.name+'...';Papa.parse(f,{header:true,skipEmptyLines:true,complete:function(r){RAW=r.data;try{process();launch()}catch(e){showErr('Error: '+e.message)}},error:function(e){showErr(e.message)}});}
 function showErr(m){var el=document.getElementById('up-err');el.textContent=m;el.style.display='block';drop.querySelector('p').textContent='Drop CSV file here, or click to browse';}
 function resetApp(){RAW=[];IDX={};killC();document.getElementById('up').style.display='flex';document.getElementById('app').style.display='none';fin.value='';FL=[];FT='ahc';FD='od';DF='';DT='';}
-function toggleDl(e){e.stopPropagation();document.getElementById('dl-m').classList.toggle('on');}
+function toggleDl(e){e.stopPropagation();var dm=document.getElementById('dl-m');dm.classList.toggle('on');if(dm.classList.contains('on')){var rect=e.currentTarget.getBoundingClientRect();dm.style.top=(rect.bottom+4)+'px';dm.style.right=Math.max(8,window.innerWidth-rect.right)+'px';dm.style.left='auto';}}
 
 /* === FIELD HELPER === */
 function g(row){for(var i=1;i<arguments.length;i++){var v=row[arguments[i]];if(v!==undefined&&v!==null&&v!=='')return String(v).trim();}return '';}
@@ -189,7 +194,14 @@ function sA(){return FT==='ahc'||FT==='both';}
 function sD(){return FT==='add'||FT==='both';}
 
 /* === LAB PICKER — fixed checkbox === */
-function toggleLabDD(e){e.stopPropagation();var dd=document.getElementById('lab-dd');dd.classList.toggle('on');if(dd.classList.contains('on')){pendL=FL.slice();renderLL();document.getElementById('lab-q').value='';document.getElementById('lab-q').focus();}}
+function toggleLabDD(e){e.stopPropagation();var dd=document.getElementById('lab-dd');var isOpen=dd.classList.contains('on');if(isOpen){dd.classList.remove('on');return;}
+  /* Position dropdown below the trigger button */
+  var btn=e.currentTarget;var rect=btn.getBoundingClientRect();
+  dd.style.top=(rect.bottom+4)+'px';
+  var right=window.innerWidth-rect.right;
+  dd.style.right=Math.max(8,right)+'px';
+  dd.style.left='auto';
+  pendL=FL.slice();dd.classList.add('on');renderLL();document.getElementById('lab-q').value='';document.getElementById('lab-q').focus();}
 function closeLabDD(){document.getElementById('lab-dd').classList.remove('on');}
 function renderLL(){
   var q=((document.getElementById('lab-q')||{}).value||'').toLowerCase();
@@ -198,21 +210,17 @@ function renderLL(){
   var html='';
   for(var i=0;i<entries.length;i++){
     var n=entries[i],l=lm[n],chk=pendL.indexOf(n)>=0?' checked':'';
-    html+='<div class="lab-r" data-lab="'+n.replace(/"/g,'&quot;')+'"><input type="checkbox"'+chk+'><span class="ln">'+n+'</span><span class="lc">'+fmt(l.b+l.ab)+'</span></div>';
+    var esc=n.replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    html+='<div class="lab-r" onclick="tickLab(\''+esc+'\',this)"><input type="checkbox"'+chk+'><span class="ln">'+n+'</span><span class="lc">'+fmt(l.b+l.ab)+'</span></div>';
   }
   list.innerHTML=html||'<div style="padding:1rem;text-align:center;color:var(--t3)">No labs found</div>';
 }
-/* Single click handler on parent — checkbox toggles via JS */
-document.addEventListener('click',function(e){
-  var row=e.target.closest('.lab-r');
-  if(!row)return;
-  var lab=row.getAttribute('data-lab');
-  if(!lab)return;
-  var idx=pendL.indexOf(lab);
-  if(idx>=0)pendL.splice(idx,1);else pendL.push(lab);
+function tickLab(name,row){
+  var idx=pendL.indexOf(name);
+  if(idx>=0)pendL.splice(idx,1);else pendL.push(name);
   var cb=row.querySelector('input[type=checkbox]');
-  if(cb)cb.checked=pendL.indexOf(lab)>=0;
-});
+  if(cb)cb.checked=pendL.indexOf(name)>=0;
+}
 function labAll(){var q=((document.getElementById('lab-q')||{}).value||'').toLowerCase();var lm=IDX.labsMap;pendL=Object.keys(lm).filter(function(n){return(lm[n].b>0||lm[n].ab>0)&&(!q||n.toLowerCase().indexOf(q)>=0)});renderLL();}
 function labNone(){pendL=[];renderLL();}
 function applyLabs(){FL=pendL.slice();closeLabDD();var lbl=document.getElementById('lab-tl');lbl.textContent=FL.length===0?'All Labs':FL.length===1?(FL[0].length>14?FL[0].substring(0,14)+'…':FL[0]):FL.length+' labs';nav(PAGE,document.getElementById('nav-'+PAGE));}
@@ -446,113 +454,143 @@ function pgMrp(){
   },30);
 }
 
-/* === PRICING TIERS PAGE === */
+/* === PRICING TIERS PAGE — matches Excel sheet format === */
+/* 20 fixed tests with Healthians reference (customerSellingPrice) */
+var TIER_TESTS=[
+{n:'Vitamin B12 Test',k:'Vitamin B12 Test',ref:850},
+{n:'Iron Profile (Excl. Ferritin)',k:'Iron Profile (Excluding Ferretin)',ref:450},
+{n:'Thyroid Profile',k:'Thyroid Profile',ref:500},
+{n:'Rheumatoid Factor (RA)',k:'Rheumatoid Factor (RA)',ref:400},
+{n:'C-Reactive Protein (CRP)',k:'C-Reactive Protein (CRP)',ref:400},
+{n:'Ferritin',k:'Ferritin',ref:550},
+{n:'Creatinine Test',k:'Creatinine Test',ref:140},
+{n:'Prolactin',k:'Prolactin',ref:550},
+{n:'Liver Function Test (LFT)',k:'Liver Function Test (LFT)',ref:600},
+{n:'Kidney Function Test (KFT)',k:'Kidney Function Test (KFT)',ref:650},
+{n:'Lipid Profile',k:'Lipid Profile',ref:550},
+{n:'Vitamin D3 (25 Hydroxy)',k:'Vitamin D3 (25 Hydroxy)',ref:1250},
+{n:'Complete Blood Count (CBC)',k:'Complete Blood Count (CBC)',ref:300},
+{n:'Calcium',k:'Calcium',ref:180},
+{n:'Magnesium',k:'Magnesium',ref:530},
+{n:'FSH',k:'Follicle-Stimulating hormone (FSH)',ref:550},
+{n:'LH',k:'Luteinizing Hormone (LH)',ref:550},
+{n:'PSA (Total)',k:'Prostate Specific Antigen (PSA) Total',ref:750},
+{n:'CEA',k:'Carcinoembryonic Antigen (CEA)',ref:700},
+{n:'Testosterone - Total',k:'Testosterone Total Test',ref:650}
+];
+function getTier(labMRP,refMRP){if(!labMRP||!refMRP)return{tier:0,label:'Not Mapped'};var pct=labMRP/refMRP*100;if(pct<=115)return{tier:1,label:'Tier 1',pct:Math.round(pct)};if(pct<=150)return{tier:2,label:'Tier 2',pct:Math.round(pct)};if(pct<=185)return{tier:3,label:'Tier 3',pct:Math.round(pct)};return{tier:4,label:'Tier 4',pct:Math.round(pct)};}
+function tierBg(t){return t===1?'#c6efce':t===2?'#ffff99':t===3?'#ffd966':t===4?'#ff9999':'#f0eefb';}
+function tierTx(t){return t===1?'#006100':t===2?'#9c6500':t===3?'#9c5700':t===4?'#9c0006':'#8b83b8';}
+
 function pgPricing(){
-  var F=getFiltered(),all=F.add.slice();
-  if(all.length===0){all=F.ahc.concat(F.add);}
+  var F=getFiltered(),all=F.ahc.concat(F.add);
   all=all.filter(function(r){return r._mrp>0&&r._pkg!=='Unknown'});
-  if(all.length===0){document.getElementById('main').innerHTML=renderSel()+'<div class="card" style="text-align:center;padding:3rem;color:var(--t3)"><div style="font-size:42px;margin-bottom:1rem">📊</div><div>No pricing data for current selection</div></div>';return;}
+  if(all.length===0){document.getElementById('main').innerHTML=renderSel()+'<div class="card" style="text-align:center;padding:3rem;color:var(--t3)">No pricing data</div>';return;}
   
-  /* Build Healthians benchmark: median MRP per test */
-  var hTests={},allTests={},i,r;
+  /* Build lab -> test -> median MRP map */
+  var labTestMRPs={},i,r;
   for(i=0;i<all.length;i++){
-    r=all[i];var pkg=r._pkg,lab=r._lab;
-    if(!allTests[pkg])allTests[pkg]={};
-    if(!allTests[pkg][lab])allTests[pkg][lab]=[];
-    allTests[pkg][lab].push(r._mrp);
-    if(lab==='Healthians'){
-      if(!hTests[pkg])hTests[pkg]=[];
-      hTests[pkg].push(r._mrp);
-    }
+    r=all[i];var lab=r._lab,pkg=r._pkg;
+    if(!labTestMRPs[lab])labTestMRPs[lab]={};
+    if(!labTestMRPs[lab][pkg])labTestMRPs[lab][pkg]=[];
+    labTestMRPs[lab][pkg].push(r._mrp);
   }
-  /* Healthians medians for tests with enough volume */
-  var hMedians={},hSorted=[];
-  for(var pkg in hTests){
-    var arr=hTests[pkg].slice().sort(function(a,b){return a-b});
-    var mid=Math.floor(arr.length/2);
-    var med=arr.length%2?arr[mid]:(arr[mid-1]+arr[mid])/2;
-    hMedians[pkg]={med:Math.round(med),vol:arr.length,avg:Math.round(arr.reduce(function(a,v){return a+v},0)/arr.length),min:arr[0],max:arr[arr.length-1]};
-    hSorted.push({pkg:pkg,med:Math.round(med),vol:arr.length});
-  }
-  hSorted.sort(function(a,b){return b.vol-a.vol});
-  var topTests=hSorted.slice(0,20);
+  /* Compute median per lab per test, and match to TIER_TESTS */
+  function median(arr){var s=arr.slice().sort(function(a,b){return a-b});var m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
   
-  /* Get all non-Healthians labs that have these tests */
-  var labData={};
-  for(i=0;i<topTests.length;i++){
-    var pkg=topTests[i].pkg,hMed=topTests[i].med;
-    var labsForTest=allTests[pkg]||{};
-    for(var lab in labsForTest){
-      if(lab==='Healthians')continue;
-      if(!labData[lab])labData[lab]={tests:{},budget:0,match:0,premium:0,totalTests:0};
-      var labArr=labsForTest[lab].slice().sort(function(a,b){return a-b});
-      var lMid=Math.floor(labArr.length/2);
-      var lMed=labArr.length%2?labArr[lMid]:(labArr[lMid-1]+labArr[lMid])/2;
-      var ratio=hMed>0?Math.round(lMed/hMed*100):0;
-      var tier=ratio<80?'Budget':ratio<=120?'Match':'Premium';
-      labData[lab].tests[pkg]={med:Math.round(lMed),vol:labArr.length,ratio:ratio,tier:tier,min:labArr[0],max:labArr[labArr.length-1]};
-      labData[lab][tier.toLowerCase()]++;
-      labData[lab].totalTests++;
+  var labRows=[],labName;
+  for(labName in labTestMRPs){
+    var lTests=labTestMRPs[labName];
+    var totalVol=0;for(var t in lTests)totalVol+=lTests[t].length;
+    var mapped=0,t1=0,t2=0,t3=0,t4=0,nm=0;
+    var testData=[];
+    for(i=0;i<TIER_TESTS.length;i++){
+      var tt=TIER_TESTS[i],matches=null;
+      /* Try exact match first, then key match */
+      if(lTests[tt.n])matches=lTests[tt.n];
+      else if(lTests[tt.k])matches=lTests[tt.k];
+      /* Also try partial matching for variations */
+      if(!matches){for(var p in lTests){if(p.indexOf(tt.n)>=0||p.indexOf(tt.k)>=0||(tt.n.length>6&&p.indexOf(tt.n.substring(0,Math.min(tt.n.length,15)))>=0)){matches=lTests[p];break;}}}
+      if(matches&&matches.length>0){
+        var med=Math.round(median(matches));
+        var tier=getTier(med,tt.ref);
+        mapped++;
+        if(tier.tier===1)t1++;else if(tier.tier===2)t2++;else if(tier.tier===3)t3++;else if(tier.tier===4)t4++;
+        testData.push({med:med,vol:matches.length,tier:tier});
+      }else{nm++;testData.push(null);}
     }
+    labRows.push({lab:labName,vol:totalVol,mapped:mapped,t1:t1,t2:t2,t3:t3,t4:t4,nm:nm,tests:testData});
   }
-  /* Sort labs by total add-on volume */
-  var labEntries=[];for(var lab in labData){var ld=labData[lab];var tv=0;for(var t in ld.tests)tv+=ld.tests[t].vol;ld.vol=tv;if(ld.totalTests>=2)labEntries.push([lab,ld]);}
-  labEntries.sort(function(a,b){return b[1].vol-a[1].vol});
-  var topLabs=labEntries.slice(0,15);
+  labRows.sort(function(a,b){return b.vol-a.vol});
+  var topLabs=labRows.slice(0,30);
   
   /* KPIs */
-  var totalBenchTests=topTests.length;
-  var avgPrem=0,avgBudg=0,avgMatch=0,cnt=0;
-  topLabs.forEach(function(e){avgPrem+=e[1].premium;avgBudg+=e[1].budget;avgMatch+=e[1].match;cnt++;});
-  if(cnt){avgPrem=r1(avgPrem/cnt);avgBudg=r1(avgBudg/cnt);avgMatch=r1(avgMatch/cnt);}
-  
+  var hRow=labRows.filter(function(r){return r.lab==='Healthians'})[0];
   document.getElementById('main').innerHTML=renderSel()+
-  '<div class="kg"><div class="kc cp"><div class="kl">Benchmark Tests</div><div class="kv">'+totalBenchTests+'</div><div class="ks">Healthians median MRP</div></div><div class="kc cg"><div class="kl">Labs Compared</div><div class="kv">'+topLabs.length+'</div><div class="ks">≥2 matching tests</div></div><div class="kc cb"><div class="kl">Avg Budget Tier</div><div class="kv">'+avgBudg+'</div><div class="ks">&lt;80% of benchmark</div></div><div class="kc ca"><div class="kl">Avg Match Tier</div><div class="kv">'+avgMatch+'</div><div class="ks">80-120%</div></div><div class="kc cr"><div class="kl">Avg Premium Tier</div><div class="kv">'+avgPrem+'</div><div class="ks">&gt;120% of benchmark</div></div></div>'+
-  '<div class="sec-t">Healthians Benchmark Pricing (Top '+topTests.length+' Add-on Tests)</div>'+
-  '<div class="card" style="margin-bottom:.75rem"><div class="tw"><table id="pt-bench"></table></div></div>'+
-  '<div class="sec-t">Lab Pricing Tier Summary</div>'+
-  '<div class="g2"><div class="card"><div class="ct">Tier Distribution by Lab</div><div class="leg"><span class="li"><span class="lsq" style="background:#00b894"></span>Budget (&lt;80%)</span><span class="li"><span class="lsq" style="background:#0984e3"></span>Match (80-120%)</span><span class="li"><span class="lsq" style="background:#e17055"></span>Premium (&gt;120%)</span></div><div class="cw" style="height:'+Math.max(320,topLabs.length*28+60)+'px"><canvas id="pt-ch1"></canvas></div></div>'+
-  '<div class="card"><div class="ct">Lab Tier Summary</div><div class="tw" style="max-height:'+Math.max(320,topLabs.length*28+60)+'px"><table id="pt-sum"></table></div></div></div>'+
-  '<div class="sec-t">Detailed Lab vs Healthians Comparison</div>'+
-  '<div class="card"><div class="tw" style="max-height:600px"><table id="pt-det"></table></div></div>';
+  '<div class="kg"><div class="kc cp"><div class="kl">Reference Lab</div><div class="kv">Healthians</div><div class="ks">20 tests benchmarked</div></div><div class="kc cg"><div class="kl">Labs Analysed</div><div class="kv">'+topLabs.length+'</div></div><div class="kc cb"><div class="kl">Tier 1 (≤115%)</div><div class="kv" style="color:#006100">Best Price</div></div><div class="kc ca"><div class="kl">Tier 2 (116-150%)</div><div class="kv" style="color:#9c6500">Moderate</div></div><div class="kc cr"><div class="kl">Tier 3-4 (>150%)</div><div class="kv" style="color:#9c0006">Premium</div></div></div>'+
+  '<div class="sec-t">Healthians Reference Pricing (Customer Selling Price)</div>'+
+  '<div class="card" style="margin-bottom:.75rem"><div class="tw"><table id="pt-ref"></table></div></div>'+
+  '<div class="sec-t">Lab-wise Test Mapping — All Labs</div>'+
+  '<div style="margin-bottom:8px;font-size:11px;display:flex;gap:12px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:14px;height:14px;border-radius:3px;background:#c6efce;border:1px solid #006100"></span><b style="color:#006100">Tier 1</b> ≤115%</span><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:14px;height:14px;border-radius:3px;background:#ffff99;border:1px solid #9c6500"></span><b style="color:#9c6500">Tier 2</b> 116-150%</span><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:14px;height:14px;border-radius:3px;background:#ffd966;border:1px solid #9c5700"></span><b style="color:#9c5700">Tier 3</b> 151-185%</span><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:14px;height:14px;border-radius:3px;background:#ff9999;border:1px solid #9c0006"></span><b style="color:#9c0006">Tier 4</b> &gt;185%</span><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:14px;height:14px;border-radius:3px;background:#f0eefb;border:1px solid #ccc"></span><span style="color:#8b83b8">Not Mapped</span></span></div>'+
+  '<div class="card"><div class="tw" style="max-height:700px;overflow:auto"><table id="pt-main" style="font-size:10px"></table></div></div>'+
+  '<div class="sec-t" style="margin-top:1rem">Tier Distribution by Lab</div>'+
+  '<div class="g2"><div class="card"><div class="ct">Tier Breakdown</div><div class="cw" style="height:'+Math.max(340,topLabs.length*22+60)+'px"><canvas id="pt-ch"></canvas></div></div>'+
+  '<div class="card"><div class="ct">Lab Tier Summary</div><div class="tw" style="max-height:'+Math.max(340,topLabs.length*22+60)+'px"><table id="pt-sum"></table></div></div></div>';
   
   setTimeout(function(){
-    /* Benchmark table */
-    var h='<thead><tr><th>#</th><th>Test / Package</th><th>Volume</th><th>Median MRP</th><th>Avg MRP</th><th>Min</th><th>Max</th><th>Labs Offering</th></tr></thead><tbody>';
-    topTests.forEach(function(t,i){
-      var info=hMedians[t.pkg],labCount=Object.keys(allTests[t.pkg]||{}).length-1;
-      h+='<tr><td style="color:var(--t3)">'+(i+1)+'</td><td class="fw" style="max-width:250px;overflow:hidden;text-overflow:ellipsis" title="'+t.pkg+'">'+t.pkg+'</td><td>'+fmt(info.vol)+'</td><td style="font-weight:700;color:var(--purple)">'+R+fmt(info.med)+'</td><td>'+R+fmt(info.avg)+'</td><td>'+R+fmt(info.min)+'</td><td>'+R+fmt(info.max)+'</td><td>'+labCount+'</td></tr>';
+    /* Reference pricing table */
+    var h='<thead><tr><th style="min-width:50px">#</th>';
+    for(i=0;i<TIER_TESTS.length;i++)h+='<th style="min-width:70px;text-align:center;font-size:8px;white-space:normal;line-height:1.3">'+TIER_TESTS[i].n+'</th>';
+    h+='</tr></thead><tbody><tr style="background:#c6efce"><td class="fw" style="color:#006100">Healthians<br><span style="font-size:8px;font-weight:400">Tier 1 Reference</span></td>';
+    for(i=0;i<TIER_TESTS.length;i++)h+='<td style="text-align:center;font-weight:700;color:#006100">'+R+fmt(TIER_TESTS[i].ref)+'</td>';
+    h+='</tr></tbody>';
+    document.getElementById('pt-ref').innerHTML=h;
+    
+    /* Main pricing matrix table */
+    var hm='<thead><tr><th style="position:sticky;left:0;background:var(--s3);z-index:2;min-width:40px">#</th><th style="position:sticky;left:40px;background:var(--s3);z-index:2;min-width:160px">Lab Name</th><th style="min-width:55px">Orders</th><th style="min-width:55px">Mapped</th>';
+    for(i=0;i<TIER_TESTS.length;i++)hm+='<th style="min-width:90px;text-align:center;font-size:7px;white-space:normal;line-height:1.2;padding:4px 3px">'+TIER_TESTS[i].n+'</th>';
+    hm+='</tr></thead><tbody>';
+    
+    topLabs.forEach(function(lr,idx){
+      var isH=lr.lab==='Healthians';
+      hm+='<tr'+(isH?' style="background:#e8f5e9;font-weight:600"':'')+'>';
+      hm+='<td style="position:sticky;left:0;background:'+(isH?'#e8f5e9':'#fff')+';z-index:1;color:var(--t3)">'+(idx+1)+'</td>';
+      hm+='<td class="fw" style="position:sticky;left:40px;background:'+(isH?'#e8f5e9':'#fff')+';z-index:1;max-width:160px;overflow:hidden;text-overflow:ellipsis" title="'+lr.lab+'">'+lr.lab+'</td>';
+      hm+='<td>'+fmt(lr.vol)+'</td>';
+      hm+='<td>'+lr.mapped+'/20</td>';
+      for(i=0;i<TIER_TESTS.length;i++){
+        var td=lr.tests[i];
+        if(td){
+          var bg=tierBg(td.tier.tier),tx=tierTx(td.tier.tier);
+          hm+='<td style="text-align:center;background:'+bg+';color:'+tx+';font-size:9px;padding:3px 2px;line-height:1.3"><b>'+td.tier.label+'</b><br>'+R+fmt(td.med)+'<br><span style="font-size:7px;opacity:.7">vol: '+td.vol+'</span></td>';
+        }else{
+          hm+='<td style="text-align:center;background:#f0eefb;color:#aaa;font-size:9px">Not<br>Mapped</td>';
+        }
+      }
+      hm+='</tr>';
     });
-    h+='</tbody>';document.getElementById('pt-bench').innerHTML=h;
+    hm+='</tbody>';
+    document.getElementById('pt-main').innerHTML=hm;
     
     /* Stacked bar chart */
-    mkC('pt-ch1',{type:'bar',data:{labels:topLabs.map(function(e){return e[0].length>20?e[0].substring(0,20)+'…':e[0]}),datasets:[{label:'Budget',data:topLabs.map(function(e){return e[1].budget}),backgroundColor:'#00b894bb',borderRadius:2},{label:'Match',data:topLabs.map(function(e){return e[1].match}),backgroundColor:'#0984e3bb',borderRadius:2},{label:'Premium',data:topLabs.map(function(e){return e[1].premium}),backgroundColor:'#e17055bb',borderRadius:2}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{stacked:true,ticks:{color:'#8b83b8',font:{size:10},stepSize:1},grid:{color:'#f0eefb'}},y:{stacked:true,ticks:{color:'#8b83b8',font:{size:9}},grid:{color:'#f0eefb'}}}}});
+    mkC('pt-ch',{type:'bar',data:{labels:topLabs.map(function(e){return e.lab.length>18?e.lab.substring(0,18)+'…':e.lab}),datasets:[
+      {label:'Tier 1 (≤115%)',data:topLabs.map(function(e){return e.t1}),backgroundColor:'#92d050bb',borderRadius:2},
+      {label:'Tier 2 (116-150%)',data:topLabs.map(function(e){return e.t2}),backgroundColor:'#ffff00bb',borderRadius:2},
+      {label:'Tier 3 (151-185%)',data:topLabs.map(function(e){return e.t3}),backgroundColor:'#ffc000bb',borderRadius:2},
+      {label:'Tier 4 (>185%)',data:topLabs.map(function(e){return e.t4}),backgroundColor:'#ff0000bb',borderRadius:2},
+      {label:'Not Mapped',data:topLabs.map(function(e){return e.nm}),backgroundColor:'#e0e0e0bb',borderRadius:2}
+    ]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:true,position:'top',labels:{color:'#4a4270',font:{size:9},boxWidth:10,padding:6}}},scales:{x:{stacked:true,max:20,ticks:{color:'#8b83b8',font:{size:9},stepSize:5},grid:{color:'#f0eefb'}},y:{stacked:true,ticks:{color:'#8b83b8',font:{size:8}},grid:{color:'#f0eefb'}}}}});
     
     /* Summary table */
-    var h2='<thead><tr><th>#</th><th>Lab</th><th>Vol</th><th>Tests</th><th style="color:#00b894">Budget</th><th style="color:#0984e3">Match</th><th style="color:#e17055">Premium</th><th>Profile</th></tr></thead><tbody>';
-    topLabs.forEach(function(e,i){
-      var ld=e[1],profile=ld.premium>ld.budget&&ld.premium>ld.match?'Premium':ld.budget>ld.match?'Budget':'Competitive';
-      var pBadge=profile==='Premium'?'br':profile==='Budget'?'bg':'bb';
-      h2+='<tr><td style="color:var(--t3)">'+(i+1)+'</td><td class="fw" style="max-width:180px;overflow:hidden;text-overflow:ellipsis" title="'+e[0]+'">'+e[0]+'</td><td>'+fmt(ld.vol)+'</td><td>'+ld.totalTests+'</td><td style="color:#00b894;font-weight:700">'+ld.budget+'</td><td style="color:#0984e3;font-weight:700">'+ld.match+'</td><td style="color:#e17055;font-weight:700">'+ld.premium+'</td><td><span class="badge '+pBadge+'">'+profile+'</span></td></tr>';
+    var hs='<thead><tr><th>#</th><th>Lab</th><th>Orders</th><th>Mapped</th><th style="color:#006100">T1</th><th style="color:#9c6500">T2</th><th style="color:#9c5700">T3</th><th style="color:#9c0006">T4</th><th>NM</th><th>Profile</th></tr></thead><tbody>';
+    topLabs.forEach(function(lr,idx){
+      var profile=lr.t1>=lr.t2+lr.t3+lr.t4?'Budget Friendly':lr.t4>lr.t1?'Premium':lr.t2+lr.t3>lr.t1?'Above Market':'Competitive';
+      var pCol=profile==='Budget Friendly'?'bg':profile==='Competitive'?'bb':profile==='Above Market'?'ba':'br';
+      hs+='<tr><td style="color:var(--t3)">'+(idx+1)+'</td><td class="fw" style="max-width:160px;overflow:hidden;text-overflow:ellipsis" title="'+lr.lab+'">'+lr.lab+'</td><td>'+fmt(lr.vol)+'</td><td>'+lr.mapped+'/20</td>';
+      hs+='<td style="color:#006100;font-weight:700">'+lr.t1+'</td><td style="color:#9c6500;font-weight:700">'+lr.t2+'</td><td style="color:#9c5700;font-weight:700">'+lr.t3+'</td><td style="color:#9c0006;font-weight:700">'+lr.t4+'</td><td style="color:#aaa">'+lr.nm+'</td>';
+      hs+='<td><span class="badge '+pCol+'">'+profile+'</span></td></tr>';
     });
-    h2+='</tbody>';document.getElementById('pt-sum').innerHTML=h2;
-    
-    /* Detailed comparison table */
-    var h3='<thead><tr><th>Lab</th><th>Test</th><th>Lab Vol</th><th>Lab Median</th><th>Healthians Med</th><th>Ratio</th><th>Tier</th></tr></thead><tbody>';
-    topLabs.forEach(function(e){
-      var lab=e[0],ld=e[1],first=true;
-      var testArr=[];for(var t in ld.tests)testArr.push([t,ld.tests[t]]);
-      testArr.sort(function(a,b){return b[1].vol-a[1].vol});
-      testArr.forEach(function(ta){
-        var t=ta[1],hm=hMedians[ta[0]];
-        var tierColor=t.tier==='Budget'?'bg':t.tier==='Match'?'bb':'br';
-        var ratioColor=t.ratio<80?'color:#00b894':t.ratio<=120?'color:#0984e3':'color:#e17055';
-        h3+='<tr'+(first?' style="border-top:2px solid var(--b2)"':'')+'>';
-        if(first){h3+='<td class="fw" rowspan="'+testArr.length+'" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;vertical-align:top;background:var(--s2)" title="'+lab+'">'+lab+'</td>';first=false;}
-        h3+='<td style="max-width:200px;overflow:hidden;text-overflow:ellipsis" title="'+ta[0]+'">'+ta[0]+'</td><td>'+fmt(t.vol)+'</td><td style="font-weight:600">'+R+fmt(t.med)+'</td><td style="color:var(--purple)">'+R+fmt(hm.med)+'</td><td style="font-weight:700;'+ratioColor+'">'+t.ratio+'%</td><td><span class="badge '+tierColor+'">'+t.tier+'</span></td></tr>';
-      });
-    });
-    h3+='</tbody>';document.getElementById('pt-det').innerHTML=h3;
+    hs+='</tbody>';document.getElementById('pt-sum').innerHTML=hs;
   },30);
 }
 
@@ -588,6 +626,28 @@ function dlX(type){
   if(type==='age'||type==='all'){var age=ageArr(ahc,add);var ar=[['Age','AHC Book','Comp','%','Canc','Add Book','Add Comp','%']];age.forEach(function(a){ar.push([a.l,a.b,a.c,a.comp+'%',a.cn,a.ab,a.ac,a.add_comp+'%'])});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(ar),'Age');}
   if(type==='cancel'||type==='all'){var cm={};ahc.concat(add).filter(function(r){return r._st==='Cancelled'}).forEach(function(r){var k=r._canc||'Not specified';cm[k]=(cm[k]||0)+1;});var rows=[['Reason','Count']];for(var k in cm)rows.push([k,cm[k]]);rows.sort(function(a,b){return(b[1]||0)-(a[1]||0)});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'Cancellations');}
   if(type==='mrp'||type==='all'){var all=[];if(sA())all=all.concat(ahc);if(sD())all=all.concat(add);all=all.filter(function(r){return r._mrp>0});var pm={};all.forEach(function(r){var k=r._pkg;if(!pm[k])pm[k]={pkg:k,n:0,tot:0,comp:0,canc:0,real:0,labs:{}};pm[k].n++;pm[k].tot+=r._mrp;pm[k].labs[r._lab]=1;if(r._st==='Completed'){pm[k].comp++;pm[k].real+=r._mrp;}if(r._st==='Cancelled')pm[k].canc++;});var rows=[['#','Test','Orders','Labs','Avg MRP','Total','Comp','%','Canc','Realized']];var arr=[];for(var k in pm)arr.push(pm[k]);arr.sort(function(a,z){return z.tot-a.tot});arr.forEach(function(p,i){rows.push([i+1,p.pkg,p.n,Object.keys(p.labs).length,r1(p.tot/p.n),Math.round(p.tot),p.comp,r1(p.comp/p.n*100)+'%',p.canc,Math.round(p.real)])});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'MRP Tests');}
+  if(type==='pricing'||type==='all'){
+    var pAll=ahc.concat(add).filter(function(r){return r._mrp>0&&r._pkg!=='Unknown'});
+    var ltm={},pi,pr;for(pi=0;pi<pAll.length;pi++){pr=pAll[pi];if(!ltm[pr._lab])ltm[pr._lab]={};if(!ltm[pr._lab][pr._pkg])ltm[pr._lab][pr._pkg]=[];ltm[pr._lab][pr._pkg].push(pr._mrp);}
+    function pMed(a){var s=a.slice().sort(function(x,y){return x-y});var m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+    var pHdr=['#','Lab Name','Orders','Mapped'];for(pi=0;pi<TIER_TESTS.length;pi++)pHdr.push(TIER_TESTS[pi].n);
+    var pRows=[pHdr];
+    var pRefRow=['','Healthians Ref','',''];for(pi=0;pi<TIER_TESTS.length;pi++)pRefRow.push('Rs '+TIER_TESTS[pi].ref);pRows.push(pRefRow);
+    var labNames=Object.keys(ltm).sort(function(a,b){var va=0,vb=0;for(var t in ltm[a])va+=ltm[a][t].length;for(var t in ltm[b])vb+=ltm[b][t].length;return vb-va;});
+    labNames.forEach(function(lab,idx){
+      var vol=0;for(var t in ltm[lab])vol+=ltm[lab][t].length;
+      var mapped=0,row=[idx+1,lab,vol];
+      var testCells=[];
+      for(pi=0;pi<TIER_TESTS.length;pi++){
+        var tt=TIER_TESTS[pi],matches=ltm[lab][tt.n]||ltm[lab][tt.k]||null;
+        if(!matches){for(var p in ltm[lab]){if(p.indexOf(tt.n)>=0||p.indexOf(tt.k)>=0){matches=ltm[lab][p];break;}}}
+        if(matches&&matches.length>0){var med=Math.round(pMed(matches));var tier=getTier(med,tt.ref);mapped++;testCells.push(tier.label+' Rs '+med);}
+        else testCells.push('Not Mapped');
+      }
+      row.push(mapped+'/20');pRows.push(row.concat(testCells));
+    });
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(pRows),'Pricing Tiers');
+  }
   XLSX.writeFile(wb,'Upsell_'+(type==='all'?'Full_Report':type)+'_'+new Date().toISOString().slice(0,10)+'.xlsx');
 }
 </script>
